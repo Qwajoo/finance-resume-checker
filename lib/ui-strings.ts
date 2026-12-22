@@ -12,13 +12,125 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  scanPrimary: "Scan my resume free",
+  scanWorking: "Scanning…",
+  scanNotReady: "Choose a PDF or DOCX first, then scan",
+  scanAgain: "Scan another version",
+  chooseFile: "Choose file",
+  dropTitle: "Drop your resume here",
+  dropHint: "PDF or DOCX · parsed on this device · never uploaded",
+  dropSelected: "Selected",
+  replaceFile: "Replace",
+  progressReading: "Reading the file…",
+  progressExtracting: "Extracting the text layer…",
+  progressScoring: "Scoring the 12 rules…",
+  errorUnsupported: "{name} is not a PDF or DOCX file. Export your resume as a text-based PDF or a DOCX and scan again.",
+  errorTooLarge: "That file is over 10 MB. Export without images or compress it, then scan again.",
+  errorNoText: "No machine-readable text found in {name}. It looks like a scan or an image-only export, the kind of file the parsers employers use cannot read either. Export a text-based PDF (or a DOCX) and scan again.",
+  errorUnreadable: "We could not read {name} as a PDF or DOCX. The file may be damaged or password-protected. Export it again from your editor and try once more.",
+  errorUnsupportedTitle: "Not a PDF or DOCX",
+  errorTooLargeTitle: "That file is over 10 MB",
+  errorUnreadableTitle: "We could not read that file",
+
+  // The 12 rules, in the order the marksheet shows them.
+  ruleMachineReadable: "Machine-readable text",
+  ruleHeadings: "Standard section headings",
+  ruleSingleColumn: "Single-column layout",
+  ruleNoTables: "No tables or text boxes",
+  ruleContactBody: "Contact details in the body",
+  ruleDates: "Consistent date format",
+  ruleOnePage: "One-page length",
+  ruleFonts: "Standard fonts",
+  ruleNoImages: "No photos or icons",
+  ruleVerbs: "Strong action verbs",
+  ruleQuantified: "Quantified achievements",
+  ruleKeywords: "Job description keywords",
+
+  // One rule-based fix per failed rule.
+  fixMachineReadable: "Export a text-based PDF (print to PDF, never scan) or save as DOCX, then scan again.",
+  fixHeadings: "Put standard headings on their own lines: Professional Summary, Work Experience, Education, Skills.",
+  fixSingleColumn: "Lay everything out as one straight column; side-by-side sections confuse the reading order.",
+  fixNoTables: "Replace tables and text boxes with plain lines; the same content survives parsing intact.",
+  fixContactBody: "Keep your email and phone in the resume body, not in a header or footer many parsers skip.",
+  fixDates: "Write every date in one style, e.g. “Jan 2021 – Present” for each role and degree.",
+  fixOnePage: "Keep the resume to one page: roughly 250–900 words for roles up to VP level.",
+  fixFonts: "Switch to a common typeface such as Arial, Calibri, Garamond or Times New Roman.",
+  fixNoImages: "Remove photos, rating bars and skill icons; state the same information as plain text.",
+  fixVerbs: "Open each bullet with what you did: modelled, reduced, executed. Not “Responsible for”.",
+  fixQuantified: "Give at least three bullets a number: deal size, %, portfolio return, budget owned, hours saved.",
+  fixKeywords: "Mirror the posting's own terms, for example “financial modelling”, “DCF” or “comparable companies”, exactly as it spells them.",
+
+  // Evidence lines: what the scan actually found (values filled by the tool).
+  evWords: "{words} words of readable text",
+  evHeadingsFound: "Recognised: {list}",
+  evHeadingsNone: "No standard section headings recognised",
+  evColumnsClear: "No second column detected",
+  evColumnsFound: "{n} rows read as side-by-side columns",
+  evTablesClear: "No tables or text boxes found",
+  evTablesFound: "{n} table(s) or text box(es) found",
+  evContactOk: "Email and phone found in the body text",
+  evContactMissing: "Not found in the body: {list}",
+  evContactHeader: "Contact details found only in the document header/footer",
+  evDatesOne: "One date style: {list}",
+  evDatesMixed: "Mixed date styles: {list}",
+  evDatesNone: "No dates recognised",
+  evLengthOk: "{words} words on {pages}",
+  evLengthLong: "{pages} pages, over the one-page norm",
+  evLengthThin: "{words} words is thin for one page (aim for 250–900)",
+  evFontsOk: "Fonts declared: {list}",
+  evFontsBad: "Non-standard font(s): {list}",
+  evFontsNone: "No font declarations found, so nothing to flag",
+  evImagesOk: "No embedded images detected",
+  evImagesFound: "{n} embedded image(s) detected",
+  evVerbsOk: "{bullets} bullets, {strong} open with a strong action verb",
+  evVerbsWeak: "{bullets} bullets, only {strong} open with a strong action verb",
+  evVerbsFew: "Fewer than four bullets detected",
+  evQuantOk: "{n} metric-bearing passages (e.g. {list})",
+  evQuantNone: "No quantified metrics found",
+  evKeywordsOk: "{n} finance keywords matched (e.g. {list})",
+  evKeywordsFew: "{n} finance keywords matched; postings ask for more",
+
+  // Result states.
+  resultTitle: "Your scan sheet",
+  resultStamp: "ATS score",
+  resultAllClear: "All 12 rules passed",
+  resultSummary: "{failed} of 12 rules failed",
+  resultOnDevice: "Scanned on this device: the file never left your browser",
+  resultFileLine: "{name} · {words} words",
+  resultFixLabel: "Fix",
+  resultJson: "Raw report (JSON)",
+  resultPass: "Pass",
+  resultFail: "Fail",
+  resultNotGraded: "Not graded",
+  resultPoints: "{points} pts",
+  scoreAria: "{score} out of 100",
+  bandReady: "Ready to send",
+  bandClose: "Close to ready",
+  bandFixable: "Fixable, fix it first",
+  bandRebuild: "Rebuild first",
+  unscannableTitle: "No machine-readable text found",
+
+  optionsLabel: "More options",
+  roleLabel: "Target role",
+  roleHelp: "Sharpens the keyword check to the terms that role's postings use.",
+  roleGeneral: "General finance",
+  ariaTool: "Resume ATS scanner",
+  ariaDropzone: "Resume file",
+  menuLabel: "Menu",
+  skipLink: "Skip to content",
+  footerCopyright: "© {year} Finance Resume Checker",
+
+  contactNameLabel: "Name (optional)",
+  contactEmailLabel: "Your email",
+  contactMessageLabel: "Message",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactMissing: "Add your email and a message, then send again.",
+  contactSent: "Your message is stored. A reply comes by email.",
+  contactFailed: "That did not go through; your draft is still here. Try again in a moment.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,27 +140,15 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const secondary: Record<string, Partial<UiStrings>> = {};
 
-/** The strings of one language, the primary text filling any key it lacks. */
+const stringsFor = (language: string): UiStrings => ({ ...primary, ...(language && language !== "en" ? secondary[language] : undefined) });
+
+/** A tool fills the placeholders its strings carry: t("errorNoText", {name}). */
+export function fill(text: string, values: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (placeholder, key: string) => (key in values ? String(values[key]) : placeholder));
+}
+
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return stringsFor(language);
 }

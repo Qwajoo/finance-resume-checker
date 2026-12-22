@@ -1,0 +1,84 @@
+/* Page-level looks shared by the inner pages (pricing, legal, contact).
+   The chrome and the scan sheet live in globals.css; every colour, radius
+   and motion value here comes from the same variables the site defines. */
+
+/* ---- Page opening (inner pages): title + lead ---- */
+.page-head { display: flex; flex-direction: column; gap: 12px; margin-block-end: 8px; }
+.page-head h1 { font-family: "Archivo", sans-serif; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+.page-lead { margin: 0; color: var(--text-quiet); font-size: 1.06rem; line-height: 1.55; max-inline-size: 46rem; }
+
+/* ---- Legal documents: one heading style, prose stack, no imagery ---- */
+.legal-doc { display: flex; flex-direction: column; }
+.legal-doc .ss-section { max-inline-size: 46rem; }
+.legal-body p { margin: 0 0 0.9em; line-height: 1.6; }
+.legal-body p:last-child { margin-block-end: 0; }
+.legal-body a { color: var(--accent-deep); text-underline-offset: 3px; }
+.legal-body a:hover { color: var(--accent); }
+
+/* ---- Buttons (site system: one flat fill, no gradient, no shadow) ---- */
+.ss-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: var(--radius-control); font-weight: 600; font-size: 1rem; padding: 12px 22px; min-height: 48px; cursor: pointer; text-decoration: none; transition: background 160ms ease-out, transform 120ms ease-out; }
+.ss-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ss-btn-primary { background: var(--accent); color: var(--on-accent); }
+.ss-btn-primary:hover { background: var(--accent-deep); }
+.ss-btn-primary:active { background: #700e08; transform: translateY(2px); }
+.ss-btn-primary[aria-disabled="true"] { background: var(--accent); opacity: 0.45; cursor: not-allowed; }
+.ss-btn-primary[disabled] { background: var(--accent); opacity: 0.45; cursor: not-allowed; }
+.ss-btn-ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.ss-btn-ghost:hover { border-color: var(--text); }
+.ss-btn-ghost:active { background: #eceeea; }
+
+/* ---- Pricing: the four plans side by side ---- */
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.plan-card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 0; border-radius: var(--radius); padding: 22px 20px; }
+.plan-card[data-featured] { border: 2px solid var(--accent); }
+.plan-name { margin: 0; font-family: "Archivo", sans-serif; font-size: 1.08rem; }
+.plan-price { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.plan-figure { font-family: "Archivo", sans-serif; font-size: 2.1rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.plan-term { color: var(--text-quiet); font-size: 0.92rem; }
+.plan-body { margin: 0; color: var(--text-quiet); font-size: 0.95rem; line-height: 1.5; }
+.plan-cta { margin-block-start: auto; }
+
+/* ---- Comparison table: the ledger's own table, lines only where they are data ---- */
+.ss-table-wrap { margin: 0; }
+.ss-table { inline-size: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ss-table th, .ss-table td { text-align: start; padding: 10px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
+.ss-table thead th { font-family: "Archivo", sans-serif; font-size: 0.9rem; border-block-end: 2px solid var(--line-strong); white-space: nowrap; }
+.ss-table tbody th { font-weight: 600; }
+.ss-table-note { margin: 0; color: var(--text-quiet); font-size: 0.88rem; padding-block-start: 8px; }
+.ss-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Contact: the working form is the page's first thing ---- */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 34px; align-items: start; }
+.contact-panel { display: flex; flex-direction: column; gap: 16px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 26px 24px; }
+.contact-field { display: flex; flex-direction: column; gap: 6px; }
+.contact-field label { font-weight: 600; font-size: 0.95rem; }
+.contact-field .contact-optional { font-weight: 400; color: var(--text-quiet); }
+.contact-field input, .contact-field textarea { font: inherit; color: var(--text); background: var(--background); border: 1px solid var(--line-strong); border-radius: var(--radius-control); padding: 11px 12px; min-height: 48px; }
+.contact-field textarea { min-height: 170px; resize: vertical; }
+.contact-field input:hover, .contact-field textarea:hover { border-color: var(--text); }
+.contact-field input:focus-visible, .contact-field textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+.contact-status { margin: 0; min-height: 1.4em; font-size: 0.95rem; }
+.contact-status[data-ok] { color: var(--pass); font-weight: 600; }
+.contact-status[data-error] { color: var(--accent-deep); font-weight: 600; }
+.contact-submit { inline-size: 100%; }
+
+/* ---- Points lists (what to write about, limits) ---- */
+.points { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; }
+.point h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+.point p { margin: 4px 0 0; color: var(--text-quiet); line-height: 1.55; font-size: 0.97rem; }
+.point a { color: var(--accent-deep); text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* ---- Reading measure everywhere (the kit caps prose only inside reading sections) ---- */
+.ss-flow > p { max-inline-size: 80ch; }
+.ss-faq-item > :not(summary) { max-inline-size: 80ch; }
+
+/* The drop zone reads as an edge on the panel's own fill, not as a second card.
+   Its hover and drag-over tints from the recipe still apply on top. */
+.ss-tool .ss-drop { background: transparent; }
+
+/* Paused-sales note under the plan grid. */
+.plan-note { margin: 4px 0 0; color: var(--text-quiet); font-size: 0.95rem; max-inline-size: 80ch; }

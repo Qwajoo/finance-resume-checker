@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d07b3370-854-finance-resume.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_d07b3370-854"
 
 [env.preview]
 name = "finance-resume-checker-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d07b3370-854-finance-resume.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_d07b3370-854"
 
 [env.production]
 name = "finance-resume-checker"
@@ -61,3 +63,21 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d07b3370-854-finance-resume.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_d07b3370-854"
+
+# This site's own D1: sessions, orders, plans, usage, shipsite_contact_messages
+# and shipsite_events. Migration 0001_init.sql creates them.
+[[d1_databases]]
+binding = "DB"
+database_name = "finance-resume-checker-preview"
+database_id = "fcac3acd-8cb4-4d60-b7fd-849af09d92a9"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "finance-resume-checker-preview"
+database_id = "fcac3acd-8cb4-4d60-b7fd-849af09d92a9"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "finance-resume-checker-production"
+database_id = "6a0de4e4-59a4-4766-8782-1740f580faa1"

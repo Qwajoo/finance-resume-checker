@@ -19,6 +19,8 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleApiRequest } from "./backend/api.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -196,12 +198,28 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// /api answers carry the same transport hygiene as pages: nothing on /api is
+// cacheable, and the nosniff, HSTS, referrer and permissions headers travel
+// on every response, JSON or redirect alike.
+function secureApi(response, env, request) {
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", "no-store");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+  headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      return secureApi(await handleApiRequest(request, env, ctx), env, request);
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

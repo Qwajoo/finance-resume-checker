@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
+@import "./pages.css";
 
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    look here (the :root colour, font, radius and motion values, the base
@@ -43,3 +44,96 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* ===== Finance Resume Checker — site skin (chrome + scan sheet look) ===== */
+
+/* Skip link: the first focusable element on every page. */
+.ss-skip { position: absolute; inset-inline-start: -100vw; inset-block-start: 0; z-index: 40; background: var(--surface); color: var(--text); border: 2px solid var(--line-strong); border-radius: var(--radius-tight); padding: 12px 18px; font-weight: 600; }
+.ss-skip:focus { inset-inline-start: 12px; inset-block-start: 12px; }
+
+/* The scan form is layout-invisible; its children join the tool part's flex column. */
+.ss-form-contents, .ss-drop-wrap { display: contents; }
+
+/* The file input lives inside the Choose-file label; hidden, still focusable. */
+.ss-file-input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+.ss-file:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ss-file { position: relative; }
+
+/* Drop-zone copy and the drag-over state (the kit sets data-over on the zone). */
+.ss-drop-copy { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding-inline: 12px; }
+.ss-drop-title { margin: 0; font-family: "Archivo", sans-serif; font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; max-inline-size: 34rem; }
+.ss-drop-hint { margin: 0; color: var(--text-quiet); font-size: 0.9rem; }
+.ss-drop[data-over] { border-color: var(--accent); background: #fbeef0; }
+
+/* One progress bar for the whole job, with the stage running now. */
+.ss-progress { inline-size: min(100%, 26rem); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ss-progress-track { inline-size: 100%; block-size: 10px; border-radius: 5px; background: #eceeea; border: 1px solid var(--line); overflow: hidden; }
+.ss-progress-fill { block-size: 100%; background: var(--accent); border-radius: 5px 0 0 5px; transition: width 240ms ease-out; }
+.ss-progress-stage { margin: 0; color: var(--text-quiet); font-size: 0.9rem; }
+
+/* The scan sheet: the marksheet. */
+.sheet { display: flex; flex-direction: column; gap: 14px; animation: sheet-in 240ms ease-out; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(8px); } }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.sheet-title { font-size: 1.3rem; margin: 0; }
+.sheet-stamp { margin: 0; display: flex; align-items: baseline; gap: 6px; padding: 8px 14px; border: 2px solid var(--accent); border-radius: var(--radius); color: var(--accent-deep); transform: rotate(-2deg); font-family: "Archivo", sans-serif; }
+.sheet-stamp[data-band="ready"] { border-color: var(--pass); color: var(--pass); }
+.sheet-score { font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.sheet-of { font-weight: 600; opacity: 0.8; }
+.sheet-band { font-weight: 700; font-size: 0.85rem; }
+.sheet-file, .sheet-summary { margin: 0; }
+.sheet-summary { color: var(--text-quiet); }
+.sheet-device { margin: 0; color: var(--text-quiet); font-size: 0.88rem; }
+
+.marksheet { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.marksheet li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding-block: 9px; }
+.marksheet .mark { color: var(--pass); margin-block-start: 4px; flex: none; }
+.marksheet .mark-fail { color: var(--accent); }
+.marksheet-copy { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+.marksheet-rule { margin: 0; font-weight: 600; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.marksheet-points { font-weight: 400; color: var(--text-quiet); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.marksheet-evidence { margin: 0; color: var(--text-quiet); font-size: 0.92rem; }
+.marksheet-fix { margin: 0; font-size: 0.92rem; }
+.marksheet-state { font-weight: 700; font-size: 0.8rem; padding-block-start: 4px; white-space: nowrap; }
+.marksheet li[data-passed] .marksheet-state { color: var(--pass); }
+.marksheet li:not([data-passed]) .marksheet-state { color: var(--accent); }
+
+/* A scan that could not grade the file: the sheet says what it saw, no score. */
+.sheet-issue { background: #fbeef0; border-radius: var(--radius); padding: 18px; gap: 10px; }
+.sheet-issue .sheet-title { color: var(--accent-deep); }
+
+/* The raw report, collapsed by default. */
+.sheet-json summary { cursor: pointer; min-block-size: 44px; display: flex; align-items: center; color: var(--text-quiet); font-weight: 600; }
+.sheet-json pre { margin: 0; background: #eceeea; padding: 14px; border-radius: var(--radius-tight); font-size: 0.8rem; overflow: auto; max-block-size: 22rem; }
+
+/* The closing action is a link carrying the primary button's look. */
+a.ss-primary { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); font-weight: 600; padding: 14px 28px; min-height: 48px; text-decoration: none; transition: background 160ms ease-out, transform 120ms ease-out; }
+a.ss-primary:hover { background: var(--accent-deep); color: var(--on-accent); }
+a.ss-primary:active { background: #700e08; transform: translateY(2px); }
+a.ss-primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Chrome skin: footer band a tone step from the page ground. */
+.ss-footer { background: #eceeea; }
+.ss-footer-group { display: flex; flex-direction: column; gap: 10px; }
+.ss-footer-group h3 { font-family: "Archivo", sans-serif; font-size: 0.95rem; margin: 0; }
+.ss-footer-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ss-footer-group a { display: inline-block; padding-block: 4px; }
+
+table caption { caption-side: bottom; text-align: start; color: var(--text-quiet); font-size: 0.88rem; padding-block-start: 8px; }
+
+@media (max-width: 640px) {
+  .sheet-head { flex-direction: column; align-items: flex-start; }
+  .marksheet li { grid-template-columns: auto minmax(0, 1fr); }
+  .marksheet-state { grid-column: 2; padding-block-start: 0; }
+}
+
+/* ── Measured-tell fixes: fills over outlines, space over rules ──────────── */
+/* The tool panel is a fill (one tone step from the page); only the drop zone keeps an edge. */
+.ss-tool { border: 0; }
+/* The FAQ separates questions by space, not rules. */
+.ss-faq { border-block-start: 0; gap: 8px; }
+.ss-faq-item { border-block: 0; }
+/* Section leads keep a reading measure (the kit's 880px head runs to ~107 characters). */
+.ss-head { max-inline-size: min(var(--ss-lead, 880px), 62ch); }
+/* Four- and five-column tables get real widths and scroll in their frame on a phone. */
+.ss-scroll > table { inline-size: 100%; min-inline-size: 740px; }

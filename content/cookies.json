@@ -1,30 +1,25 @@
 {
   "title": "Cookie Policy — Finance Resume Checker",
-  "description": "This site sets no advertising or tracking cookies. Keeping you signed in after a purchase and Stripe checkout are the only places cookies do work.",
+  "description": "Cookie Policy for Finance Resume Checker: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "What this site stores in your browser, and why it is almost nothing.",
+  "heroText": "This page states the cookie policy for Finance Resume Checker. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What we set",
-      "body": "The free check needs no cookies at all. After you buy a plan, a single session cookie keeps you signed in so your rewrite allowance is applied. It carries no identifier beyond that purpose and is removed when you sign out."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "third-party",
-      "title": "Third-party cookies",
-      "body": "Checkout runs on Stripe, which may set its own cookies for payment security and fraud prevention while you pay. Those are governed by Stripe's policies and we do not read them."
-    },
-    {
-      "id": "no-tracking",
-      "title": "No tracking",
-      "body": "No advertising cookies, no cross-site trackers, no analytics profile built about you. If that ever changes, this page changes first, before any tracking starts."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "url": "https://site.example/cookies/"
+    "dateModified": "2026-12-22"
   }
 }
