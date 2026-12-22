@@ -5,7 +5,6 @@
 // usePathname, so aria-current never depends on a page passing its route.
 // Every word comes from lib/ui-strings.ts or the config prop — this file
 // writes none itself.
-import { AccountArea } from "@/components/AccountArea";
 import { Brand, Footer, Header } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
 import { fill, uiStringsFor } from "@/lib/ui-strings";
@@ -18,13 +17,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const t = uiStringsFor(config.language);
   const pathname = usePathname();
   const here = withoutTrailingSlash(currentPath ?? pathname ?? "");
-  const planName = (planId: string) => {
-    if (planId === "free") return t.planFree;
-    if (planId.startsWith("pro_yearly")) return t.planProYearly;
-    if (planId.startsWith("pro")) return t.planPro;
-    if (planId.startsWith("pass")) return t.planPass;
-    return planId;
-  };
   return (
     <Header
       brand={
@@ -46,13 +38,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           {item.label}
         </a>
       ))}
-      actions={
-        // Free-first launch: no account exists to sign into and nothing is for
-        // sale yet, so the header carries no sign-in or checkout control.
-        config.freeFirstLaunch ? undefined : (
-          <AccountArea pricingHref="/pricing/" planName={planName} />
-        )
-      }
+      // Free-first launch: no account exists to sign into and nothing is for
+      // sale yet, so the header carries no sign-in or checkout control.
+      actions={undefined}
       menuLabel={t.menuLabel}
     />
   );
