@@ -46,7 +46,13 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           {item.label}
         </a>
       ))}
-      actions={<AccountArea pricingHref="/pricing/" planName={planName} />}
+      actions={
+        // Free-first launch: no account exists to sign into and nothing is for
+        // sale yet, so the header carries no sign-in or checkout control.
+        config.freeFirstLaunch ? undefined : (
+          <AccountArea pricingHref="/pricing/" planName={planName} />
+        )
+      }
       menuLabel={t.menuLabel}
     />
   );

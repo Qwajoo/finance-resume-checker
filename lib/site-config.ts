@@ -174,6 +174,9 @@ export type SiteConfig = {
    * in-browser computation, and QA replays the acceptance samples against
    * the rendered tool. Absent on capability-era configs. */
   toolSpecs?: ToolSpec[];
+  /** Free-first launch: sign-in, payments and the domain are deferred, so no
+   *  visible sign-in or checkout control is rendered while this is set. */
+  freeFirstLaunch?: { reason: string; deferred: string[] };
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
   runtimeRequirements?: {
