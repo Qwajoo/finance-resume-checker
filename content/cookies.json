@@ -1,0 +1,30 @@
+{
+  "title": "Cookie Policy — Finance Resume Checker",
+  "description": "This site sets no advertising or tracking cookies. Keeping you signed in after a purchase and Stripe checkout are the only places cookies do work.",
+  "h1": "Cookie Policy",
+  "heroText": "What this site stores in your browser, and why it is almost nothing.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What we set",
+      "body": "The free check needs no cookies at all. After you buy a plan, a single session cookie keeps you signed in so your rewrite allowance is applied. It carries no identifier beyond that purpose and is removed when you sign out."
+    },
+    {
+      "id": "third-party",
+      "title": "Third-party cookies",
+      "body": "Checkout runs on Stripe, which may set its own cookies for payment security and fraud prevention while you pay. Those are governed by Stripe's policies and we do not read them."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking",
+      "body": "No advertising cookies, no cross-site trackers, no analytics profile built about you. If that ever changes, this page changes first, before any tracking starts."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://site.example/cookies/"
+  }
+}

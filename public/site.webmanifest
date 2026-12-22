@@ -1,0 +1,16 @@
+{
+  "name": "Finance Resume Checker",
+  "short_name": "Finance Resume Checker",
+  "description": "Check your finance resume free in your browser. Score it against 12 ATS rules for banking, PE, hedge fund and quant roles. No sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f5f4",
+  "theme_color": "#f4f5f4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

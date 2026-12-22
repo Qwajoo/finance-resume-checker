@@ -1,0 +1,167 @@
+{
+ "collection": "finance-role-keywords",
+ "observedAt": "2026-12-22T21:23:49.590Z",
+ "recordCount": 17,
+ "records": [
+  {
+   "name": "Investment banking analyst",
+   "fields": {
+    "sample-keywords": "Financial modelling, DCF, comparable companies, LBO, pitch book",
+    "dcf-definition": "discounted cash flow: valuing a company from its future cash",
+    "lbo-definition": "leveraged buyout: buying a company mostly with borrowed money"
+   },
+   "sourceUrl": "https://quintedge.com/ats-resume-checker"
+  },
+  {
+   "name": "Equity research analyst",
+   "fields": {
+    "sample-keywords": "Earnings model, initiating coverage, sector analysis, target price, Bloomberg",
+    "initiating-coverage-definition": "the first full report on a stock"
+   },
+   "sourceUrl": "https://quintedge.com/ats-resume-checker"
+  },
+  {
+   "name": "Credit analyst / credit risk",
+   "fields": {
+    "sample-keywords": "Credit appraisal, ratio analysis, DSCR, CMA data, expected credit loss",
+    "dscr-definition": "debt service coverage ratio: how many times cash covers loan repayments and interest",
+    "cma-data-definition": "credit monitoring arrangement data: the format Indian banks use to assess working-capital loans"
+   },
+   "sourceUrl": "https://quintedge.com/ats-resume-checker"
+  },
+  {
+   "name": "FP&A analyst",
+   "fields": {
+    "sample-keywords": "Budgeting, forecasting, variance analysis, MIS reporting, Power BI",
+    "full-name": "financial planning and analysis",
+    "variance-analysis-definition": "budget vs actual",
+    "mis-reporting-definition": "regular management reports"
+   },
+   "sourceUrl": "https://quintedge.com/ats-resume-checker"
+  },
+  {
+   "name": "Audit & accounting",
+   "fields": {
+    "sample-keywords": "Statutory audit, Ind AS, GST, reconciliation, month-end close",
+    "ind-as-definition": "Indian Accounting Standards",
+    "gst-definition": "goods and services tax"
+   },
+   "sourceUrl": "https://quintedge.com/ats-resume-checker"
+  },
+  {
+   "name": "Risk management (FRM track)",
+   "fields": {
+    "sample-keywords": "Market risk, VaR, stress testing, Basel, Python",
+    "var-definition": "value at risk: a loss level that should be crossed only rarely, such as on 1 day in 100",
+    "basel-definition": "global rules on how much capital banks must hold"
+   },
+   "sourceUrl": "https://quintedge.com/ats-resume-checker"
+  },
+  {
+   "name": "Price",
+   "fields": {
+    "ats-checker": "$0 / $9 per month",
+    "jobscan": "Paid plans",
+    "resume-worded": "Paid plans",
+    "enhancv": "Paid plans"
+   },
+   "sourceUrl": "https://ats-resumechecker.com/"
+  },
+  {
+   "name": "Free tier",
+   "fields": {
+    "ats-checker": "Yes",
+    "jobscan": "Limited",
+    "resume-worded": "Limited",
+    "enhancv": "Limited"
+   },
+   "sourceUrl": "https://ats-resumechecker.com/"
+  },
+  {
+   "name": "Unlimited scans",
+   "fields": {
+    "ats-checker": "Pro plan",
+    "jobscan": "Paid plan",
+    "resume-worded": "Paid plan",
+    "enhancv": "Paid plan"
+   },
+   "sourceUrl": "https://ats-resumechecker.com/"
+  },
+  {
+   "name": "Instant results",
+   "fields": {
+    "ats-checker": "Sample report",
+    "jobscan": "Yes",
+    "resume-worded": "Yes",
+    "enhancv": "Yes"
+   },
+   "sourceUrl": "https://ats-resumechecker.com/"
+  },
+  {
+   "name": "No signup",
+   "fields": {
+    "ats-checker": "Yes",
+    "jobscan": "Varies",
+    "resume-worded": "Varies",
+    "enhancv": "Varies"
+   },
+   "sourceUrl": "https://ats-resumechecker.com/"
+  },
+  {
+   "name": "AI rewrites",
+   "fields": {
+    "ats-checker": "Pro plan",
+    "jobscan": "Paid plan",
+    "resume-worded": "Paid plan",
+    "enhancv": "Paid plan"
+   },
+   "sourceUrl": "https://ats-resumechecker.com/"
+  },
+  {
+   "name": "Cover letter help",
+   "fields": {
+    "ats-checker": "Pro plan",
+    "jobscan": "Paid plan",
+    "resume-worded": "Paid plan",
+    "enhancv": "Paid plan"
+   },
+   "sourceUrl": "https://ats-resumechecker.com/"
+  },
+  {
+   "name": "Keyword match",
+   "fields": {
+    "weight": "40%",
+    "what-it-checks": "Keywords from the job description, or from the role’s keyword set",
+    "full-marks": "Every keyword appears"
+   },
+   "sourceUrl": "https://quintedge.com/ats-resume-checker"
+  },
+  {
+   "name": "Sections",
+   "fields": {
+    "weight": "20%",
+    "what-it-checks": "Contact, education, experience and skills (20 points each); certifications (10); summary and projects (5 each)",
+    "full-marks": "All seven are present"
+   },
+   "sourceUrl": "https://quintedge.com/ats-resume-checker"
+  },
+  {
+   "name": "Formatting",
+   "fields": {
+    "weight": "20%",
+    "what-it-checks": "Tables or columns, images, details in the header or footer, fonts, file name",
+    "full-marks": "Every check passes"
+   },
+   "sourceUrl": "https://quintedge.com/ats-resume-checker"
+  },
+  {
+   "name": "Numbers in bullets",
+   "fields": {
+    "weight": "20%",
+    "what-it-checks": "Share of experience and project bullets that show a number",
+    "full-marks": "60% or more of bullets have one"
+   },
+   "sourceUrl": "https://quintedge.com/ats-resume-checker"
+  }
+ ]
+}

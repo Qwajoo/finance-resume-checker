@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/entities/band-ready.svg",
+    "/images/entities/band-close.svg",
+    "/images/entities/band-fixable.svg",
+    "/images/entities/band-rebuild.svg",
+    "/images/entities/pricing-price-row.svg",
+    "/images/entities/pricing-rewrites-row.svg",
+    "/images/entities/pricing-duration-row.svg",
+    "/images/entities/pricing-where-row.svg",
+    "/images/entities/pricing-fit-row.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Refund Policy — Finance Resume Checker",
+  "description": "Refund requests are reviewed case by case through the message form. Subscriptions can be cancelled anytime and stay active until the paid period ends.",
+  "h1": "Refund Policy",
+  "heroText": "How refunds work, and what to send when you ask for one.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send a refund request through the message form on our [contact page](/contact/). Include the plan you bought, the payment date, and what went wrong — a rewrite result that was not delivered, a double charge, or a purchase made in error are the usual cases. Each request is reviewed case by case and we reply either way."
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancellation instead of refund",
+      "body": "A Pro subscription can be cancelled anytime from your account settings, and stays active until the period you paid for ends, so there is nothing further to cancel or chase. A 7-Day Pass is a one-time purchase: it never renews, so the only question is whether its first 7 days worked for you."
+    },
+    {
+      "id": "decisions",
+      "title": "How decisions are made",
+      "body": "Requests made soon after a purchase, for a service that clearly did not work, are approved. Requests long after purchase, or for results the plan delivered, usually are not. Approved refunds are returned by the same payment method you used."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "url": "https://site.example/refund/"
+  }
+}
