@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "What the scan gives you",
-      "body": "One upload, one score, and a list of findings you can act on immediately.",
+      "body": "One upload, one score, and a list of findings you can act on straight away.",
       "items": [
         {
           "title": "A 0–100 score",
@@ -27,7 +27,7 @@
         },
         {
           "title": "A pass or fail on every rule",
-          "body": "Each of the 12 rules returns its own finding on your text, from section headings to quantified achievements, showing what an employer's parsing software would read — and where it would stumble."
+          "body": "Each of the 12 rules returns its own finding on your text, from section headings to quantified achievements, showing what an employer's parsing software would read and where it would stumble."
         },
         {
           "title": "A fix for every flagged rule",
@@ -35,18 +35,18 @@
         },
         {
           "title": "An honest scope",
-          "body": "The checker measures what applicant tracking software can read in your document. It cannot judge your experience or predict an interview, and the free scan does not rewrite your resume — that rewriting is what the paid plans sell."
+          "body": "The checker measures what applicant tracking software can read in your document. It cannot judge your experience or predict an interview, and the free scan does not rewrite your resume. Rewriting is what the paid plans sell."
         }
       ]
     },
     {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "Three steps, and each one happens on this page. Nothing is installed and nothing is sent away.",
+      "body": "Every step happens on this page. Nothing is installed and nothing is sent away.",
       "steps": [
         {
           "title": "Choose your file",
-          "body": "Select a PDF or DOCX of your resume — the two formats finance recruiters ask for. Parsing happens on your own device: the text layer is read in your browser and the file itself never leaves it. That is also why the scan needs no account and sets no daily limit."
+          "body": "Select a PDF or DOCX of your resume, the two formats finance recruiters ask for. Parsing happens on your own device: the text layer is read in your browser and the file itself never leaves it. That is also why the scan needs no account and sets no daily limit."
         },
         {
           "title": "The 12 rules score your resume",
@@ -58,61 +58,61 @@
         },
         {
           "title": "Repeat until it's ready",
-          "body": "There is no limit on scans, so rerun the check after every round of edits. The score updates with each version, letting you confirm each change moved the number before you send the application."
+          "body": "There is no limit on scans, so rerun the check after every round of edits. The score updates with each version, so you can confirm each change moved the number before you send the application."
         }
       ]
     },
     {
       "id": "twelve-rules",
       "title": "The 12 rules behind your score",
-      "body": "Every rule the checker scores is published here, with the weight it carries — 100 points in total. Nothing is hidden behind a sign-up, and the same 12 rules score every resume the same way on every scan.",
+      "body": "Every rule the checker scores is published here, with the weight it carries, 100 points in total. Nothing is hidden behind a sign-up, and the same 12 rules score every resume the same way on every scan.",
       "items": [
         {
-          "title": "Machine-readable text — 10 points",
+          "title": "Machine-readable text (10 points)",
           "body": "The file must carry a real text layer. A scanned image or a resume exported as flat graphics gives parsing software nothing to read, and this rule fails immediately regardless of how the page looks."
         },
         {
-          "title": "Standard section headings — 10 points",
+          "title": "Standard section headings (10 points)",
           "body": "Sections named Experience, Education and Skills are recognised by every screening system. Inventive headings such as My Journey leave a parser guessing what content sits under them."
         },
         {
-          "title": "Single-column layout — 8 points",
+          "title": "Single-column layout (8 points)",
           "body": "Multi-column designs can reorder text when parsed: your education may be read as part of a job. One straight column keeps every line in the order you wrote it."
         },
         {
-          "title": "No tables or text boxes — 8 points",
+          "title": "No tables or text boxes (8 points)",
           "body": "Tables and text boxes often lose their cell order during parsing, scattering dates and job titles. The same content as plain lines survives intact."
         },
         {
-          "title": "Contact details in the body — 8 points",
+          "title": "Contact details in the body (8 points)",
           "body": "Names, phone numbers and email addresses placed in a document header or footer are skipped by many parsers, leaving a recruiter with no way to reach you."
         },
         {
-          "title": "Consistent date format — 7 points",
-          "body": "One date style throughout — for example Mon YYYY for every role and degree. Mixed formats make employment timelines harder to read and can shorten what a system calculates as your experience."
+          "title": "Consistent date format (7 points)",
+          "body": "One date style throughout, for example Mon YYYY for every role and degree. Mixed formats make employment timelines harder to read and can shorten what a system calculates as your experience."
         },
         {
-          "title": "One-page length — 10 points",
+          "title": "One-page length (10 points)",
           "body": "For finance roles up to associate level, a one page resume is the working norm at banks and funds. Two pages for the same stage of career is a structural flag, not a style choice."
         },
         {
-          "title": "Standard fonts — 5 points",
+          "title": "Standard fonts (5 points)",
           "body": "Common typefaces map cleanly to the characters a parser expects. Decorative fonts can substitute or drop characters, turning a clean file into garbled text downstream."
         },
         {
-          "title": "No photos or icons — 6 points",
+          "title": "No photos or icons (6 points)",
           "body": "Photographs, rating bars and skill icons are read as images, not information, and can push readable text out of position. Text states your skills better than graphics do."
         },
         {
-          "title": "Strong action verbs — 6 points",
-          "body": "Bullets that open with what you did — built, modelled, executed, closed — read as achievements. Passive openings read as job descriptions and lose the reader in the first line."
+          "title": "Strong action verbs (6 points)",
+          "body": "Bullets that open with what you did (built, modelled, executed, closed) read as achievements. Passive openings read as job descriptions and lose the reader in the first line."
         },
         {
-          "title": "Quantified achievements — 12 points",
+          "title": "Quantified achievements (12 points)",
           "body": "Numbers are the strongest signal on a finance resume: deal size, portfolio return, budget owned, hours saved. The heaviest content weight goes to bullets that carry them."
         },
         {
-          "title": "Job description keywords — 10 points",
+          "title": "Job description keywords (10 points)",
           "body": "Mirror the job description keywords for the skills and systems the role names, in the words the posting uses. A strong resume keyword match is what puts you in a recruiter's filtered shortlist."
         }
       ]
@@ -186,13 +186,13 @@
     {
       "id": "closing",
       "title": "Check your finance resume now",
-      "body": "Drop in your PDF or DOCX on this page and read your score in under a minute — the scan is free."
+      "body": "Drop in your PDF or DOCX on this page and read your score in under a minute. The scan is free."
     }
   ],
   "faq": [
     {
       "question": "Is the scan really free?",
-      "answer": "Yes. The full check — the 0–100 score, all 12 rule findings and the rule-based fix suggestions — is free, with no account and no limit on how many versions you scan. The paid plans sell a different job entirely: AI rewriting of your flagged bullets and a formatted one-page DOCX export. Those are the only things on this site that cost money."
+      "answer": "Yes. The full check is free: the 0–100 score, all 12 rule findings and the rule-based fix suggestions, with no account and no limit on how many versions you scan. The paid plans sell a different job entirely, AI rewriting of your flagged bullets plus a formatted one-page DOCX export. Those are the only things on this site that cost money."
     },
     {
       "question": "Is my resume uploaded to a server?",
@@ -216,7 +216,7 @@
     },
     {
       "question": "How do I cancel a plan or get a refund?",
-      "answer": "Monthly and yearly plans can be cancelled at any time, and the [refund policy](/refund/) sets out when a payment is returned and how to request it. The 7-Day Pass is a one-time purchase with nothing that renews, so there is nothing to cancel on it — it simply expires after seven days."
+      "answer": "Monthly and yearly plans can be cancelled at any time, and the [refund policy](/refund/) sets out when a payment is returned and how to request it. The 7-Day Pass is a one-time purchase with nothing that renews, so there is nothing to cancel on it: it simply expires after seven days."
     },
     {
       "question": "Does the site track me with cookies?",

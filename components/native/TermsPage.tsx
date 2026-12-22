@@ -14,7 +14,7 @@ export default function TermsPage({ route, content, config }: NativeRouteProps) 
       <a className="ss-skip" href="#main">
         {t.skipLink}
       </a>
-      <SiteHeader config={config} current={route} />
+      <SiteHeader config={config} />
       <main id="main">
         <header className="page-head">
           <h1>{content.h1}</h1>

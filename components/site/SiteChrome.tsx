@@ -1,13 +1,30 @@
-// The site's chrome: the header row and the footer columns every page renders.
-// Pages pass the site config and the route they sit on. Every word comes from
-// lib/ui-strings.ts or lib/site-config.json — this file writes none itself.
-import { Brand, Footer, Header } from "@/components/Layout";
-import type { Route, SiteConfig } from "@/lib/site-config";
-import { fill, uiStringsFor } from "@/lib/ui-strings";
+"use client";
 
-export function SiteHeader({ config, current }: { config: SiteConfig; current?: Route | string }) {
+// The site's chrome: the header row and the footer columns every page renders.
+// Pages pass the site config in as a prop; the active nav item comes from
+// usePathname, so aria-current never depends on a page passing its route.
+// Every word comes from lib/ui-strings.ts or the config prop — this file
+// writes none itself.
+import { AccountArea } from "@/components/AccountArea";
+import { Brand, Footer, Header } from "@/components/Layout";
+import type { SiteConfig } from "@/lib/site-config";
+import { fill, uiStringsFor } from "@/lib/ui-strings";
+import { usePathname } from "next/navigation";
+
+const withoutTrailingSlash = (path: string) =>
+  path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
-  const currentHref = typeof current === "string" ? current : current?.path;
+  const pathname = usePathname();
+  const here = withoutTrailingSlash(currentPath ?? pathname ?? "");
+  const planName = (planId: string) => {
+    if (planId === "free") return t.planFree;
+    if (planId.startsWith("pro_yearly")) return t.planProYearly;
+    if (planId.startsWith("pro")) return t.planPro;
+    if (planId.startsWith("pass")) return t.planPass;
+    return planId;
+  };
   return (
     <Header
       brand={
@@ -21,10 +38,15 @@ export function SiteHeader({ config, current }: { config: SiteConfig; current?: 
         />
       }
       links={config.nav.map((item) => (
-        <a key={item.href} href={item.href} aria-current={currentHref === item.href ? "page" : undefined}>
+        <a
+          key={item.href}
+          href={item.href}
+          aria-current={here === withoutTrailingSlash(item.href) ? "page" : undefined}
+        >
           {item.label}
         </a>
       ))}
+      actions={<AccountArea pricingHref="/pricing/" planName={planName} />}
       menuLabel={t.menuLabel}
     />
   );

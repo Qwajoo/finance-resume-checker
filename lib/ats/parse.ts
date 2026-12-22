@@ -456,9 +456,16 @@ export async function parsePdf(bytes: Uint8Array): Promise<ParsedDocument | null
 
   const rows = segments.length ? rowsFromSegments(segments) : [];
   const { columnRows, tableColumns } = layoutFacts(rows);
+  // A page whose content streams carry no text operators at all is an
+  // image-only scan: there is no text to recover, and sweeping the raw bytes
+  // would only read the file's own dictionary syntax back as words.
+  const imageOnly =
+    segments.length === 0 && contents.length > 0 && contents.every((content) => !/\b(?:Tj|TJ)\b/.test(content));
   const text = segments.length
     ? rows.map((row) => row.map((segment) => segment.text.trim()).join("  ")).join("\n")
-    : fallbackPdfText(raw);
+    : imageOnly
+      ? ""
+      : fallbackPdfText(raw);
 
   const declaredCount = Math.max(0, ...[...raw.matchAll(/\/Count\s+(\d+)/g)].map((match) => Number(match[1])));
   const pages = pageList.length || (declaredCount ? Math.min(declaredCount, 500) : text.trim() ? 1 : 0);

@@ -249,30 +249,32 @@ function ReportSheet({ outcome, t }: { outcome: ReportOutcome; t: UiStrings }) {
           ? t.resultAllClear
           : fill(t.resultSummary, { failed: failed.length, total: report.rules.length })}
       </p>
-      <ol className="marksheet">
-        {report.rules.map((rule) => (
-          <li key={rule.id} data-passed={rule.passed ? "" : undefined}>
-            <Mark passed={rule.passed} />
-            <div className="marksheet-copy">
-              <p className="marksheet-rule">
-                <span className={rule.passed ? undefined : "marksheet-fail"}>{ruleTitle(rule.id, t)}</span>
-                <span className="marksheet-points">
-                  {fill(t.resultPoints, { points: rule.passed ? rule.points : 0 })}
-                </span>
-              </p>
-              <p className="marksheet-evidence">{evidence(rule, t)}</p>
-              {rule.passed ? null : (
-                <p className="marksheet-fix">
-                  <strong>{t.resultFixLabel}</strong> {ruleFix(rule.id, t)}
+      <div className="marksheet-scroll">
+        <ol className="marksheet">
+          {report.rules.map((rule) => (
+            <li key={rule.id} data-passed={rule.passed ? "" : undefined}>
+              <Mark passed={rule.passed} />
+              <div className="marksheet-copy">
+                <p className="marksheet-rule">
+                  <span className={rule.passed ? undefined : "marksheet-fail"}>{ruleTitle(rule.id, t)}</span>
+                  <span className="marksheet-points">
+                    {fill(t.resultPoints, { points: rule.passed ? rule.points : 0 })}
+                  </span>
                 </p>
-              )}
-            </div>
-            <span className="marksheet-state" data-passed={rule.passed ? "" : undefined}>
-              {rule.passed ? t.resultPass : t.resultFail}
-            </span>
-          </li>
-        ))}
-      </ol>
+                <p className="marksheet-evidence">{evidence(rule, t)}</p>
+                {rule.passed ? null : (
+                  <p className="marksheet-fix">
+                    <strong>{t.resultFixLabel}</strong> {ruleFix(rule.id, t)}
+                  </p>
+                )}
+              </div>
+              <span className="marksheet-state" data-passed={rule.passed ? "" : undefined}>
+                {rule.passed ? t.resultPass : t.resultFail}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
       <p className="sheet-device">{t.resultOnDevice}</p>
       <details className="sheet-json">
         <summary>{t.resultJson}</summary>
@@ -518,6 +520,24 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           {primaryLabel}
         </PrimaryAction>
       </div>
+      <Fields>
+        <Field className="ss-role-row" label={t.roleLabel} htmlFor="scan-role">
+          <select
+            id="scan-role"
+            name="role"
+            data-tool-input="role"
+            value={role}
+            onChange={(event) => setRole(event.target.value)}
+          >
+            <option value="">{t.roleGeneral}</option>
+            {ROLES.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </Fields>
     </form>
   );
 
@@ -534,7 +554,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <a className="ss-skip" href="#main">
         {t.skipLink}
       </a>
-      <SiteHeader config={config} current="/" />
+      <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="tool" title={content.h1} intro={content.heroText}>
           <div data-capability="finance-resume-ats-scan" data-operation="scan">
@@ -545,30 +565,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               error={errorCode}
               input={scanForm}
               result={result}
-              options={
-                <>
-                  <Fields>
-                    <Field label={t.roleLabel} htmlFor="scan-role">
-                      <select
-                        id="scan-role"
-                        name="role"
-                        data-tool-input="role"
-                        value={role}
-                        onChange={(event) => setRole(event.target.value)}
-                      >
-                        <option value="">{t.roleGeneral}</option>
-                        {ROLES.map((name) => (
-                          <option key={name} value={name}>
-                            {name}
-                          </option>
-                        ))}
-                      </select>
-                    </Field>
-                  </Fields>
-                  <p className="ss-hint">{t.roleHelp}</p>
-                </>
-              }
-              optionsLabel={t.optionsLabel}
             />
           </div>
         </HeroTool>

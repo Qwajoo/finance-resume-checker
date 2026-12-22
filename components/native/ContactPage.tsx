@@ -102,7 +102,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
       <a className="ss-skip" href="#main">
         {t.skipLink}
       </a>
-      <SiteHeader config={config} current={route} />
+      <SiteHeader config={config} />
       <main id="main">
         <article>
           <header className="page-head">

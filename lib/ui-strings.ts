@@ -123,6 +123,11 @@ const primary = {
   skipLink: "Skip to content",
   footerCopyright: "© {year} Finance Resume Checker",
 
+  planFree: "Free",
+  planPro: "Pro monthly",
+  planProYearly: "Pro yearly",
+  planPass: "7-Day Pass",
+
   contactNameLabel: "Name (optional)",
   contactEmailLabel: "Your email",
   contactMessageLabel: "Message",

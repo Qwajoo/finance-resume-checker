@@ -42,14 +42,17 @@
   --color-bad-line: var(--bad-line);
 
   --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+  --radius-control: var(--radius-tight);
 }
+
+/* Names the kit's AccountArea (the header's sign-in control) reads; they follow the site's own tokens. */
+:root { --text-muted: var(--text-quiet); --radius-control: var(--radius-tight); }
 
 /* ===== Finance Resume Checker — site skin (chrome + scan sheet look) ===== */
 
 /* Skip link: the first focusable element on every page. */
-.ss-skip { position: absolute; inset-inline-start: -100vw; inset-block-start: 0; z-index: 40; background: var(--surface); color: var(--text); border: 2px solid var(--line-strong); border-radius: var(--radius-tight); padding: 12px 18px; font-weight: 600; }
-.ss-skip:focus { inset-inline-start: 12px; inset-block-start: 12px; }
+.ss-skip { position: absolute; inset-inline-start: 16px; inset-block-start: 16px; z-index: 40; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; background: var(--surface); color: var(--text); border-radius: var(--radius-tight); font-weight: 600; }
+.ss-skip:focus, .ss-skip:focus-visible { inline-size: auto; block-size: auto; clip-path: none; padding: 12px 18px; border: 2px solid var(--line-strong); }
 
 /* The scan form is layout-invisible; its children join the tool part's flex column. */
 .ss-form-contents, .ss-drop-wrap { display: contents; }
@@ -137,3 +140,20 @@ table caption { caption-side: bottom; text-align: start; color: var(--text-quiet
 .ss-head { max-inline-size: min(var(--ss-lead, 880px), 62ch); }
 /* Four- and five-column tables get real widths and scroll in their frame on a phone. */
 .ss-scroll > table { inline-size: 100%; min-inline-size: 740px; }
+
+/* The whole loop — input, action, role, result — fits one 1440×900 screen. */
+body .ss-hero-tool .ss-drop { min-block-size: clamp(8.5rem, 18svh, 12rem); }
+.marksheet-scroll {
+  max-block-size: 200px;
+  overflow-y: auto;
+  padding-inline-end: 10px;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.ss-field.ss-role-row { display: flex; align-items: center; gap: 12px; }
+.ss-role-row .ss-field-label { flex: none; margin: 0; }
+.ss-role-row .ss-field-control { flex: 1; max-inline-size: 26rem; margin: 0; }
+@media (max-width: 640px) {
+  .marksheet-scroll { max-block-size: 184px; }
+  .ss-field.ss-role-row { flex-direction: column; align-items: stretch; gap: 4px; }
+}
