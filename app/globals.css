@@ -134,6 +134,16 @@
 .rewrite-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
 .rewrite-pair { display: grid; gap: 0.35rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
 .rewrite-pair:last-child { border-bottom: 0; padding-bottom: 0; }
+.ss-quiet-link {
+  display: inline-block;
+  padding: 0.25rem 0;
+  min-height: 24px;
+  color: var(--accent, #A61E22);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ss-quiet-link:hover { color: var(--ink, #17202B); }
+
 .rewrite-before { margin: 0; color: var(--text-quiet); font-size: 0.92rem; }
 .rewrite-before::before { content: "Was: "; font-weight: 600; color: var(--text-quiet); }
 .rewrite-after { margin: 0; font-weight: 600; }

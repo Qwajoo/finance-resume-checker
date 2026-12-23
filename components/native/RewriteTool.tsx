@@ -44,6 +44,8 @@ export default function RewriteTool({ t }: { t: UiStrings }) {
   const [remaining, setRemaining] = useState<number | null>(null);
   const [fail, setFail] = useState<Fail | null>(null);
   const [salesReady, setSalesReady] = useState(false);
+  const [signInReady, setSignInReady] = useState(false);
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const areaRef = useRef<HTMLTextAreaElement | null>(null);
   const resultRef = useRef<HTMLDivElement | null>(null);
 
@@ -58,6 +60,22 @@ export default function RewriteTool({ t }: { t: UiStrings }) {
       })
       .catch(() => {
         if (alive) setSalesReady(false);
+      });
+    fetch("/api/auth/config")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((c) => {
+        if (alive) setSignInReady(Boolean(c && c.sign_in_ready));
+      })
+      .catch(() => {
+        /* sign-in link stays hidden */
+      });
+    fetch("/api/auth/me")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m) => {
+        if (alive) setSignedIn(Boolean(m && m.signed_in));
+      })
+      .catch(() => {
+        if (alive) setSignedIn(false);
       });
     return () => {
       alive = false;
@@ -87,6 +105,11 @@ export default function RewriteTool({ t }: { t: UiStrings }) {
     if (!text || busy) return;
     setBusy(true);
     setFail(null);
+    if (signedIn === false) {
+      setBusy(false);
+      setFail({ kind: "auth" });
+      return;
+    }
     try {
       const response = await fetch("/api/rewrite", {
         method: "POST",
@@ -204,6 +227,13 @@ export default function RewriteTool({ t }: { t: UiStrings }) {
           >
             {failBody}
           </p>
+          {fail.kind === "auth" && signedIn === false && signInReady ? (
+            <p className="ss-rewrite-note">
+              <a className="ss-quiet-link" href="/api/auth/google/start">
+                {t.rewriteSignInLabel}
+              </a>
+            </p>
+          ) : null}
           {blocked && salesReady ? (
             <OfferCard
               moment="limit"
