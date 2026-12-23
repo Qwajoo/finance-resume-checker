@@ -31,6 +31,33 @@
       ]
     },
     {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers on buying, cancelling and refunds. Full terms live on the refund and terms pages."
+    },
+    {
+      "id": "example",
+      "title": "What a paid rewrite changes",
+      "body": "The free scan flags a bullet and states what is missing; the paid rewrite turns it into finance-standard wording. The pair below is an illustrative example of one flagged bullet before and after a Single Polish rewrite — an example of the work, not a customer quote.",
+      "table": {
+        "caption": "Example: one flagged bullet before and after a paid rewrite",
+        "columns": [
+          "Before — flagged by the free scan",
+          "After — Single Polish rewrite"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Responsible for helping with financial reports and month-end closing work for the team.",
+              "Rebuilt the month-end close model in Excel, cutting the reporting cycle from 9 to 6 days across 3 business units."
+            ],
+            "status": "working",
+            "recordKey": "pricing-example"
+          }
+        ]
+      }
+    },
+    {
       "id": "comparison",
       "title": "What separates the plans",
       "body": "Each row is a difference between the plans; the cards above carry the prices and quotas.",
@@ -104,11 +131,6 @@
           }
         ]
       }
-    },
-    {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "Answers on buying, cancelling and refunds. Full terms live on the refund and terms pages."
     }
   ],
   "faq": [

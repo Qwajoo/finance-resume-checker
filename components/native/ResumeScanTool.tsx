@@ -26,6 +26,7 @@ import {
 } from "@/lib/ats/rules";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 import { OfferCard, type PaywallOffer } from "@/components/Paywall";
+import { track } from "@/lib/shipsite-events";
 
 type ReportOutcome = Extract<ScanOutcome, { kind: "report" }>;
 type UnscannableOutcome = Extract<ScanOutcome, { kind: "unscannable" }>;
@@ -365,6 +366,8 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
     if (!file) return;
     setBusy(true);
     setOutcome(null);
+    // First-party funnel step: the visitor actually started a scan.
+    track("tool_start", { tool: "resume_scan" });
     setStage({ pct: 15, label: t.progressReading });
     try {
       await tick(220);
@@ -376,6 +379,10 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
       setStage({ pct: 100, label: t.progressScoring });
       setOutcome(result);
       setBusy(false);
+      if (result.kind !== "error") {
+        // First-party funnel step: a scan finished and a result is shown.
+        track("result_produced", { tool: "resume_scan", score: (result as { score?: number }).score ?? -1 });
+      }
       setTimeout(() => setStage(null), 400);
       resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     } catch {

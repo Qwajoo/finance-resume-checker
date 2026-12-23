@@ -17,9 +17,11 @@ export type PayCtaProps = {
   moment?: "page" | "result" | "export" | "wait" | "limit" | "return";
   className?: string;
   children: ReactNode;
+  /** Shown in place of the buy control when the Worker is not selling yet (no live keys, sales paused). */
+  fallback?: ReactNode;
 };
 
-export default function PayCta({ plan, offer, moment = "page", className, children }: PayCtaProps) {
+export default function PayCta({ plan, offer, moment = "page", className, children, fallback }: PayCtaProps) {
   const [state, setState] = useState<"loading" | "ready" | "off">("loading");
   useEffect(() => {
     let alive = true;
@@ -35,6 +37,7 @@ export default function PayCta({ plan, offer, moment = "page", className, childr
       alive = false;
     };
   }, []);
+  if (state === "off" && fallback) return <>{fallback}</>;
   if (state !== "ready") return null;
   const params = new URLSearchParams({ plan });
   if (offer) params.set("offer", offer);

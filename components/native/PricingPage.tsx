@@ -58,6 +58,7 @@ function PlanCards({ section, t }: { section: PageSection; t: UiStrings }) {
                 plan={tierCheckout[item.title]}
                 offer={tierCheckout[item.title]}
                 moment="page"
+                fallback={<p className="plan-note">Coming soon — buying opens when payment goes live.</p>}
               >
                 {tierCheckout[item.title] === "single_polish" ? t.planBuySingle : t.planBuySeason}
               </PayCta>
@@ -138,7 +139,7 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const faq = content.faq ?? [];
-  const lastSection = content.sections[content.sections.length - 1];
+  const faqItems = content.faq ?? [];
   return (
     <>
       <a className="ss-skip" href="#main">{t.skipLink}</a>
@@ -149,12 +150,15 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <p className="page-lead">{inline(content.heroText)}</p>
         </header>
         {content.sections.map((section) =>
-          section.id === lastSection.id && faq.length ? (
+          section.id === "faq" && faqItems.length ? (
             <Section key={section.id} id={section.id} title={section.title} lead={section.body || undefined}>
               <FaqList faq={faq} />
             </Section>
           ) : (
-            renderSection(section, content, t)
+            section.id === "example" && section.table ? (
+            <ComparisonTable table={section.table} />
+          ) :
+          renderSection(section, content, t)
           ),
         )}
       </main>
