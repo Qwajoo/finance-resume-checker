@@ -127,6 +127,20 @@ const primary = {
   planPro: "Single Polish",
   planProYearly: "Season Pass",
   planPass: "Season Pass",
+  planMostPopular: "Most popular",
+  planBuySingle: "Get Single Polish — $9.90",
+  planBuySeason: "Get Season Pass — $29",
+  // The after-result offer (the PRD's result-position moment): the entry plan
+  // straight to its checkout, the Season Pass named beside it as the
+  // comparison. The numbers are the pricing contract's ($9.90 / 6 rewrites;
+  // $29 / 30 rewrites / 90 days).
+  offerResultTitle: "Unlock AI deep rewrites & DOCX export",
+  offerBullet1: "6 AI rewrites of your flagged bullets, tuned to Wall Street wording",
+  offerBullet2: "A strict one-page Wall Street-format DOCX, ready to submit",
+  offerBullet3: "One deep diagnosis of the whole resume, not just the score",
+  offerButton: "Get Single Polish — $9.90",
+  offerTerms: "One-time payment. Nothing renews.",
+  offerCompare: "Targeting applications all season? The Season Pass gives 30 rewrites across 90 days for $29 once. The free check stays free either way.",
   // The header's account area (components/AccountArea.tsx renders these as props).
   accountLabel: "Account",
   accountSignIn: "Sign in",

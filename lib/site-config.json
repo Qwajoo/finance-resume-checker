@@ -212,6 +212,44 @@
       "copyContractRef": "copy:4f0d87507ec7a1a9a19adfbbfc33a8ca8a35fffd14a36aa1a91f67c2314ca0f4",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/investment-banking-resume-checker/",
+      "contentKey": "investment-banking-resume-checker",
+      "title": "Investment Banking Resume Checker — Free ATS Check",
+      "description": "Run a free, no-account ATS-style check built for investment banking resumes: an IB keyword lexicon, the site's 12 published rules, and a fix for every finding.",
+      "index": true,
+      "canonical": "/investment-banking-resume-checker/",
+      "navLabel": "IB Resume Checker",
+      "role": "tool",
+      "routeArchetype": "tool_page",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/investment-banking-resume-checker/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
     }
   ],
   "nav": [
@@ -710,7 +748,8 @@
     "requiresAuth": true,
     "requiresBilling": false
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
+  "googleSiteVerification": "_8hg2Gx9BFeA8_mrJtPztfUss4tfwPOP7s5PutJqfbQ",
   "freeFirstLaunch": {
     "reason": "live_keys_missing",
     "deferred": [

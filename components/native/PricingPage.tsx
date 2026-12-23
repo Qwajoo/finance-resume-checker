@@ -1,10 +1,10 @@
-// The pricing page: the four plans side by side, what separates them, and the
-// billing questions. Sales are paused for this launch (publicSalesAllowed is
-// false in lib/site-config.json), so the page states every plan and price but
-// renders no checkout control; the free check needs no card and its button
-// leads straight back to the tool. Every word renders from content/pricing.json
-// or lib/ui-strings.ts.
+// The pricing page: the three plans side by side, what separates them, and the
+// billing questions. The paid tiers' buy buttons are PayCta controls: they only
+// render once the Worker's /api/pay/status reports this project's products
+// (test checkout on the preview, live on production), so no visitor meets a
+// dead checkout. Every word renders from content/pricing.json or lib/ui-strings.ts.
 import { Section, inline } from "@/components/Layout";
+import PayCta from "@/components/PayCta";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { PageContent, PageSection, PageTable } from "@/lib/content";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -29,13 +29,19 @@ function splitPrice(body: string) {
 
 function PlanCards({ section, t }: { section: PageSection; t: UiStrings }) {
   const plans = section.items ?? [];
+    const tierCheckout: Record<string, string> = { "Single Polish": "single_polish", "Season Pass": "season_pass" };
+  // The pricing contract's recommended tier (pricing.md: most_popular on
+  // single_polish) — the entry offer, marked so the page reads as a pricing
+  // page (P16) and the cheapest way in is where the eye lands first.
+  const RECOMMENDED_TIER = "Single Polish";
   return (
     <div className="plan-grid">
       {plans.map((item) => {
         const price = splitPrice(item.body);
-        const featured = /save\s+\d+%/.test(price.term);
+        const featured = item.title === RECOMMENDED_TIER;
         return (
           <article key={item.title} className="plan-card" data-featured={featured ? "" : undefined}>
+            {featured ? <p className="plan-badge">{t.planMostPopular}</p> : null}
             <h3 className="plan-name">{item.title}</h3>
             <p className="plan-price">
               <span className="plan-figure">{price.figure || "—"}</span>
@@ -46,6 +52,15 @@ function PlanCards({ section, t }: { section: PageSection; t: UiStrings }) {
               <a className="ss-btn ss-btn-primary plan-cta" href="/">
                 {t.scanPrimary}
               </a>
+            ) : tierCheckout[item.title] ? (
+              <PayCta
+                className="ss-btn ss-btn-primary plan-cta"
+                plan={tierCheckout[item.title]}
+                offer={tierCheckout[item.title]}
+                moment="page"
+              >
+                {tierCheckout[item.title] === "single_polish" ? t.planBuySingle : t.planBuySeason}
+              </PayCta>
             ) : null}
           </article>
         );
@@ -102,7 +117,7 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
     return (
       <Section key={section.id} id={section.id} title={section.title} lead={section.body || undefined}>
         <PlanCards section={section} t={t} />
-        <p className="plan-note">Sales are paused in this launch: the prices above are what the checkout will charge when it opens. The free check needs no card.</p>
+        <p className="plan-note">Each paid plan is a one-time payment on the provider&apos;s secure checkout — no subscription, and the free check needs no card. Single Polish is $9.90 once; Season Pass is $29 once and covers 90 days of rewrites.</p>
       </Section>
     );
   }

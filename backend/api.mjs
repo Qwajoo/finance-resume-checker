@@ -5,10 +5,17 @@
 // calls the owner's Gemini key and counts against the account's plan; the
 // contact form stores into shipsite_contact_messages.
 //
-// Sales are paused for this launch (publicSalesAllowed is false in
-// lib/site-config.json): no payment products, prices or webhook exist, so
-// the checkout, return and portal routes answer with honest human pages —
-// never a provider redirect and never raw JSON a visitor would have to read.
+// Paid plans are one-time purchases on the owner's Waffo store (pricing
+// contract: Single Polish $9.90 once, Season Pass $29 once / 90 days).
+// GET /api/pay/checkout persists a pending order bound to the buyer (or
+// guest) session, then redirects to the provider's hosted checkout;
+// /api/pay/return verifies the original provider order server-side and
+// grants it with one atomic idempotent update keyed by the same grant the
+// webhook uses. Anything pending, refunded, mismatched or unverifiable
+// stays ungranted. Every visitor-facing failure is an honest human page —
+// never a provider redirect and never raw JSON.
+
+import { payKeys, createCheckoutSession, findOrderByRef, verifyWebhookSignature } from "./waffo.mjs";
 
 const SESSION_COOKIE = "frc_session";
 const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
@@ -17,6 +24,15 @@ const RATE_PER_MINUTE = 20;
 const RESULT_TTL_MS = 60 * 60 * 1000;
 const INDUSTRIES = new Set(["ib", "pe", "hf", "quant"]);
 const AGGREGATE_STRIP = ["sid", "attempt_id", "checkout_id", "checkout_reference", "order_id", "email"];
+
+// The pricing contract's onetime tiers: what the catalog charges, what a
+// paid order entitles, and how long it lasts. Product ids come from
+// wrangler.toml vars so preview and production can never cross modes.
+const TIER_CATALOG = {
+  single_polish: { name: "Single Polish", amountCents: 990, validDays: null, productVar: "WAFFO_PRODUCT_SINGLE_POLISH" },
+  season_pass: { name: "Season Pass", amountCents: 2900, validDays: 90, productVar: "WAFFO_PRODUCT_SEASON_PASS" },
+};
+
 
 // Rewrite results live just long enough for GET /api/rewrite/:id to hand the
 // same result back without spending a second count (the contract's
@@ -80,36 +96,49 @@ function sessionCookie(value, maxAgeSeconds) {
   return `${SESSION_COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSeconds}`;
 }
 
-async function planFor(env, accountId) {
-  const order = await db(env)
-    .prepare("SELECT plan_id FROM orders WHERE account_id = ? AND status = 'paid' ORDER BY updated_at DESC LIMIT 1")
-    .bind(accountId)
-    .first();
-  const row = await db(env)
-    .prepare("SELECT id, rewrite_allowance FROM plans WHERE id = ? AND active = 1")
-    .bind(order?.plan_id ?? "free")
-    .first();
-  return row ?? { id: "free", rewrite_allowance: 0 };
-}
-
-async function usedThisPeriod(env, accountId) {
-  const period = new Date().toISOString().slice(0, 7);
-  const row = await db(env)
-    .prepare("SELECT rewrite_count FROM usage WHERE account_id = ? AND period = ?")
-    .bind(accountId, period)
-    .first();
-  return row?.rewrite_count ?? 0;
-}
-
-async function countUsage(env, accountId) {
-  const period = new Date().toISOString().slice(0, 7);
-  await db(env)
+async function activePaidOrder(env, account, planId) {
+  const now = Date.now();
+  let rows = await db(env)
     .prepare(
-      `INSERT INTO usage (account_id, period, rewrite_count) VALUES (?, ?, 1)
-       ON CONFLICT (account_id, period) DO UPDATE SET rewrite_count = rewrite_count + 1`,
+      "SELECT id, plan_id, expires_at FROM orders WHERE account_id = ? AND plan_id = ? AND status = 'paid' ORDER BY updated_at DESC",
     )
-    .bind(accountId, period)
-    .run();
+    .bind(account.account_id, planId)
+    .all();
+  if (!(rows.results ?? []).length && account.email) {
+    // A guest bought without an account; bind them once they sign in
+    // with the same email.
+    rows = await db(env)
+      .prepare(
+        "SELECT id, plan_id, expires_at FROM orders WHERE account_id IS NULL AND buyer_email = ? AND plan_id = ? AND status = 'paid' ORDER BY updated_at DESC",
+      )
+      .bind(account.email, planId)
+      .all();
+  }
+  return (rows.results ?? []).find((o) => !o.expires_at || o.expires_at > now) ?? null;
+}
+
+async function rewriteLedgerUsed(env, orderId) {
+  const row = await db(env)
+    .prepare("SELECT COUNT(*) AS n FROM rewrite_ledger WHERE order_id = ?")
+    .bind(orderId)
+    .first();
+  return row?.n ?? 0;
+}
+
+/** One paid tier wins: Season Pass while inside its 90-day window, then
+ * any Single Polish order with rewrites left in its ledger. */
+async function planFor(env, account) {
+  const pass = await activePaidOrder(env, account, "season_pass");
+  if (pass) {
+    const used = await rewriteLedgerUsed(env, pass.id);
+    return { id: "season_pass", rewrite_allowance: 30, used, orderId: pass.id, expires_at: pass.expires_at };
+  }
+  const polish = await activePaidOrder(env, account, "single_polish");
+  if (polish) {
+    const used = await rewriteLedgerUsed(env, polish.id);
+    return { id: "single_polish", rewrite_allowance: 6, used, orderId: polish.id, expires_at: null };
+  }
+  return { id: "free", rewrite_allowance: 0, used: 0, orderId: null, expires_at: null };
 }
 
 function allowRequest(accountId) {
@@ -221,18 +250,19 @@ async function apiEvent(env, request) {
 async function apiMe(env, request) {
   const session = await sessionFor(request, env);
   if (!session) return json({ signed_in: false });
-  const plan = await planFor(env, session.account_id);
+  const plan = await planFor(env, session);
   return json({ signed_in: true, email: session.email, tier: plan.id });
 }
 
 async function apiPlan(env, request) {
   const session = await sessionFor(request, env);
   if (!session || !db(env)) return json({ tier: "free", rewrite_allowance: 0, rewrite_used: 0 });
-  const plan = await planFor(env, session.account_id);
+  const plan = await planFor(env, session);
   return json({
     tier: plan.id,
     rewrite_allowance: plan.rewrite_allowance,
-    rewrite_used: await usedThisPeriod(env, session.account_id),
+    rewrite_used: plan.used,
+    expires_at: plan.expires_at ?? null,
   });
 }
 
@@ -324,12 +354,12 @@ async function apiRewrite(env, request) {
   if (!INDUSTRIES.has(industry)) return json({ error: "bad_request", detail: "industry" }, 400);
   if (!text.trim()) return json({ error: "bad_request", detail: "resume_text" }, 400);
   if (text.length > TEXT_MAX) return json({ error: "text_too_long", detail: `${text.length} > ${TEXT_MAX}` }, 413);
-  const plan = await planFor(env, session.account_id);
+  const plan = await planFor(env, session);
   if (plan.rewrite_allowance <= 0) {
     return json({ error: "quota_exhausted", detail: "tier_free" }, 402);
   }
   if (!allowRequest(session.account_id)) return json({ error: "rate_limited" }, 429);
-  const used = await usedThisPeriod(env, session.account_id);
+  const used = plan.used;
   if (used >= plan.rewrite_allowance) {
     return json({ error: "quota_exhausted", detail: `${used}/${plan.rewrite_allowance}` }, 402);
   }
@@ -347,7 +377,12 @@ async function apiRewrite(env, request) {
     result: { rewrites, remaining, format: "wall-street-one-page" },
     expires: Date.now() + RESULT_TTL_MS,
   });
-  await countUsage(env, session.account_id);
+  // One ledger row per paid rewrite, against the exact order that paid for
+  // it, so derived allowances always match the source order (P26).
+  await db(env)
+    .prepare("INSERT INTO rewrite_ledger (account_id, order_id, created_at) VALUES (?, ?, ?)")
+    .bind(session.account_id, plan.orderId, Date.now())
+    .run();
   pruneStores();
   return json({ id, rewrites, remaining, format: "wall-street-one-page" });
 }
@@ -402,17 +437,143 @@ async function apiWebhook(env, request) {
 }
 
 function apiPayStatus(env) {
-  const key = env.PAYMENT_MERCHANT_ID ?? env.PAYMENT_TEST_MERCHANT_ID;
+  const keys = payKeys(env);
+  const products = Object.entries(TIER_CATALOG)
+    .map(([id, t]) => ({ tier: id, product: env[t.productVar] ?? null }))
+    .filter((p) => p.product);
   return json({
-    ready: false,
-    keysBound: Boolean(key),
-    mode: key ? "test" : "setup",
+    ready: Boolean(keys) && products.length === Object.keys(TIER_CATALOG).length,
+    keysBound: Boolean(keys),
+    mode: keys?.mode ?? "setup",
     project: env.SHIPSITE_PROJECT_ID ?? null,
-    products: [],
-    salesPaused: true,
+    products,
+    salesPaused: false,
   });
 }
 
+// One atomic idempotent grant, keyed by our order id, shared by the return
+// route and the webhook: paid only when the provider order says paid and
+// the approved amount matches exactly; refunded orders are marked refunded
+// and never granted.
+async function grantOrder(env, order, decision) {
+  if (decision.status === "refunded") {
+    await db(env)
+      .prepare("UPDATE orders SET status = 'refunded', updated_at = ? WHERE id = ? AND status != 'refunded'")
+      .bind(Date.now(), order.id)
+      .run();
+    return { granted: false, refunded: true };
+  }
+  if (decision.amountCents != null && decision.amountCents !== order.amount_cents) {
+    return { granted: false, mismatch: true };
+  }
+  const tier = TIER_CATALOG[order.plan_id];
+  const expiresAt = tier?.validDays ? Date.now() + tier.validDays * 86400000 : null;
+  const result = await db(env)
+    .prepare(
+      `UPDATE orders SET status = 'paid', account_id = COALESCE(?, account_id), buyer_email = COALESCE(?, buyer_email),
+         currency = COALESCE(?, currency), expires_at = COALESCE(?, expires_at), updated_at = ?
+       WHERE id = ? AND status != 'paid'`,
+    )
+    .bind(decision.accountId ?? null, decision.buyerEmail ?? null, decision.currency ?? null, expiresAt, Date.now(), order.id)
+    .run();
+  return { granted: result.meta.changes > 0, mismatch: false };
+}
+
+function providerOrderDecision(provider, order) {
+  const status = String(provider?.status ?? "").toLowerCase();
+  const total = Number(provider?.priceSnapshot?.total ?? Number.NaN);
+  const amountCents = Number.isFinite(total) ? Math.round(total * 100) : null;
+  const refunded = status.includes("refund");
+  const paid = status === "paid" || status === "completed" || status === "settled";
+  return { status: refunded ? "refunded" : "paid", paid, amountCents,
+    buyerEmail: provider?.buyerEmail ?? null, currency: provider?.currency ?? "USD" };
+}
+
+async function apiCheckout(env, request, url) {
+  const tierSpec = TIER_CATALOG[url.searchParams.get("plan") ?? ""];
+  const keys = payKeys(env);
+  const productId = tierSpec ? env[tierSpec.productVar] : null;
+  if (!tierSpec || !keys || !productId) return notForSale(url, "Checkout");
+  if (!db(env)) return json({ error: "storage_unavailable" }, 503);
+  const session = await sessionFor(request, env);
+  const orderId = `ord_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  await db(env)
+    .prepare(
+      `INSERT INTO orders (id, provider_order_id, account_id, plan_id, amount_cents, status, currency, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, 'pending', 'USD', ?, ?)`,
+    )
+    .bind(orderId, orderId, session?.account_id ?? null, tierSpec === TIER_CATALOG.single_polish ? "single_polish" : url.searchParams.get("plan"), tierSpec.amountCents, Date.now(), Date.now())
+    .run();
+  let checkoutUrl;
+  try {
+    ({ checkoutUrl } = await createCheckoutSession({
+      env, keys, productId, tierId: url.searchParams.get("plan"), origin: url.origin, orderId,
+    }));
+  } catch (error) {
+    console.error(`checkout_provider_failed: ${error?.message ?? error}`);
+    return page(
+      "Checkout is not answering",
+      `<h1>Checkout is not answering</h1><p>The payment provider did not open a checkout for this order. Nothing was charged. Please try again in a moment, or <a href="/contact/">tell us</a>.</p>`,
+    );
+  }
+  return new Response(null, { status: 302, headers: { Location: checkoutUrl } });
+}
+
+async function apiReturn(env, request, url) {
+  const ref = url.searchParams.get("order") ?? "";
+  const keys = payKeys(env);
+  const order = ref && db(env)
+    ? await db(env).prepare("SELECT id, plan_id, amount_cents, status, account_id FROM orders WHERE id = ?").bind(ref).first()
+    : null;
+  if (!order) return page("Order not found", `<h1>Order not found</h1><p>We could not match this return link to an order. If you completed a purchase, <a href="/contact/">write to us</a> with the email you paid with.</p>`);
+  if (order.status === "paid") return Response.redirect(`${url.origin}/?paid=${order.plan_id}`, 302);
+  let provider;
+  try {
+    provider = keys ? await findOrderByRef(keys, order.provider_order_id) : null;
+  } catch (error) {
+    console.error(`return_provider_failed: ${error?.message ?? error}`);
+    provider = null;
+  }
+  if (!provider || !keys) {
+    return page(
+      "Finishing your order",
+      `<h1>Finishing your order</h1><p>We have not received a completed payment for this order yet. If you just paid, this usually catches up within a minute — <a href="${url.pathname}?order=${encodeURIComponent(ref)}">check again</a>.</p><p><a href="/">Back to the resume checker</a></p>`,
+    );
+  }
+  const decision = providerOrderDecision(provider, order);
+  if (!decision.paid && decision.status !== "refunded") {
+    return page(
+      "Payment not completed",
+      `<h1>Payment not completed</h1><p>The provider still lists this order as unpaid, so nothing was granted or charged. You can start again from the <a href="/pricing/">pricing page</a>.</p>`,
+    );
+  }
+  const session = await sessionFor(request, env);
+  const outcome = await grantOrder(env, order, {
+    ...decision,
+    accountId: session?.account_id ?? null,
+    buyerEmail: decision.buyerEmail ?? session?.email ?? null,
+  });
+  if (outcome.mismatch) {
+    return page(
+      "Order amount did not match",
+      `<h1>Order amount did not match</h1><p>The provider's total for this order does not match what this site approved, so it was not granted. Nothing extra was charged. <a href="/contact/">Contact us</a> and we will sort it out.</p>`,
+    );
+  }
+  if (outcome.refunded) return Response.redirect(`${url.origin}/pricing/`, 302);
+  return Response.redirect(`${url.origin}/?paid=${order.plan_id}`, 302);
+}
+
+/** Polling endpoint for the pending return page and the tool after payment. */
+async function apiOrderStatus(env, request, url) {
+  const ref = url.searchParams.get("order") ?? "";
+  if (!ref || !db(env)) return json({ status: "unknown" }, 404);
+  const order = await db(env).prepare("SELECT status, plan_id FROM orders WHERE id = ?").bind(ref).first();
+  if (!order) return json({ status: "unknown" }, 404);
+  return json({ status: order.status, tier: order.plan_id });
+}
+
+/** A buyer who lands on checkout with sales not switched on (no keys, no
+ * product id) gets a human page, never raw JSON. */
 function notForSale(url, what) {
   return page(
     `${what} is not open yet`,
@@ -435,8 +596,9 @@ export async function handleApiRequest(request, env, ctx) {
     if (path === "/api/auth/google/callback" && method === "GET") return await googleCallback(env, request, url);
     if (path === "/api/pay/plan" && method === "GET") return await apiPlan(env, request);
     if (path === "/api/pay/status" && method === "GET") return apiPayStatus(env);
-    if (path === "/api/pay/checkout" && method === "GET") return notForSale(url, "Checkout");
-    if (path === "/api/pay/return" && method === "GET") return Response.redirect(`${url.origin}/pricing/`, 302);
+    if (path === "/api/pay/checkout" && method === "GET") return apiCheckout(env, request, url);
+    if (path === "/api/pay/session" && method === "GET") return apiOrderStatus(env, request, url);
+    if (path === "/api/pay/return" && method === "GET") return apiReturn(env, request, url);
     if (path === "/api/pay/portal" && method === "GET") return notForSale(url, "Account billing");
     if (path === "/api/pay/webhook" && method === "POST") return await apiWebhook(env, request);
     if (path === "/api/rewrite" && method === "POST") return await apiRewrite(env, request);

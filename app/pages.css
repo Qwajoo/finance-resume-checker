@@ -32,6 +32,7 @@
 .plan-card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 0; border-radius: var(--radius); padding: 22px 20px; }
 .plan-card[data-featured] { border: 2px solid var(--accent); }
 .plan-name { margin: 0; font-family: "Archivo", sans-serif; font-size: 1.08rem; }
+.plan-badge { margin: 0; align-self: flex-start; background: var(--accent); color: var(--on-accent); font-size: 0.8rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
 .plan-price { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .plan-figure { font-family: "Archivo", sans-serif; font-size: 2.1rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .plan-term { color: var(--text-quiet); font-size: 0.92rem; }

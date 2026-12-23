@@ -7,7 +7,7 @@
 // lib/ui-strings.ts. The page passes `defaultRole` to preset the Target role
 // select — the IB tool_variant page presets the investment banking lexicon;
 // the home page leaves the select on General.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent, FormEvent } from "react";
 import {
   Dropzone,
@@ -25,6 +25,7 @@ import {
   type ScanOutcome,
 } from "@/lib/ats/rules";
 import { fill, type UiStrings } from "@/lib/ui-strings";
+import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 
 type ReportOutcome = Extract<ScanOutcome, { kind: "report" }>;
 type UnscannableOutcome = Extract<ScanOutcome, { kind: "unscannable" }>;
@@ -313,6 +314,25 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
   const [busy, setBusy] = useState(false);
   const [stage, setStage] = useState<{ pct: number; label: string } | null>(null);
   const [outcome, setOutcome] = useState<ScanOutcome | null>(null);
+  // The result-position offer only shows while the Worker actually sells:
+  // /api/pay/status must report this project's products (test checkout on the
+  // preview, live on production). Until hydration answers, no checkout is
+  // drawn, so an unconnected Worker never shows a dead buy button.
+  const [salesReady, setSalesReady] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/pay/status")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((s) => {
+        if (alive) setSalesReady(Boolean(s && s.ready && s.salesPaused === false));
+      })
+      .catch(() => {
+        if (alive) setSalesReady(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
   const inputRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<File | null>(null);
   const resultRef = useRef<HTMLDivElement | null>(null);
@@ -395,6 +415,18 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
 
   const primaryLabel = busy ? t.scanWorking : ready ? t.scanPrimary : t.scanNotReady;
 
+  // The PRD's result-position offer: the entry plan's checkout straight from
+  // the marksheet, the Season Pass beside it as the comparison (never the
+  // primary button here). The words come from the ui-strings above; the
+  // checkout link is the pricing contract's own.
+  const resultOffer: PaywallOffer = {
+    id: "single-polish",
+    tierId: "single_polish",
+    button: t.offerButton,
+    terms: t.offerTerms,
+    href: "/api/pay/checkout?plan=single_polish",
+  };
+
   const fileInput = (
     <input
       ref={inputRef}
@@ -467,6 +499,15 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
   const result = outcome ? (
     <div ref={resultRef} data-tool-output aria-live="polite">
       {outcome.kind === "report" ? <ReportSheet outcome={outcome} t={t} /> : null}
+      {outcome.kind === "report" && salesReady ? (
+        <OfferCard
+          moment="result"
+          offer={resultOffer}
+          title={t.offerResultTitle}
+          bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
+          workaround={t.offerCompare}
+        />
+      ) : null}
       {outcome.kind === "unscannable" ? <UnscannableSheet outcome={outcome} t={t} /> : null}
       {outcome.kind === "error" ? <ErrorSheet outcome={outcome} t={t} /> : null}
     </div>

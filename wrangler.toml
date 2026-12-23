@@ -22,6 +22,9 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-d07b3370-854-finance-resume.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_d07b3370-854"
+WAFFO_STORE_ID = "STO_7FXOvzb1f10whcHNhZyjxM"
+WAFFO_PRODUCT_SINGLE_POLISH = "PROD_352gFBRnLoFlol6MLC4vhj"
+WAFFO_PRODUCT_SEASON_PASS = "PROD_2ukXyxbV0Wjj39wOrngNRb"
 
 [env.preview]
 name = "finance-resume-checker-preview"
@@ -43,8 +46,9 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-d07b3370-854-finance-resume.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_d07b3370-854"
-LLM_BASE_URL = "https://generativelanguage.googleapis.com"
-LLM_MODEL = "gemini-flash-latest"
+WAFFO_STORE_ID = "STO_7FXOvzb1f10whcHNhZyjxM"
+WAFFO_PRODUCT_SINGLE_POLISH = "PROD_352gFBRnLoFlol6MLC4vhj"
+WAFFO_PRODUCT_SEASON_PASS = "PROD_2ukXyxbV0Wjj39wOrngNRb"
 
 [env.production]
 name = "finance-resume-checker"
@@ -66,8 +70,9 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://financeresumechecker.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_d07b3370-854"
-LLM_BASE_URL = "https://generativelanguage.googleapis.com"
-LLM_MODEL = "gemini-flash-latest"
+WAFFO_STORE_ID = "STO_7FXOvzb1f10whcHNhZyjxM"
+WAFFO_PRODUCT_SINGLE_POLISH = "PROD_352gFBRnLoFlol6MLC4vhj"
+WAFFO_PRODUCT_SEASON_PASS = "PROD_2ukXyxbV0Wjj39wOrngNRb"
 
 # This site's own D1: sessions, orders, plans, usage, shipsite_contact_messages
 # and shipsite_events. Migration 0001_init.sql creates them.

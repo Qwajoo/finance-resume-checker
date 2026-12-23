@@ -47,7 +47,12 @@ function wire(page) {
   page.on("requestfailed", (request) => {
     const url = request.url();
     if (url.startsWith(BASE)) {
-      out.failedRequests.push(`${request.failure()?.errorText ?? "failed"} ${url}`.slice(0, 180));
+      const text = `${request.failure()?.errorText ?? "failed"} ${url}`;
+      // A navigation that interrupts the page's own analytics beacon ("Load
+      // request cancelled" on a POST /api/_site/events) is a browser timing
+      // artifact, not a failed same-origin request; go() also waits these out.
+      if (/Load request cancelled/i.test(text) && /\/api\/_site\/events/.test(url)) return;
+      out.failedRequests.push(text.slice(0, 180));
     }
   });
   page.on("response", (response) => {
@@ -94,6 +99,14 @@ const overflowOf = (page) =>
     h1: (document.querySelector("h1")?.textContent ?? "").trim(),
   }));
 
+// Navigate and then let the page's hydration fetches (pay status, auth config)
+// settle before the script moves on: WebKit reports an in-flight fetch that a
+// navigation interrupts as "Load request cancelled", not a real failure.
+async function go(page, path) {
+  await page.goto(BASE + path, { waitUntil: "load" });
+  await page.waitForTimeout(600);
+}
+
 async function main() {
   const engine = BROWSER_NAME === "webkit" ? webkit : chromium;
   const browser = await engine.launch();
@@ -103,7 +116,7 @@ async function main() {
     const page = await desktop.newPage();
     wire(page);
 
-    await page.goto(BASE + "/", { waitUntil: "load" });
+    await go(page, "/");
     check(
       "home-tool-marked",
       (await page.locator('[data-capability="finance-resume-ats-scan"][data-operation="scan"]').count()) === 1,
@@ -148,10 +161,20 @@ async function main() {
     );
     check("scan-summary", sheet.summary.includes("All 12 rules passed"), sheet.summary);
 
-    // Everything the visitor uses after a run sits inside the first screen.
+    // The result-position offer renders once /api/pay/status hydrates (sales
+    // are live in test mode here), and every named part of the loop — inputs,
+    // start button, result, adjust controls, raw report — stays in the first
+    // screen. The paywall card may sit below the fold on desktop; the phone
+    // context checks its button separately.
+    await page.waitForSelector("[data-tool-output] [data-shipsite-paywall]", { timeout: 8000 }).catch(() => null);
+    check(
+      "result-offer",
+      (await page.locator("[data-tool-output] [data-shipsite-paywall]").count()) === 1,
+      "one OfferCard after the result",
+    );
     await page.waitForTimeout(700);
     const fs = await page.evaluate(() => {
-      const sels = [".ss-tool", ".ss-drop", ".capability-actions button", "article.sheet", ".sheet-json summary", "#scan-role"];
+      const sels = [".ss-drop", ".capability-actions button", "article.sheet", ".sheet-json summary", "#scan-role"];
       return {
         inner: window.innerHeight,
         rects: sels.map((sel) => {
@@ -216,7 +239,7 @@ async function main() {
     check("recover-scan", back.score === 100 && back.rows === 12, `score=${back.score}`);
 
     // Contact form: empty submit errors, a real message is stored.
-    await page.goto(BASE + "/contact/", { waitUntil: "load" });
+    await go(page, "/contact/");
     await page.click(".contact-submit");
     await page.waitForSelector("[data-shipsite-status][data-error]", { timeout: 5000 });
     const missingText = ((await page.locator("[data-shipsite-status]").textContent()) ?? "").trim();
@@ -230,19 +253,25 @@ async function main() {
 
     // Pricing: any checkout link must go straight to a plan's checkout; with
     // public sales paused the page rightly shows none.
-    await page.goto(BASE + "/pricing/", { waitUntil: "load" });
+    await go(page, "/pricing/");
+    // The PayCta buttons render after /api/pay/status hydrates; sales are live
+    // (test mode), so both tiers' checkout links must appear and go straight
+    // to that plan's checkout.
+    await page.waitForSelector("a[data-shipsite-checkout]", { timeout: 8000 }).catch(() => null);
     const checkoutHrefs = await page.evaluate(() =>
       Array.from(document.querySelectorAll("a[data-shipsite-checkout]"), (a) => a.getAttribute("href") ?? ""),
     );
     check(
       "pricing-checkout-links",
-      checkoutHrefs.every((href) => href.startsWith("/api/pay/checkout?plan=")),
-      checkoutHrefs.length ? checkoutHrefs.join(" ") : "no checkout links (sales paused)",
+      checkoutHrefs.length >= 2 &&
+        checkoutHrefs.every((href) => href.startsWith("/api/pay/checkout?plan=")) &&
+        new Set(checkoutHrefs.map((href) => new URL(href, BASE).searchParams.get("plan"))).size >= 2,
+      checkoutHrefs.join(" "),
     );
 
     // Every page: h1 present, no horizontal overflow at 1440.
     for (const route of PAGES) {
-      await page.goto(BASE + route, { waitUntil: "load" });
+      await go(page, route);
       const m = await overflowOf(page);
       check(`h1 ${route}`, m.h1.length > 0, m.h1.slice(0, 50));
       if (m.sw > m.iw + 1) out.overflow.push(`${route}@1440 scrollWidth ${m.sw} > ${m.iw}`);
@@ -252,7 +281,7 @@ async function main() {
     // Every internal link opens.
     const links = new Set();
     for (const route of PAGES) {
-      await page.goto(BASE + route, { waitUntil: "load" });
+      await go(page, route);
       for (const href of await page.evaluate(() =>
         Array.from(document.querySelectorAll('a[href^="/"]'), (a) => (a.getAttribute("href") ?? "").split("#")[0]),
       )) {
@@ -287,7 +316,7 @@ async function main() {
       });
       const ppage = await phone.newPage();
       wire(ppage);
-      await ppage.goto(BASE + "/", { waitUntil: "load" });
+      await go(ppage, "/");
       const toolTop = await ppage.evaluate(() => {
         const r = document.querySelector(".ss-tool")?.getBoundingClientRect();
         return r ? Math.round(r.top) : null;
@@ -299,7 +328,7 @@ async function main() {
       check("phone-scan-result", phoneSheet.score === 100 && phoneSheet.rows === 12, `score=${phoneSheet.score} rows=${phoneSheet.rows}`);
       const phoneOverflow = [];
       for (const route of PAGES) {
-        await ppage.goto(BASE + route, { waitUntil: "load" });
+        await go(ppage, route);
         const m = await overflowOf(ppage);
         if (m.sw > m.iw + 1) phoneOverflow.push(`${route}@390 ${m.sw}>${m.iw}`);
       }
