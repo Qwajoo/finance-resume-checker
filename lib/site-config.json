@@ -1033,6 +1033,7 @@
   ],
   "footerNote": "Finance Resume Checker is an independent site run by its owner and is not affiliated with any employer, applicant tracking system vendor or job board. Scores are estimates to guide your own editing, not hiring advice.",
   "contactEmail": "hello@financeresumechecker.com",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1041,7 +1042,6 @@
       "live_payment_keys"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-2XGJ7C04HR"
   }

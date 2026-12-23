@@ -177,6 +177,15 @@ export type SiteConfig = {
   /** Free-first launch: sign-in, payments and the domain are deferred, so no
    *  visible sign-in or checkout control is rendered while this is set. */
   freeFirstLaunch?: { reason: string; deferred: string[] };
+  /** Measurement tags Shipsite keeps current. Rendered on a production build
+   *  only, by components/Analytics.tsx; a preview build loads nothing. */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
   /** Pricing release authority, separate from required product capabilities. */
   publicSalesAllowed?: boolean;
   runtimeRequirements?: {

@@ -21,8 +21,8 @@
 .ss-btn-primary { background: var(--accent); color: var(--on-accent); }
 .ss-btn-primary:hover { background: var(--accent-deep); }
 .ss-btn-primary:active { background: #700e08; transform: translateY(2px); }
-.ss-btn-primary[aria-disabled="true"] { background: var(--accent); opacity: 0.45; cursor: not-allowed; }
-.ss-btn-primary[disabled] { background: var(--accent); opacity: 0.45; cursor: not-allowed; }
+.ss-btn-primary[aria-disabled="true"] { background: var(--accent-soft); color: var(--accent-deep); opacity: 1; cursor: not-allowed; }
+.ss-btn-primary[disabled] { background: var(--accent-soft); color: var(--accent-deep); opacity: 1; cursor: not-allowed; }
 .ss-btn-ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
 .ss-btn-ghost:hover { border-color: var(--text); }
 .ss-btn-ghost:active { background: #eceeea; }

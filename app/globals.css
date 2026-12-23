@@ -115,6 +115,22 @@ a.ss-primary:hover { background: var(--accent-deep); color: var(--on-accent); }
 a.ss-primary:active { background: #700e08; transform: translateY(2px); }
 a.ss-primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
+/* Accent tints the recipe does not carry: the soft fill and the line a
+   not-ready primary sits on. --accent-soft matches the tint the site's own
+   drop-zone drag-over and issue sheet already use. */
+:root { --accent-soft: #fbeef0; --accent-line: #e5c0bb; }
+
+/* A not-ready primary reads: soft accent fill, deep accent ink, full
+   opacity (the kit's opacity fade left the white label at ~1.5:1 on the
+   washed-out fill it sat on). Same selector specificity as the kit's
+   disabled rule, later sheet, so this wins. */
+button.ss-primary:where(:disabled, [aria-disabled="true"]) {
+  opacity: 1;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  border: 1px solid var(--accent-line);
+}
+
 /* Chrome skin: footer band a tone step from the page ground. */
 .ss-footer { background: #eceeea; }
 .ss-footer-group { display: flex; flex-direction: column; gap: 10px; }
