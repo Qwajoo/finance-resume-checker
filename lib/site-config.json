@@ -207,12 +207,27 @@
       "copyContractRef": "copy:4f0d87507ec7a1a9a19adfbbfc33a8ca8a35fffd14a36aa1a91f67c2314ca0f4",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/investment-banking-resume-checker/",
+      "contentKey": "investment-banking-resume-checker",
+      "role": "tool_variant",
+      "title": "Investment Banking Resume Checker — Free ATS Check",
+      "description": "Run a free, no-account ATS-style check built for investment banking resumes: an IB keyword lexicon, the site's 12 published rules, and a fix for every finding.",
+      "index": true,
+      "navLabel": "IB Resume Checker",
+      "lastModified": "2026-12-23",
+      "canonical": "/investment-banking-resume-checker/"
     }
   ],
   "nav": [
     {
       "label": "Resume Checker",
       "href": "/"
+    },
+    {
+      "label": "IB Resume Checker",
+      "href": "/investment-banking-resume-checker/"
     },
     {
       "label": "Pricing",
@@ -786,14 +801,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "live_payment_keys"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1024,5 +1031,13 @@
       ]
     }
   ],
-  "footerNote": "Finance Resume Checker is an independent site run by its owner and is not affiliated with any employer, applicant tracking system vendor or job board. Scores are estimates to guide your own editing, not hiring advice."
+  "footerNote": "Finance Resume Checker is an independent site run by its owner and is not affiliated with any employer, applicant tracking system vendor or job board. Scores are estimates to guide your own editing, not hiring advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "live_payment_keys"
+    ]
+  }
 }

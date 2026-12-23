@@ -1,0 +1,125 @@
+{
+  "title": "Investment Banking Resume Checker — Free ATS Check",
+  "description": "Run a free, no-account ATS-style check built for investment banking resumes: an IB keyword lexicon, the site's 12 published rules, and a fix for every finding.",
+  "h1": "Investment Banking Resume Checker",
+  "heroText": "Investment banking resumes are screened by software before a recruiter ever reads one. This page runs that screen for you: the checker below is preset to the investment banking lexicon, scores your resume against the site's published rules, and returns a fix for every finding — free, with no account, entirely on your own device.",
+  "ctas": [
+    {
+      "label": "See the scoring rules",
+      "href": "/#twelve-rules"
+    }
+  ],
+  "sections": [
+    {
+      "id": "scan",
+      "title": "Run the check",
+      "body": "The scanner below is the same engine as the [homepage checker](/), preset to the investment banking lexicon the moment the page loads. Choose your PDF or DOCX and it parses the text right in your browser — your file is never uploaded anywhere. No sign-up, no card, nothing to install. Pick your file and the score comes back with a fix for every finding."
+    },
+    {
+      "id": "what-ats-screens",
+      "title": "What banking ATS filters screen for",
+      "body": "Banks receive far more applications per desk than any human team can read, so an applicant tracking system filters first. The screening layer is mechanical, and it rewards four things — each one a rule the checker already scores:",
+      "items": [
+        {
+          "title": "Machine-readable text",
+          "body": "The parser must be able to lift your wording out of the file. Text trapped in images, tables or exotic layouts reads as blank pages to the machine."
+        },
+        {
+          "title": "A one-page resume",
+          "body": "Screening systems expect banking resumes to fit a single page; anything longer tends to lose content when parsed and reads as padding to the recruiter who gets it next."
+        },
+        {
+          "title": "Standard section headings",
+          "body": "Education, Experience, Skills — headings the parser recognizes decide which text lands in which field. Creative labels scatter your content."
+        },
+        {
+          "title": "Quantified achievements",
+          "body": "Deal sizes, percentages, dollar figures. Bullets that state duties without numbers give the filter nothing to match and the recruiter nothing to rank."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the investment banking check works",
+      "body": "The IB preset changes what the checker looks for, not how it runs. The five steps:",
+      "items": [
+        {
+          "title": "Choose your file",
+          "body": "PDF or DOCX. The parser extracts your text locally, in your browser tab."
+        },
+        {
+          "title": "The IB lexicon loads with the page",
+          "body": "You never select anything. When this page opens, the investment banking keyword set is already active."
+        },
+        {
+          "title": "The rules score your text",
+          "body": "Each rule runs against your wording and layout and passes or fails, producing your score."
+        },
+        {
+          "title": "Every failed rule returns a fix",
+          "body": "Not a warning — a rule-based fix written against your own wording, so you know what to change and how."
+        },
+        {
+          "title": "Edit and rescan",
+          "body": "Apply the fixes, rescan, and watch failed rules turn green. There is no scan limit."
+        }
+      ]
+    },
+    {
+      "id": "lexicon",
+      "title": "What the IB lexicon looks for",
+      "body": "The investment banking preset scores four categories of wording and format. The exact terms and their weights are published in the site's [scoring rules](/#twelve-rules).",
+      "items": [
+        {
+          "title": "Deal and valuation terminology",
+          "body": "The language of live banking work: transaction types, valuation work, and the verbs that describe your role on a deal rather than near one."
+        },
+        {
+          "title": "Modeling terms",
+          "body": "The specific models and analysis a banking reader expects to see named, so a screen can match your bullets to the desk you are applying for."
+        },
+        {
+          "title": "Quantified results",
+          "body": "Achievements stated as numbers. The lexicon checks that your bullets carry figures a filter can match and a recruiter can compare."
+        },
+        {
+          "title": "Single-column layout",
+          "body": "A layout that parses cleanly. Multi-column templates survive a human eye but scramble when a parser reads them."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What the score does and doesn't tell you",
+      "body": "An honest boundary: the score measures what parsing software can read and match — nothing more. It cannot judge whether your experience is strong, your target list is sensible, or you will interview well. Use it to make sure the machine never deletes you before a human decides. The free scan gives you the score and the rule-based fixes; the upgrade, for when you want the wording rewritten for you, is the paid plan with AI rewrites and a one-page Wall Street-format DOCX export. Paid plans are purchases like any other — if one doesn't fit, our [refund policy](/refund/) explains how to request your money back."
+    },
+    {
+      "id": "faq",
+      "title": "Questions about the check",
+      "body": ""
+    },
+    {
+      "id": "rescan",
+      "title": "Scan again after every edit",
+      "body": "The check is most useful as a loop: fix what failed, rescan, fix the next finding. Because the scan runs on your device, a rescan costs you nothing and takes the same file you already have open. Scroll back to the checker and rescan your resume once you've made your edits."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How is investment banking ATS screening different from other industries?",
+      "answer": "The mechanics are the same everywhere — a parser extracts your text and a filter matches it against the role — but the matched vocabulary is not. A generic checker rewards broad office language; banking screens reward deal, valuation and modeling terms. That vocabulary gap is what the IB preset on this page closes: it is the same engine, scoring the words a banking screen actually matches."
+    },
+    {
+      "question": "Does this check work for internship and analyst resumes?",
+      "answer": "Yes. Entry-level banking resumes are screened by the same filters as experienced hires, and the rules that matter most early on — a single page, standard headings, quantified coursework and internship results — are exactly what the checker scores. If you are a student, put your club and internship work in the standard sections and let the scan tell you what the parser can't see."
+    },
+    {
+      "question": "How often should I rescan?",
+      "answer": "After every substantive edit: reworded bullets, a changed heading, a rebuilt file. Each change alters what the parser reads, so a version you haven't rescanned is an unverified version. Rescan before every submission, too — the last export is the one that gets filtered."
+    },
+    {
+      "question": "What do the score bands mean?",
+      "answer": "The score is a direct reflection of how many of the published rules your resume passes: a high band means few failed rules, a low band means the parser is tripping on several. The rules and their weights are listed in the site's [scoring rules](/#twelve-rules). Chase the failed rules, not a rounder number — a score built on rules that pass is what gets you through the filter."
+    }
+  ]
+}

@@ -19,6 +19,11 @@
       "id": "decisions",
       "title": "How decisions are made",
       "body": "Requests made soon after a purchase, for a service that clearly did not work, are approved. Requests long after purchase, or for results the plan delivered, usually are not. Approved refunds are returned by the same payment method you used."
+    },
+    {
+      "id": "before-you-buy",
+      "title": "Before you buy",
+      "body": "The scans themselves stay free: the [investment banking resume checker](/investment-banking-resume-checker/) and the homepage checker run entirely on your own device with no account, so a paid plan is only worth it if you want the AI rewrites and the DOCX export on top of the same check."
     }
   ],
   "schema": {
