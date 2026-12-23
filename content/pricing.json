@@ -46,7 +46,8 @@
             "cells": [
               "Price",
               "$0",
-              "$9.90 once"
+              "$9.90 once",
+              "$29 for 90 days"
             ],
             "status": "working",
             "recordKey": "pricing-price"
@@ -54,6 +55,7 @@
           {
             "cells": [
               "Rule-based scan and findings",
+              "12 rules",
               "12 rules",
               "12 rules"
             ],
@@ -64,7 +66,8 @@
             "cells": [
               "Cloud AI rewrites of flagged bullets",
               "—",
-              "1 full deep diagnosis, all flagged bullets"
+              "1 full deep diagnosis, all flagged bullets",
+              "30 targeted rewrites in 90 days"
             ],
             "status": "working",
             "recordKey": "pricing-rewrites"
@@ -73,7 +76,8 @@
             "cells": [
               "Strict one-page .docx export",
               "—",
-              "Yes, native, Wall Street standard"
+              "Yes, native, Wall Street standard",
+              "Yes, plus free local re-exports while active"
             ],
             "status": "working",
             "recordKey": "pricing-export"
@@ -82,6 +86,7 @@
             "cells": [
               "Full PDF diagnostic report",
               "—",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -91,7 +96,8 @@
             "cells": [
               "Valid for",
               "Always",
-              "One-time, rewrites never expire"
+              "One-time, rewrites never expire",
+              "90 days"
             ],
             "status": "working",
             "recordKey": "pricing-validity"
