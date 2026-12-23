@@ -1,6 +1,6 @@
 {
   "title": "Finance Resume Checker Pricing — Free Check, Paid Rewrites",
-  "description": "Free ATS check runs on your device. Paid plans add cloud rewrites: Single Polish at $9.90 once, or a Season Pass at $29 for 90 days.",
+  "description": "Free ATS check runs on your device. Paid plans add cloud rewrites: Pro at $9 a month, a yearly plan at $90 a year, or a 7-day pass.",
   "h1": "Pricing",
   "heroText": "The free check stays free: it scores your resume on your own device with no sign-in. The plans below pay for cloud rewrites — a stronger model rewrites your wording until it holds up against the applicant tracking system filters banks and funds actually use.",
   "ctas": [],
@@ -15,67 +15,64 @@
           "body": "$0. The complete 12-rule ATS check and your resume score, run in your browser. Nothing to sign up for, no card, no count to watch."
         },
         {
-          "title": "Single Polish",
-          "body": "$9.90 once. 15 cloud rewrites for polishing one resume through its drafts — bullets, summary, skills — with no clock ticking. One payment, nothing renews."
+          "title": "Pro",
+          "body": "$9 a month. 40 cloud rewrites a month for iterative rounds of bullet rewriting before a deadline — built for applying across several desks this season."
         },
         {
-          "title": "Season Pass",
-          "body": "$29 for 90 days. 40 cloud rewrites a month for one full application season, paid once up front. Nothing renews; when the 90 days end, the pass ends with them."
+          "title": "Pro yearly",
+          "body": "$7.50 a month, save 17% — billed $90 yearly. The same 40 cloud rewrites a month, for polishing your resume all year rather than in one season."
+        },
+        {
+          "title": "7-Day Pass",
+          "body": "$9.95 once. 15 cloud rewrites over 7 days for one application push, such as a private equity resume due Friday. No renewal, it simply ends."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The table lines the three plans up against each other, so you can match a plan to the application season you are in.",
+      "body": "",
       "table": {
         "caption": "Plans compared",
         "columns": [
-          "Included",
           "Free",
-          "Single Polish",
-          "Season Pass"
+          "Pro",
+          "Pro yearly",
+          "7-Day Pass"
         ],
         "rows": [
           {
             "cells": [
               "Price",
               "$0",
-              "$9.90 once",
-              "$29 for 90 days"
+              "$9 / month",
+              "$7.50 / month, billed $90 yearly"
             ],
             "status": "working",
-            "recordKey": "pricing-price-row"
+            "recordKey": "pricing-price-row",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
               "Cloud rewrites",
               "None sold free",
-              "15 in total",
-              "40 a month"
+              "40 / month",
+              "40 / month"
             ],
             "status": "working",
-            "recordKey": "pricing-rewrites-row"
-          },
-          {
-            "cells": [
-              "DOCX export",
-              "Not included",
-              "One-page Wall Street-format DOCX",
-              "One-page Wall Street-format DOCX"
-            ],
-            "status": "working",
-            "recordKey": "pricing-docx-row"
+            "recordKey": "pricing-rewrites-row",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
               "Lasts",
               "Forever",
-              "Until its 15 rewrites are used",
-              "90 days, then ends"
+              "Monthly until cancelled",
+              "Yearly until cancelled"
             ],
             "status": "working",
-            "recordKey": "pricing-duration-row"
+            "recordKey": "pricing-duration-row",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
@@ -85,19 +82,22 @@
               "Your device + our server for rewrites"
             ],
             "status": "working",
-            "recordKey": "pricing-where-row"
+            "recordKey": "pricing-where-row",
+            "observedAt": "2026-12-23"
           },
           {
             "cells": [
               "Best for",
               "A first read before you edit",
-              "One resume, polished through every draft",
-              "A full application season"
+              "A full application season",
+              "Year-round polishing"
             ],
             "status": "working",
-            "recordKey": "pricing-fit-row"
+            "recordKey": "pricing-fit-row",
+            "observedAt": "2026-12-23"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-23"
       }
     },
     {
@@ -109,23 +109,23 @@
   "faq": [
     {
       "question": "What is a rewrite?",
-      "answer": "A rewrite sends the wording of your resume to our server, where a stronger model rephrases it: tightening bullets, adding quantified achievements where your draft states duties instead of results, and returning text you paste back into your own document. It never changes your file's layout. Quant resumes benefit most: metrics you buried in a sentence end up leading the bullet."
+      "answer": "A rewrite sends the wording of your resume to our server, where a stronger model rephrases it — tightening bullets, adding quantified achievements where your draft states duties instead of results — and returns text you paste back into your own document. It never changes your file's layout. Quant resumes benefit most: metrics you buried in a sentence end up leading the bullet."
     },
     {
       "question": "Does the paid plan also check formatting rules?",
       "answer": "No purchase is needed for that. The free check on your device already tests resume formatting rules, including whether your file parses as a single column resume, and lists each rule as pass or fail with a suggested fix. Rewrites improve wording only, not layout, so run the free check again after you paste new text in."
     },
     {
-      "question": "What happens when a plan runs out?",
-      "answer": "Single Polish ends when its 15 rewrites have been used; the Season Pass ends after its 90 days, whether the month's rewrites were spent or not. Nothing renews and nothing is charged again. If you want more rewrites afterwards, buy the same plan or the other one again."
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, anytime, from your account settings. Your plan stays active until the end of the period you already paid for, and no further charge is made. Cancelling does not delete your rewrites that month; you keep using them until the period ends."
     },
     {
       "question": "Do you offer refunds?",
-      "answer": "Refund requests are reviewed case by case. Send one through the message form on our [contact page](/contact/) with the purchase date and what went wrong; the full policy lives on our [refund page](/refund/). Both paid plans are one-time payments, so there is no recurring charge to dispute."
+      "answer": "Refund requests are reviewed case by case. Send one through the message form on our [contact page](/contact/) with the purchase date and what went wrong; the full policy lives on our [refund page](/refund/). A 7-Day Pass is not renewed automatically, so there is no recurring charge to dispute."
     },
     {
-      "question": "Is the Season Pass a subscription?",
-      "answer": "No. It is a single payment that unlocks 40 cloud rewrites a month for 90 days, then expires on its own. Nothing renews, nothing needs cancelling, and you can buy another pass for a later application season if you want one."
+      "question": "Is the 7-Day Pass a subscription?",
+      "answer": "No. It is a single payment that unlocks 15 rewrites for 7 days, then expires on its own. Nothing renews, nothing needs cancelling, and you can buy another pass for a later application push if you want one."
     }
   ],
   "schema": {
@@ -146,19 +146,37 @@
           },
           {
             "@type": "Offer",
-            "name": "Single Polish",
-            "price": "9.90",
+            "name": "Pro",
+            "price": "9.00",
             "priceCurrency": "USD",
-            "category": "one-time purchase",
-            "description": "15 cloud rewrites of flagged bullets for one resume, one-time purchase."
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9.00",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
           },
           {
             "@type": "Offer",
-            "name": "Season Pass",
-            "price": "29.00",
+            "name": "Pro yearly",
+            "price": "90.00",
             "priceCurrency": "USD",
-            "category": "one-time purchase",
-            "description": "40 cloud rewrites of flagged bullets a month for 90 days, one-time purchase."
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "90.00",
+              "priceCurrency": "USD",
+              "billingDuration": 12,
+              "billingIncrement": 12,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "7-Day Pass",
+            "price": "9.95",
+            "priceCurrency": "USD"
           }
         ]
       },
