@@ -2,7 +2,7 @@
   "title": "Finance Resume Checker — Free ATS Check for Finance Resumes",
   "description": "This finance resume checker scores your finance resume 0–100 against 12 ATS rules in your browser, with a fix for every finding. Free, no account, nothing uploaded.",
   "h1": "Finance Resume Checker",
-  "heroText": "Upload a PDF or DOCX and this finance resume checker scores it 0–100 against 12 published ATS rules, in seconds, in your browser. The scan runs on your own device: your file is parsed locally and never uploaded to a server. Every rule returns a pass or fail finding with a fix written against your own wording, so you know exactly what to change before you send an investment banking resume, a hedge fund resume, or any other application in finance. The full scan is free, needs no account, and has no limit on how many versions you test — the [privacy policy](/privacy/) explains how your data is handled.",
+  "heroText": "Upload a PDF or DOCX and this finance resume checker scores it 0–100 against 12 published ATS rules, in seconds, in your browser. The scan runs on your own device: your file is parsed locally and never uploaded to a server. Every rule returns a pass or fail finding with a fix written against your own wording, so you know exactly what to change before you send an investment banking resume, a hedge fund resume, or any other application in finance. The full scan is free, needs no account, and every version you test costs nothing — the [privacy policy](/privacy/) explains how your data is handled.",
   "ctas": [
     {
       "label": "Scan my resume free",
@@ -58,7 +58,7 @@
         },
         {
           "title": "Repeat until it's ready",
-          "body": "There is no limit on scans, so rerun the check after every round of edits. The score updates with each version, so you can confirm each change moved the number before you send the application."
+          "body": "Every scan is free, so rerun the check after every round of edits. The score updates with each version, so you can confirm each change moved the number before you send the application."
         }
       ]
     },
@@ -192,7 +192,7 @@
   "faq": [
     {
       "question": "Is the scan really free?",
-      "answer": "Yes. The full check is free: the 0–100 score, all 12 rule findings and the rule-based fix suggestions, with no account and no limit on how many versions you scan. The paid plans sell a different job entirely, AI rewriting of your flagged bullets plus a formatted one-page DOCX export. Those are the only things on this site that cost money."
+      "answer": "Yes. The full check is free: the 0–100 score, all 12 rule findings and the rule-based fix suggestions, with no account, and every version you scan is free. The paid plans sell a different job entirely, AI rewriting of your flagged bullets plus a formatted one-page DOCX export. Those are the only things on this site that cost money."
     },
     {
       "question": "Is my resume uploaded to a server?",
