@@ -80,17 +80,57 @@ const POINTS: Record<RuleId, number> = {
  *  pricing notes (their names are not roles). Their keywords stay in the match
  *  pool below; only real role names reach the select. */
 const NON_ROLE_NAME = /(price|free|tier|sign-?up|instant|rewrit|cover letter|keyword|section|format|bullet|result|scan)/i;
-export const ROLES: string[] = data.records
-  .map((record) => record.name)
-  .filter((name) => !NON_ROLE_NAME.test(name));
 
-const ROLE_KEYWORDS = data.records.map((record) => ({
-  name: record.name,
-  list: String(record.fields["sample-keywords"] ?? "")
-    .split(",")
-    .map((keyword) => keyword.trim())
-    .filter((keyword) => keyword.length >= 2),
-}));
+/** Buy-side presets the site publishes itself (not part of the harvested
+ *  dataset): the private equity lexicon, plus hedge fund and quant presets
+ *  that share the same engine and the same 12 rules. */
+const SITE_PRESETS: { name: string; list: string[] }[] = [
+  {
+    name: "Private equity associate",
+    list: [
+      "private equity", "leveraged buyout", "LBO", "buyout", "due diligence", "portfolio company",
+      "value creation", "add-on acquisition", "platform investment", "deal sourcing", "screening",
+      "investment committee", "IC memo", "exit", "IRR", "MOIC", "EBITDA", "valuation multiple",
+      "entry multiple", "dry powder", "underwriting", "100-day plan", "management presentations",
+      "financial model", "sensitivity analysis", "capital structure", "workout", "carve-out",
+    ],
+  },
+  {
+    name: "Hedge fund analyst",
+    list: [
+      "hedge fund", "long/short", "equity long/short", "long thesis", "short thesis", "stock pitch",
+      "alpha", "fundamental research", "fundamental analysis", "market neutral", "global macro",
+      "hedging", "position sizing", "conviction", "idea generation", "channel checks", "cohort analysis",
+      "portfolio manager", "capital markets", "attribution", "drawdown", "risk/reward", "catalyst",
+    ],
+  },
+  {
+    name: "Quant researcher",
+    list: [
+      "quantitative research", "quantitative analyst", "backtesting", "backtest", "statistical arbitrage",
+      "time series", "factor model", "signal research", "alpha signal", "machine learning",
+      "Python", "C++", "kdb+", "stochastic calculus", " Monte Carlo", "market microstructure",
+      "order book", "execution algorithm", "data pipeline", "feature engineering", "out-of-sample",
+      "Sharpe ratio", "volatility modeling",
+    ],
+  },
+];
+
+export const ROLES: string[] = [
+  ...data.records.map((record) => record.name).filter((name) => !NON_ROLE_NAME.test(name)),
+  ...SITE_PRESETS.map((preset) => preset.name),
+];
+
+const ROLE_KEYWORDS = [
+  ...data.records.map((record) => ({
+    name: record.name,
+    list: String(record.fields["sample-keywords"] ?? "")
+      .split(",")
+      .map((keyword) => keyword.trim())
+      .filter((keyword) => keyword.length >= 2),
+  })),
+  ...SITE_PRESETS,
+];
 const ALL_KEYWORDS = [...new Set(ROLE_KEYWORDS.flatMap((role) => role.list))];
 
 const escapeRe = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

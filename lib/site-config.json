@@ -1587,13 +1587,13 @@
     }
   ],
   "footerNote": "Finance Resume Checker is an independent site run by its owner, not affiliated with any employer, fund or hiring platform. Scores are rule-based checks, not predictions of interviews or offers.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "live_keys_missing",
     "deferred": [
       "live_payment_keys"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-2XGJ7C04HR",
     "clarity": "zxen6gk1jb",

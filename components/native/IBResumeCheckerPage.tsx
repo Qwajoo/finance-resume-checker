@@ -42,16 +42,6 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
   return (
     <Section key={section.id} id={section.id} title={section.title}>
       {paragraphs(section.body)}
-      {section.id === "tool" ? (
-        <>
-          <ResumeScanTool defaultRole="Investment banking analyst" t={t} />
-          {content.ctas[0] ? (
-            <p>
-              <a href={content.ctas[0].href}>{content.ctas[0].label}</a>
-            </p>
-          ) : null}
-        </>
-      ) : null}
       {section.id === "faq" && content.faq?.length ? (
         <Faq
           items={content.faq.map((entry) => ({
@@ -83,6 +73,9 @@ export default function IBResumeCheckerPage({ content, config }: NativeRouteProp
           <h1>{content.h1}</h1>
           <p className="page-lead">{inline(content.heroText)}</p>
         </header>
+        <div id="tool">
+          <ResumeScanTool defaultRole="Private equity associate" t={t} />
+        </div>
         {content.sections.map((section) => renderSection(section, content, t))}
       </main>
       <SiteFooter config={config} />

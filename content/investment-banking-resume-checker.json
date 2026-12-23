@@ -1,125 +1,154 @@
 {
-  "title": "Investment Banking Resume Checker — Free ATS Check",
-  "description": "Run a free, no-account ATS-style check built for investment banking resumes: an IB keyword lexicon, the site's 12 published rules, and a fix for every finding.",
+  "title": "Investment Banking Resume Checker — Private Equity ATS Check",
+  "description": "Free, private ATS check for investment banking and buy-side resumes. Score 0–100 against 12 published rules with a private equity lexicon preset, plus hedge fund and quant presets.",
   "h1": "Investment Banking Resume Checker",
-  "heroText": "Investment banking resumes are screened by software before a recruiter ever reads one. This page runs that screen for you: the checker below is preset to the investment banking lexicon, scores your resume against the site's published rules, and returns a fix for every finding — free, with no account, entirely on your own device.",
-  "ctas": [
-    {
-      "label": "See the scoring rules",
-      "href": "/#twelve-rules"
-    }
-  ],
+  "heroText": "One short hint: the checker below runs on your device, preset to the private equity lexicon, with a fix suggestion for every finding. Pick a PDF or DOCX to start.",
   "sections": [
     {
       "id": "scan",
       "title": "Run the check",
-      "body": "The scanner below is the same engine as the [homepage checker](/), preset to the investment banking lexicon the moment the page loads. Choose your PDF or DOCX and it parses the text right in your browser — your file is never uploaded anywhere. No sign-up, no card, nothing to install. Pick your file and the score comes back with a fix for every finding."
+      "body": "This is a browser-local resume checker: your file is parsed on this device, never uploaded, and the score comes back with a fix suggestion for every finding. It opens preset to the private equity lexicon — switch Target role for investment banking, hedge fund or quant screens, or leave it as is for a PE resume check."
     },
     {
-      "id": "what-ats-screens",
-      "title": "What banking ATS filters screen for",
-      "body": "Banks receive far more applications per desk than any human team can read, so an applicant tracking system filters first. The screening layer is mechanical, and it rewards four things — each one a rule the checker already scores:",
+      "id": "what-pe-screens",
+      "title": "What PE resume screens look for",
+      "body": "Banking recruiters reject a resume in seconds; private equity readers take a little longer, but they read differently from banks. A PE associate is hired out of banking on one question: can this person underwrite a deal? So the screen — usually a keyword match by an ATS or a quick human scan — looks for deal language, not task language. The same three things that fail bank resumes fail buy side resumes: text the parser cannot read, two pages instead of one, and bullets with no numbers in them.\n\nA buy side resume checker like this one scores all three, because the private equity lexicon only helps if the parser can find it.",
       "items": [
         {
           "title": "Machine-readable text",
-          "body": "The parser must be able to lift your wording out of the file. Text trapped in images, tables or exotic layouts reads as blank pages to the machine."
+          "body": "Most PE firms receive resumes through an ATS or a headhunter's database. If your PDF stores text as an image, or a two-column layout scrambles the reading order, the private equity ATS check never sees your deal experience at all. The checker reports what a parser actually extracts from your file."
         },
         {
-          "title": "A one-page resume",
-          "body": "Screening systems expect banking resumes to fit a single page; anything longer tends to lose content when parsed and reads as padding to the recruiter who gets it next."
+          "title": "Deal language, not task language",
+          "body": "“Worked on transactions” screens out. “Built the LBO model and sensitivity cases for a $240M platform acquisition” screens in. The lexicon rewards leveraged buyout, due diligence, portfolio company, screening, exit, IRR, MOIC and the modeling verbs that go with them."
         },
         {
-          "title": "Standard section headings",
-          "body": "Education, Experience, Skills — headings the parser recognizes decide which text lands in which field. Creative labels scatter your content."
-        },
-        {
-          "title": "Quantified achievements",
-          "body": "Deal sizes, percentages, dollar figures. Bullets that state duties without numbers give the filter nothing to match and the recruiter nothing to rank."
+          "title": "Numbers in every bullet",
+          "body": "Deal size, multiple, EBITDA, fund size, IRR. A PE resume with no figures in its bullets reads like a banking analyst who watched deals happen. The checker flags every bullet that carries no number."
         }
       ]
     },
     {
-      "id": "how-it-works",
-      "title": "How the investment banking check works",
-      "body": "The IB preset changes what the checker looks for, not how it runs. The five steps:",
+      "id": "how-preset",
+      "title": "How the PE preset works",
+      "body": "The preset is one select, not a separate product: the same engine, the same 12 published rules and the same weights score your file either way. What changes is the lexicon the keyword rule matches against.",
       "items": [
         {
           "title": "Choose your file",
-          "body": "PDF or DOCX. The parser extracts your text locally, in your browser tab."
+          "body": "PDF or DOCX, one page. Parsing happens in your browser — nothing is uploaded, so the check stays private even on a work laptop."
         },
         {
-          "title": "The IB lexicon loads with the page",
-          "body": "You never select anything. When this page opens, the investment banking keyword set is already active."
+          "title": "Switch Target role to “Private equity associate”",
+          "body": "The select is preset to “Investment banking analyst” on this page. Pick the PE lexicon and the keyword rule matches deal terms — leveraged buyout, add-on acquisition, portfolio company, exit, IRR, MOIC — instead of pitch-book terms alone."
         },
         {
-          "title": "The rules score your text",
-          "body": "Each rule runs against your wording and layout and passes or fails, producing your score."
+          "title": "Read the score with the 12 rules and their weights",
+          "body": "Every rule and its weight are published on the homepage, so a 74 means the same thing every time you rescan. The keyword rule's weight is fixed; only the matched vocabulary changes with the preset."
         },
         {
-          "title": "Every failed rule returns a fix",
-          "body": "Not a warning — a rule-based fix written against your own wording, so you know what to change and how."
+          "title": "Apply the fix next to each finding",
+          "body": "Each finding comes with a suggested rewrite, not just a warning — how to turn a task bullet into a deal bullet, where the missing number belongs, what to rename a section to."
         },
         {
-          "title": "Edit and rescan",
-          "body": "Apply the fixes, rescan, and watch failed rules turn green. There is no scan limit."
+          "title": "Rescan until the deal story reads clean",
+          "body": "The score updates on the same device in seconds, so you can rework a bullet, rescan and watch the number move before you send the resume to a headhunter."
         }
       ]
     },
     {
       "id": "lexicon",
-      "title": "What the IB lexicon looks for",
-      "body": "The investment banking preset scores four categories of wording and format. The exact terms and their weights are published in the site's [scoring rules](/#twelve-rules).",
+      "title": "The PE lexicon: deals, LBO, exits",
+      "body": "The private equity lexicon is a vocabulary list, and the keyword rule checks how much of it your resume actually uses. It covers three clusters — the deal, the model, and the exit — plus the investment banking terms a PE resume keeps anyway.",
       "items": [
         {
-          "title": "Deal and valuation terminology",
-          "body": "The language of live banking work: transaction types, valuation work, and the verbs that describe your role on a deal rather than near one."
+          "title": "Deal cluster",
+          "body": "leveraged buyout, LBO, buyout, platform investment, add-on acquisition, due diligence, screening, deal sourcing, investment committee, carve-out, underwriting."
         },
         {
-          "title": "Modeling terms",
-          "body": "The specific models and analysis a banking reader expects to see named, so a screen can match your bullets to the desk you are applying for."
+          "title": "Model cluster",
+          "body": "LBO model, financial model, sensitivity analysis, EBITDA, valuation multiple, entry multiple, capital structure, management presentations, 100-day plan."
         },
         {
-          "title": "Quantified results",
-          "body": "Achievements stated as numbers. The lexicon checks that your bullets carry figures a filter can match and a recruiter can compare."
+          "title": "Exit and returns cluster",
+          "body": "exit, IRR, MOIC, value creation, dry powder, hold period, sale process, strategic buyer, sponsor."
         },
         {
-          "title": "Single-column layout",
-          "body": "A layout that parses cleanly. Multi-column templates survive a human eye but scramble when a parser reads them."
+          "title": "The investment banking keyword list",
+          "body": "A PE resume still has to read as banking experience, so the base preset's list stays in play: DCF, comparable companies, financial modelling, valuation, LBO, pitch book, M&A, merger model, accretion/dilution, due diligence, CIM, data room, fairness opinion, deal team. The PE preset adds to it; it never replaces it."
         }
       ]
     },
     {
+      "id": "before-after",
+      "title": "A before-and-after PE bullet",
+      "body": "One rewrite, taken from the kind of suggestion the checker attaches to a finding.",
+      "items": [
+        {
+          "title": "Before",
+          "body": "“Assisted senior bankers on a healthcare transaction, including financial analysis and preparing materials for client meetings.”"
+        },
+        {
+          "title": "After",
+          "body": "“Built the LBO model, DCF and sensitivity cases for a $240M healthcare platform acquisition; prepared the investment committee memo and data room for a process that ran to a strategic exit at 11.2x EBITDA.”"
+        },
+        {
+          "title": "Why the rewrite scores higher",
+          "body": "Deal size in dollars, the modeling verbs PE screens for, the lexicon terms (LBO, investment committee, data room, exit, EBITDA, multiple) and a number in the bullet — all four findings the original bullet trips close in one pass."
+        }
+      ]
+    },
+    {
+      "id": "presets",
+      "title": "Hedge fund and quant presets",
+      "body": "The same select carries two more buy side lexicons, for candidates leaving banking for asset management or research. Use this page as a hedge fund resume checker by picking “Hedge fund analyst”: the keyword rule then matches long/short, stock pitch, alpha, fundamental research, market neutral and conviction language. Pick “Quant researcher” to use it as a quant resume checker: it matches quantitative research, backtesting, statistical arbitrage, time series, factor models, Python and C++. Both presets run the same 12 rules and the same local parsing — a buy side resume checker in the same tab, with nothing uploaded either way."
+    },
+    {
       "id": "scope",
       "title": "What the score does and doesn't tell you",
-      "body": "An honest boundary: the score measures what parsing software can read and match — nothing more. It cannot judge whether your experience is strong, your target list is sensible, or you will interview well. Use it to make sure the machine never deletes you before a human decides. The free scan gives you the score and the rule-based fixes; the upgrade, for when you want the wording rewritten for you, is the paid plan with AI rewrites and a one-page Wall Street-format DOCX export. Paid plans are purchases like any other — if one doesn't fit, our [refund policy](/refund/) explains how to request your money back."
+      "body": "The score tells you how a machine and a fast human scan will treat the document: can it be parsed, does it hit the lexicon, is it one page, do the bullets carry numbers. It does not tell you whether your deals were good, whether your fund will make money, or whether a particular headhunter likes you — no checker can. Treat 90+ as “the screen will not be the reason you are rejected”, not as an offer."
     },
     {
       "id": "faq",
-      "title": "Questions about the check",
+      "title": "Questions about the PE check",
       "body": ""
     },
     {
       "id": "rescan",
-      "title": "Scan again after every edit",
-      "body": "The check is most useful as a loop: fix what failed, rescan, fix the next finding. Because the scan runs on your device, a rescan costs you nothing and takes the same file you already have open. Scroll back to the checker and rescan your resume once you've made your edits."
+      "title": "Pick a preset and rescan",
+      "body": "Switch Target role to “Private equity associate”, “Hedge fund analyst” or “Quant researcher” above, or keep the banking lexicon — then scan the file again and watch the score move."
     }
   ],
+  "ctas": [
+    {
+      "label": "See the 12 scoring rules and weights",
+      "href": "/#rules"
+    }
+  ],
+  "faqFallback": null,
   "faq": [
     {
-      "question": "How is investment banking ATS screening different from other industries?",
-      "answer": "The mechanics are the same everywhere — a parser extracts your text and a filter matches it against the role — but the matched vocabulary is not. A generic checker rewards broad office language; banking screens reward deal, valuation and modeling terms. That vocabulary gap is what the IB preset on this page closes: it is the same engine, scoring the words a banking screen actually matches."
+      "question": "Is this a private equity ATS check?",
+      "answer": "It runs the same checks a PE applicant tracker runs — text extraction, one-page length, keyword match against the deal lexicon — and publishes the 12 rules and weights it scores against, so you can see exactly what moved your score."
     },
     {
-      "question": "Does this check work for internship and analyst resumes?",
-      "answer": "Yes. Entry-level banking resumes are screened by the same filters as experienced hires, and the rules that matter most early on — a single page, standard headings, quantified coursework and internship results — are exactly what the checker scores. If you are a student, put your club and internship work in the standard sections and let the scan tell you what the parser can't see."
+      "question": "Does the PE preset change my banking resume?",
+      "answer": "Only in what the keyword rule rewards. The PE lexicon adds deal, model and exit terms to the investment banking list; a banking analyst's resume scores well under either preset when the deals are written with numbers."
     },
     {
-      "question": "How often should I rescan?",
-      "answer": "After every substantive edit: reworded bullets, a changed heading, a rebuilt file. Each change alters what the parser reads, so a version you haven't rescanned is an unverified version. Rescan before every submission, too — the last export is the one that gets filtered."
+      "question": "Can I use it as a hedge fund resume checker?",
+      "answer": "Yes. Pick “Hedge fund analyst” in Target role and the keyword rule switches to long/short, alpha, stock pitch and fundamental research language. Same engine, same score scale."
     },
     {
-      "question": "What do the score bands mean?",
-      "answer": "The score is a direct reflection of how many of the published rules your resume passes: a high band means few failed rules, a low band means the parser is tripping on several. The rules and their weights are listed in the site's [scoring rules](/#twelve-rules). Chase the failed rules, not a rounder number — a score built on rules that pass is what gets you through the filter."
+      "question": "And as a quant resume checker?",
+      "answer": "Yes — “Quant researcher” matches quantitative research, backtesting, statistical arbitrage, factor models, Python and C++ instead. The parsing, rules and privacy model are identical."
+    },
+    {
+      "question": "Is my resume uploaded anywhere?",
+      "answer": "No. The check runs entirely in your browser: the file is parsed on this device, nothing is sent to a server, and the result disappears when you close the tab."
+    },
+    {
+      "question": "What does the paid plan add for a PE candidate?",
+      "answer": "AI rewrites: a full deep diagnosis with rewritten, one-page DOCX and PDF output built from the scan results. The free check, presets and rescan stay free."
     }
   ]
 }
