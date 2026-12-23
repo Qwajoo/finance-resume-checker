@@ -178,6 +178,7 @@ export default function RewriteTool({ t }: { t: UiStrings }) {
       </Field>
       <div className="capability-actions" data-jtbd-action="rewrite-bullets">
         <PrimaryAction
+          type="submit"
           className="primary"
           aria-disabled={hasText && !busy ? undefined : true}
           aria-busy={busy || undefined}

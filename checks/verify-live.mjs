@@ -58,6 +58,9 @@ function wire(page) {
   page.on("response", (response) => {
     const url = response.url();
     if (url.startsWith(BASE) && response.status() >= 400) {
+      // Designed gated states of the cloud rewrite (not signed in, quota,
+      // key, too long, rate limit) are the surface working, not failures.
+      if (/\/api\/rewrite/.test(url) && [401, 402, 413, 429, 503].includes(response.status())) return;
       out.failedRequests.push(`${response.status()} ${url}`.slice(0, 180));
     }
   });
@@ -72,7 +75,7 @@ async function chooseFile(page, filePath) {
 }
 
 async function scanAndWait(page) {
-  await page.click(".capability-actions button");
+  await page.click("[data-capability='finance-resume-ats-scan'] .capability-actions button");
   await page
     .waitForSelector("[data-tool-output] article.sheet, [data-tool-output] .sheet-issue", {
       timeout: 20000,
@@ -119,7 +122,7 @@ async function main() {
     await go(page, "/");
     check(
       "home-tool-marked",
-      (await page.locator('[data-capability="finance-resume-ats-scan"][data-operation="scan"]').count()) === 1,
+      (await page.locator("[data-capability='finance-resume-ats-scan'][data-operation='scan']").count()) === 1,
       "capability + operation root present",
     );
     const h1 = ((await page.locator("h1").first().textContent()) ?? "").trim();
@@ -128,14 +131,14 @@ async function main() {
     check("home-title", /ats/i.test(title), title.slice(0, 80));
 
     // Not ready: the label says what is missing; the press points at the empty input.
-    const notReadyLabel = ((await page.locator(".capability-actions button").textContent()) ?? "").trim();
+    const notReadyLabel = ((await page.locator("[data-capability='finance-resume-ats-scan'] .capability-actions button").textContent()) ?? "").trim();
     check("scan-not-ready-label", notReadyLabel.length > 0 && !/Scan my resume free/.test(notReadyLabel), notReadyLabel);
     check(
       "scan-not-ready-aria",
-      (await page.locator(".capability-actions button").getAttribute("aria-disabled")) === "true",
+      (await page.locator("[data-capability='finance-resume-ats-scan'] .capability-actions button").getAttribute("aria-disabled")) === "true",
       "aria-disabled=true while empty",
     );
-    await page.click(".capability-actions button", { force: true });
+    await page.click("[data-capability='finance-resume-ats-scan'] .capability-actions button", { force: true });
     const focused = await page.evaluate(() => document.activeElement?.getAttribute("name") ?? "");
     check("not-ready-points-to-input", focused === "resume", `focus moved to ${focused}`);
     check("idle-no-result", (await page.locator("[data-tool-output]").count()) === 0, "no result box before a scan");
@@ -143,11 +146,11 @@ async function main() {
     // Real file through the visible Choose file button.
     await chooseFile(page, GOOD);
     await page.waitForFunction(() => document.querySelector(".ss-drop-title")?.textContent?.includes(".docx"));
-    const readyLabel = ((await page.locator(".capability-actions button").textContent()) ?? "").trim();
+    const readyLabel = ((await page.locator("[data-capability='finance-resume-ats-scan'] .capability-actions button").textContent()) ?? "").trim();
     check("scan-ready-label", readyLabel === "Scan my resume free", readyLabel);
     check(
       "scan-ready-enabled",
-      (await page.locator(".capability-actions button").getAttribute("aria-disabled")) === null,
+      (await page.locator("[data-capability='finance-resume-ats-scan'] .capability-actions button").getAttribute("aria-disabled")) === null,
       "aria-disabled cleared",
     );
 
@@ -174,7 +177,7 @@ async function main() {
     );
     await page.waitForTimeout(700);
     const fs = await page.evaluate(() => {
-      const sels = [".ss-drop", ".capability-actions button", "article.sheet", ".sheet-json summary", "#scan-role"];
+      const sels = [".ss-drop", "[data-capability='finance-resume-ats-scan'] .capability-actions button", "article.sheet", ".sheet-json summary", "#scan-role"];
       return {
         inner: window.innerHeight,
         rects: sels.map((sel) => {
@@ -224,7 +227,7 @@ async function main() {
     check("error-unsupported", pngRead.title.includes("Not a PDF or DOCX"), pngRead.title);
     const keptName = await page.evaluate(() => document.querySelector(".ss-drop-title")?.textContent ?? "");
     check("error-keeps-file", keptName.includes("resume-picture.png"), keptName);
-    check("error-state-marked", (await page.locator(".ss-tool").getAttribute("data-state")) === "error", "data-state=error");
+    check("error-state-marked", (await page.locator("[data-capability='finance-resume-ats-scan'] .ss-tool").getAttribute("data-state")) === "error", "data-state=error");
 
     // A scanned/image-only PDF: unscannable, with the reason.
     await chooseFile(page, SCANNED);
@@ -237,6 +240,29 @@ async function main() {
     await scanAndWait(page);
     const back = await sheetRead(page);
     check("recover-scan", back.score === 100 && back.rows === 12, `score=${back.score}`);
+
+    // Cloud bullet rewrite (frc-rewrite): paste a flagged bullet, pick the
+    // desk, press. Not signed in, the Worker answers 401 and the surface must
+    // say so in its own words with a blocker marker; a signed-in or granted
+    // session gets rewrite pairs instead. Either is the surface working.
+    await page.fill("[data-tool-input='flagged-bullets']", "Led diligence work on deals");
+    await page.selectOption("#rewrite-industry", "pe");
+    const rewriteNotReady = await page.locator("[data-capability='frc-rewrite'] .capability-actions button").getAttribute("aria-disabled");
+    check("rewrite-ready-enabled", rewriteNotReady === null, `aria-disabled=${rewriteNotReady || "none"} with text`);
+    await page.click("[data-capability='frc-rewrite'] .capability-actions button");
+    await page.waitForSelector("[data-capability='frc-rewrite'] [data-tool-output]", { timeout: 30000 });
+    const rw = await page.evaluate(() => {
+      const blocker = document.querySelector("[data-capability='frc-rewrite'] [data-tool-blocker]")?.getAttribute("data-tool-blocker") ?? null;
+      const pairs = document.querySelectorAll("[data-capability='frc-rewrite'] .rewrite-pair").length;
+      const text = (document.querySelector("[data-capability='frc-rewrite'] [data-tool-output]")?.textContent ?? "").trim();
+      return { blocker, pairs, text };
+    });
+    check(
+      "rewrite-gate-or-result",
+      rw.blocker === "auth_required" || rw.blocker === "quota_exhausted" || rw.blocker === "api_key_missing" || rw.pairs > 0,
+      rw.blocker ? `gated: ${rw.blocker}` : `${rw.pairs} rewrite pairs`,
+    );
+    check("rewrite-no-undefined", !/undefined/i.test(rw.text), "no undefined in output");
 
     // Contact form: empty submit errors, a real message is stored.
     await go(page, "/contact/");
