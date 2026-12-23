@@ -117,7 +117,7 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
     return (
       <Section key={section.id} id={section.id} title={section.title} lead={section.body || undefined}>
         <PlanCards section={section} t={t} />
-        <p className="plan-note">Each paid plan is a one-time payment on the provider&apos;s secure checkout — no subscription, and the free check needs no card. Single Polish is $9.90 once; Season Pass is $29 once and covers 90 days of rewrites.</p>
+        <p className="plan-note">Coming soon — the paid plans are planned but not yet open for purchase, so there is nothing to buy here today. When buying opens, each paid plan will be a one-time payment on the provider&apos;s secure checkout — no subscription — and the free check will still need no card. Single Polish will be $9.90 once; Season Pass will be $29 once and cover 90 days of rewrites.</p>
       </Section>
     );
   }

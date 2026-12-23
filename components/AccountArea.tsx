@@ -9,7 +9,7 @@
 //   - Signed out: one "Sign in" control (data-shipsite-google-login) from GET /api/auth/config: ready, a link to
 //     /api/auth/google/start?returnTo=<this page>; not ready or no answer, a disabled "Sign-in coming soon" button.
 //   - Signed in: the avatar (the Google picture, else the initial) and the name or the email before the @
-//     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
+//     (data-shipsite-account), opening a menu: the plan, and Upgrade (/pricing/) for a free account.
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
 //     data-shipsite-sign-out — a button that fetches, never a bare link to the API).
 //   - The state is read from GET /api/auth/me on every page load and on pageshow (a page restored by Back), so the page
@@ -124,7 +124,6 @@ export type AccountAreaLabels = {
   signIn: string;
   comingSoon: string;
   signOut: string;
-  manage: string;
   upgrade: string;
   /** The menu button's accessible name, e.g. "Account". */
   account: string;
@@ -134,7 +133,7 @@ export type AccountAreaLabels = {
 
 const ENGLISH: AccountAreaLabels = {
   google:"Continue with Google", email:"Email", emailLink:"Send sign-in link", sent:"Check your inbox for a sign-in link.", retry:"Could not send the link. Try again.", close:"Close",
-  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
+  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -280,7 +279,7 @@ export function AccountArea(props: AccountAreaProps) {
 }
 
 /** The account area for a given account (what AccountArea renders; a page that already holds the account may use it). */
-export function AccountAreaView({ account, layout = "menu", labels, planName, pricingHref = "/pricing/", portalHref = "/api/pay/portal", className }: AccountAreaProps & { account: Account }) {
+export function AccountAreaView({ account, layout = "menu", labels, planName, pricingHref = "/pricing/", className }: AccountAreaProps & { account: Account }) {
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("/");
@@ -308,14 +307,13 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     );
   }
 
-  const { user, plan, subscription } = account;
+  const { user, plan } = account;
   const shownPlan = planName?.(plan) ?? (plan === "free" ? "Free" : plan.charAt(0).toUpperCase() + plan.slice(1));
   const items = (
     <>
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
-      {subscription
-        ? <a href={portalHref} data-shipsite-billing-portal="true" style={look.item}>{words.manage}</a>
-        : plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+      {/* One-time plans only: no subscription, so no billing-portal item. */}
+      {plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );

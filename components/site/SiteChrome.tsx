@@ -26,7 +26,6 @@ function accountLabels(t: UiStrings) {
     signIn: t.accountSignIn,
     comingSoon: t.accountComingSoon,
     signOut: t.accountSignOut,
-    manage: t.accountManage,
     upgrade: t.accountUpgrade,
     account: t.accountLabel,
     plan: (name: string) => fill(t.accountPlan, { plan: name }),

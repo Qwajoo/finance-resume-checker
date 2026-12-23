@@ -146,7 +146,6 @@ const primary = {
   accountSignIn: "Sign in",
   accountSignOut: "Sign out",
   accountUpgrade: "Upgrade",
-  accountManage: "Manage subscription",
   accountComingSoon: "Sign-in coming soon",
   accountGoogle: "Continue with Google",
   accountEmail: "Email",
