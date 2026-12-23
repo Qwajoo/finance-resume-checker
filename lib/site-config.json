@@ -1044,6 +1044,8 @@
   },
   "analyticsTags": {
     "ga4": "G-2XGJ7C04HR",
+    "clarity": "zxen6gk1jb",
+    "gtm": "GTM-5MCKXR4F",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "financeresumechecker.com"
