@@ -1,40 +1,24 @@
 {
-  "title": "Privacy Policy — Finance Resume Checker",
-  "description": "The free check runs entirely in your browser and your file never leaves it. Only a paid rewrite sends your text to our server. Details here.",
+  "title": "Privacy Policy – Finance Resume Checker",
+  "description": "What Finance Resume Checker handles: the free scan never leaves your device; paid cloud rewrites send the resume text to the site's server to produce the rewrite.",
   "h1": "Privacy Policy",
-  "heroText": "How this site handles what you give it. The short version: the free check never uploads anything, and only a paid rewrite sends text to our server.",
+  "heroText": "This page states what data the site handles, where it goes, and how to have it removed. Plain language, no tracking beyond what the cookies policy lists.",
   "ctas": [],
   "sections": [
     {
-      "id": "free-check",
-      "title": "The free check",
-      "body": "When you upload a resume to score it, the parsing, the 12-rule evaluation and your resume score are computed in your browser, on your own device. Your file is not sent anywhere and we cannot see it. Closing the tab discards it."
+      "id": "free-scan",
+      "title": "The free scan",
+      "body": "The free resume scan is produced entirely on your own device, in your browser. Your resume file is never uploaded to any server, and no copy of it exists outside your computer."
     },
     {
-      "id": "paid-rewrites",
-      "title": "Paid rewrites",
-      "body": "A cloud rewrite, by definition, sends the text you submit to our server so a stronger model can rephrase it. We process that text to produce your rewrite and to keep the allowance counts your plan entitles you to. We do not use your resume text to advertise to you or sell it onward."
+      "id": "cloud-rewrites",
+      "title": "Cloud rewrites on paid plans",
+      "body": "A cloud rewrite on a paid plan works differently: to produce the rewritten bullet text, the resume text and the fix request are sent to the site's server, processed to generate the rewrite, and used for no advertising or resale."
     },
     {
-      "id": "payments-accounts",
-      "title": "Payments and accounts",
-      "body": "Purchases are handled by Stripe. We receive the plan, the period and the payment status needed to run your entitlements; card numbers go to Stripe, not to us. An account exists only once you buy a plan, and holds only what the plan needs to work."
-    },
-    {
-      "id": "requests",
-      "title": "Your requests",
-      "body": "You can ask what we hold about you, or that it be deleted, through the message form on our [contact page](/contact/). We confirm once it is done. Because the free check stores nothing server-side, deletion requests concern purchase records and rewrite history only."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "contact-and-deletion",
+      "title": "Contact and deletion",
+      "body": "Messages sent through the contact form are kept only to answer them. To have information removed or to ask anything about this policy, write through the form on the contact page and the request is carried out as described here and in the terms."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "url": "https://financeresumechecker.com/privacy/"
-  }
+  ]
 }

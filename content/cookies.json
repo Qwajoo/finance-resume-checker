@@ -1,25 +1,39 @@
 {
-  "title": "Cookie Policy — Finance Resume Checker",
-  "description": "Cookie Policy for Finance Resume Checker: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Finance Resume Checker. Practices change only after this page is updated.",
+  "title": "Cookies Policy – Finance Resume Checker",
+  "description": "How Finance Resume Checker uses cookies: the resume check runs in your browser without storing files, and payments are handled by the payment provider.",
+  "h1": "Cookies Policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "scope",
+      "title": "What this policy covers",
+      "body": "This policy explains how Finance Resume Checker uses cookies and similar storage on financeresumechecker.com. It applies whether you run a free check on an investment banking resume or buy a one-time plan. Nothing on this page overrides the Privacy Policy, which describes the data itself."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "local-checks",
+      "title": "Free checks leave nothing behind",
+      "body": "The resume score and the rule findings are produced on your own device. The file you check is never uploaded, and the check stores no resume content in cookies or browser storage. Closing the tab leaves nothing about your single column resume behind on our side."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Purchases are completed by our payment provider, which may set its own cookies to process the transaction and prevent fraud. We do not use advertising or tracking cookies, and we do not sell cookie data."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If you have a question about this policy, send it through the message form on the contact page and include the page you were on and what happened. [Write to us](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-23"
+    "name": "Cookies Policy",
+    "url": "https://financeresumechecker.com/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Finance Resume Checker"
+    }
   }
 }

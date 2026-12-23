@@ -1,37 +1,42 @@
 {
-  "title": "Finance Resume Checker Pricing — Free Check, Paid Rewrites",
-  "description": "Free ATS check runs on your device. Paid plans add cloud rewrites: Single Polish at $9.90 once, or a Season Pass at $29 for 90 days.",
-  "h1": "Pricing",
-  "heroText": "The free check stays free: it scores your resume on your own device with no sign-in. The plans below pay for cloud rewrites — a stronger model rewrites your wording until it holds up against the applicant tracking system filters banks and funds actually use.",
-  "ctas": [],
+  "title": "Pricing – Finance Resume Checker",
+  "description": "See what the free scan covers and what the two one-time plans add: Single Polish at $9.90 and Season Pass at $29. No subscription.",
+  "h1": "Finance Resume Checker pricing",
+  "heroText": "The scan is free and runs on your own device. The two plans below are one-time purchases for the cloud work your device cannot do: rewriting flagged bullets into finance wording and producing a deliverable file.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick by how many versions of your resume you expect to polish. Every paid plan includes the full free check plus cloud rewrites of your wording.",
+      "body": "Every plan below states exactly what it includes and what it costs, once. Nothing here renews.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The complete 12-rule ATS check and your resume score, run in your browser. Nothing to sign up for, no card, no count to watch."
+          "body": "$0. Score your finance resume against 12 ATS rules on your own device: findings and rule-based fix suggestions for every flagged line. No sign-in, no count, and your file is never uploaded."
         },
         {
           "title": "Single Polish",
-          "body": "$9.90 once. One full AI deep diagnosis of one resume: 6 rewrites that bring every bullet to Wall Street wording, plus a strict one-page DOCX you can submit the same day. One payment, nothing renews."
+          "body": "$9.90, one-time. One full cloud AI deep diagnosis of your resume, each flagged bullet rewritten to finance standard, a strict one-page native .docx export in the Wall Street convention, and the complete PDF diagnostic report."
         },
         {
           "title": "Season Pass",
-          "body": "$29 for 90 days. 30 targeted AI rewrites within the 90 days, tuned to each company and job description you target, paid once up front. Nothing renews; when the 90 days end, the pass ends with them."
+          "body": "$29, one-time for 90 days. 30 targeted cloud AI rewrites of your flagged bullets, plus local DOCX re-layout export from your own device as often as you need while the pass is active, for a full recruiting season."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The table lines the three plans up against each other, so you can match a plan to the application season you are in.",
+      "body": "Each row is a difference between the plans; the cards above carry the prices and quotas.",
       "table": {
-        "caption": "Plans compared",
+        "caption": "Free scan, Single Polish and Season Pass compared",
         "columns": [
-          "Included",
           "Free",
           "Single Polish",
           "Season Pass"
@@ -41,67 +46,55 @@
             "cells": [
               "Price",
               "$0",
-              "$9.90 once",
-              "$29 for 90 days"
+              "$9.90 once"
             ],
             "status": "working",
-            "recordKey": "pricing-price-row",
-            "observedAt": "2026-12-23"
+            "recordKey": "pricing-price"
           },
           {
             "cells": [
-              "Cloud rewrites",
-              "None sold free",
-              "6 rewrites, one resume",
-              "30 within 90 days"
+              "Rule-based scan and findings",
+              "12 rules",
+              "12 rules"
             ],
             "status": "working",
-            "recordKey": "pricing-rewrites-row",
-            "observedAt": "2026-12-23"
+            "recordKey": "pricing-scan"
           },
           {
             "cells": [
-              "DOCX export",
-              "Not included",
-              "One-page Wall Street-format DOCX",
-              "One-page Wall Street-format DOCX"
+              "Cloud AI rewrites of flagged bullets",
+              "—",
+              "1 full deep diagnosis, all flagged bullets"
             ],
             "status": "working",
-            "recordKey": "pricing-docx-row",
-            "observedAt": "2026-12-23"
+            "recordKey": "pricing-rewrites"
           },
           {
             "cells": [
-              "Lasts",
-              "Forever",
-              "Until its 6 rewrites are used",
-              "90 days, then ends"
+              "Strict one-page .docx export",
+              "—",
+              "Yes, native, Wall Street standard"
             ],
             "status": "working",
-            "recordKey": "pricing-duration-row",
-            "observedAt": "2026-12-23"
+            "recordKey": "pricing-export"
           },
           {
             "cells": [
-              "Where the check runs",
-              "Your device",
-              "Your device + our server for rewrites",
-              "Your device + our server for rewrites"
+              "Full PDF diagnostic report",
+              "—",
+              "Yes"
             ],
             "status": "working",
-            "recordKey": "pricing-where-row",
-            "observedAt": "2026-12-23"
+            "recordKey": "pricing-report"
           },
           {
             "cells": [
-              "Best for",
-              "A first read before you edit",
-              "One resume, polished through every draft",
-              "A full application season"
+              "Valid for",
+              "Always",
+              "One-time, rewrites never expire"
             ],
             "status": "working",
-            "recordKey": "pricing-fit-row",
-            "observedAt": "2026-12-23"
+            "recordKey": "pricing-validity"
           }
         ]
       }
@@ -109,29 +102,25 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The buying details, in one place."
+      "body": "Answers on buying, cancelling and refunds. Full terms live on the refund and terms pages."
     }
   ],
   "faq": [
     {
-      "question": "What is a rewrite?",
-      "answer": "A rewrite sends the wording of your resume to our server, where a stronger model rephrases it: tightening bullets, adding quantified achievements where your draft states duties instead of results, and returning text you paste back into your own document. It never changes your file's layout. Quant resumes benefit most: metrics you buried in a sentence end up leading the bullet."
+      "question": "Do the plans renew or charge me again?",
+      "answer": "No. Single Polish and Season Pass are one-time purchases. Season Pass covers 90 days from the day you buy it, and neither plan stores a payment method for any later charge. There is no subscription to cancel."
     },
     {
-      "question": "Does the paid plan also check formatting rules?",
-      "answer": "No purchase is needed for that. The free check on your device already tests resume formatting rules, including whether your file parses as a single column resume, and lists each rule as pass or fail with a suggested fix. Rewrites improve wording only, not layout, so run the free check again after you paste new text in."
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the policy on the refund page, which states the conditions and the window for one-time purchases. If you believe a purchase does not match what this page describes, write through the contact page and the case is reviewed first."
     },
     {
-      "question": "What happens when a plan runs out?",
-      "answer": "Single Polish ends when its 6 rewrites have been used; the Season Pass ends after its 90 days, whether its 30 rewrites were spent or not. Nothing renews and nothing is charged again. If you want more rewrites afterwards, buy the same plan or the other one again."
+      "question": "Is my payment information stored on this site?",
+      "answer": "No. Checkout is handled by a verified external payment provider; the site never sees or stores your card details. Your purchase record keeps only what the refund policy describes."
     },
     {
-      "question": "Do you offer refunds?",
-      "answer": "Refund requests are reviewed case by case. Send one through the message form on our [contact page](/contact/) with the purchase date and what went wrong; the full policy lives on our [refund page](/refund/). Both paid plans are one-time payments, so there is no recurring charge to dispute."
-    },
-    {
-      "question": "Is the Season Pass a subscription?",
-      "answer": "No. It is a single payment that unlocks 30 cloud rewrites to use within 90 days, then expires on its own. Nothing renews, nothing needs cancelling, and you can buy another pass for a later application season if you want one."
+      "question": "Do unused rewrites expire?",
+      "answer": "Single Polish rewrites never expire. Season Pass includes 30 rewrites usable for 90 days from purchase; after that window the pass ends. The free device-side scan has no expiry either way."
     }
   ],
   "schema": {
@@ -155,14 +144,14 @@
             "name": "Single Polish",
             "price": "9.90",
             "priceCurrency": "USD",
-            "category": "one-time purchase"
+            "description": "One-time: full cloud AI diagnosis, bullet rewrites, strict one-page .docx export, PDF report"
           },
           {
             "@type": "Offer",
             "name": "Season Pass",
             "price": "29.00",
             "priceCurrency": "USD",
-            "category": "one-time purchase, 90-day pass"
+            "description": "One-time, 90 days: 30 targeted cloud AI rewrites, local DOCX re-layout export while active"
           }
         ]
       },

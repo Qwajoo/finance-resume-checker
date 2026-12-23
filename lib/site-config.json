@@ -1,360 +1,507 @@
 {
-  "title": "Finance Resume Checker — Free ATS Check for Finance Resumes",
-  "description": "Check your finance resume free in your browser. Score it against 12 ATS rules for banking, PE, hedge fund and quant roles. No sign-up.",
+  "title": "Finance Resume Checker – Free ATS Score & Fixes",
+  "description": "Upload your finance resume for an instant ATS score, 12-rule report and finance-keyword fixes. Free, no sign-up, processed in your browser.",
   "brandName": "Finance Resume Checker",
-  "domain": "finance-resume-checker.shipsite-preview.dev",
+  "domain": "financeresumechecker.com",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Finance Resume Checker — Free ATS Check for Finance Resumes",
-      "description": "This finance resume checker scores your finance resume 0–100 against 12 ATS rules in your browser, with a fix for every finding. Free, no account, nothing uploaded.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Resume Checker",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "083ea5b717e360738d79aa58cf0cbfb5c0e34df5b8c66e0346738f1b7b902fec",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:c3df25620968e328c08d373cb940ac1e0921716ca66edce3e2294933eba1ed10",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Finance Resume Checker Pricing — Free Check, Paid Rewrites",
-      "description": "Free ATS check runs on your device. Paid plans add cloud rewrites: Single Polish at $9.90 once, or a Season Pass at $29 for 90 days.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "15ce25479688d921f01845af1beaba15ddfd88df6289fbb5a3039c9dc254e34d",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:1dfc91164348bf5c7851b1219a9d0fddb43baed0ffc1a55685729b5caf95805b",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Finance Resume Checker",
-      "description": "Write to us through the message form: a resume score that looks wrong, a billing or plan question, or a privacy request. Say what you expected.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "d1f4593724aab4c10cd29717be2e7ea7861e5150a8f819f5cd11ac8ac026c5f6",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:3de2cf46c08bbb4d9ef7a8ba766838dd1912c9637aa9d6f7c1f2c3f07e068095",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Finance Resume Checker",
-      "description": "The free check runs entirely in your browser and your file never leaves it. Only a paid rewrite sends your text to our server. Details here.",
-      "index": true,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy Policy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "a5ed74d323d9fb11a2349f0728a0aed1593f922d7416b875f7da994e5f9baf40",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4015f520be2034c41e30fdde031f37c8da844dad72fb214f6e634218f3c58a9b",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service — Finance Resume Checker",
-      "description": "The terms for using Finance Resume Checker: what the free check and paid plans provide, acceptable use, account termination and governing law.",
-      "index": true,
-      "canonical": "/terms/",
-      "navLabel": "Terms of Service",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "c48a28e769cfe49a179ea1a72a40afea7fa47a76b276d947d711226d482800e2",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4a2611c436a287f6c3cb42baa803c7eac57914d8fca2290d8bfdd7b2de4fd79f",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Policy — Finance Resume Checker",
-      "description": "Cookie Policy for Finance Resume Checker: data practices, commitments, and how to reach the operator.",
-      "index": true,
-      "canonical": "/cookies/",
-      "navLabel": "Cookie Policy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/cookies/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "099e0add0234e53c8e60326269a50c1112db43afb46a7888a1260eee379428c9",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:99357e8d61a0d47a949e426cfc7d1599fe452090e51adbd0cd441ed242dfd105",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Refund Policy — Finance Resume Checker",
-      "description": "Refund requests are reviewed case by case through the message form. Both paid plans are one-time purchases, so nothing renews and there is no subscription to cancel.",
-      "index": true,
-      "canonical": "/refund/",
-      "navLabel": "Refund Policy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "fc6ba1ca68868ec6b92d7944f4ca3f2f33f76ec9fc92c98a3408cfd2e71e48b8",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4f0d87507ec7a1a9a19adfbbfc33a8ca8a35fffd14a36aa1a91f67c2314ca0f4",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
-    },
-    {
-      "path": "/investment-banking-resume-checker/",
-      "contentKey": "investment-banking-resume-checker",
-      "title": "Investment Banking Resume Checker — Free ATS Check",
-      "description": "Run a free, no-account ATS-style check built for investment banking resumes: an IB keyword lexicon, the site's 12 published rules, and a fix for every finding.",
-      "index": true,
-      "canonical": "/investment-banking-resume-checker/",
-      "navLabel": "IB Resume Checker",
-      "role": "tool",
-      "routeArchetype": "tool_page",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/investment-banking-resume-checker/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": null,
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Finance Resume Checker – Free ATS Score & Fix Suggestions",
+    "description": "Check your finance resume free in your browser. A 0–100 ATS score against 12 published rules, each finding with a fix. No sign-up, nothing uploaded.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Finance Resume Checker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "2f8f7a554855a4352d5e6a1f3f5a21052889d1008a136a4b7b0c59154427c350",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:704e06dcbe6e56e1867666825a2d69d8926a5a912cdc8281fd714402b15ec449",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/investment-banking-resume-checker/",
+    "contentKey": "ib-resume-checker",
+    "title": "Investment Banking Resume Checker – Free ATS Score",
+    "description": "Check an investment banking resume free in your browser: 12 ATS rules, a 0–100 score and a fix for every finding. PDF or DOCX, nothing uploaded.",
+    "index": true,
+    "canonical": "/investment-banking-resume-checker/",
+    "navLabel": "Investment Banking",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/investment-banking-resume-checker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f869e8e3f48948f3aade7f8a0d406351277c957387d5207f738c723b1f85954b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:bbd001910e94f1db556a195d1d8272fa0c6646bcbd6756b460260601734018d5",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – Finance Resume Checker",
+    "description": "See what the free scan covers and what the two one-time plans add: Single Polish at $9.90 and Season Pass at $29. No subscription.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "4646e58f11d4157802edf153993eadb765660c247bcf3da55ecfc92398df046c",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:bfe8c73fcdf79bf0e89aa6a3cf82c92ee13dfba4d3d84f4648e9d9d93df4763d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact – Finance Resume Checker",
+    "description": "Write to Finance Resume Checker about a result that looks wrong, a paid order, a feature request or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2ddb0d4c9abf45312e8a34676ce5afddacabbc0c376035e34bf4016b4b12e693",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7a1d80045fc8897d82b0a10b84563d61f01ea374bd0ac6a3da75d835154fbf1a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Finance Resume Checker",
+    "description": "What Finance Resume Checker handles: the free scan never leaves your device; paid cloud rewrites send the resume text to the site's server to produce the rewrite.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "eb6c2e9f4e600b04951d869973d04bc7e9d01a63c5fa62e12672f401f6e59ec9",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:1ea8ad054e7fcbf3b7d6fbefb80cb17e62da389934940216e197244cba5e48a5",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – Finance Resume Checker",
+    "description": "The terms of Finance Resume Checker: acceptable use, one-time purchases, what happens on violation, and the law that governs the service.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "134901c1cc83ee8a888391e7520037d27cfc013240ca196f044ae129cf3e4b92",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:cab8e92d35096fd91ba89f3b8f9325a07cb7d1b1c105c3e7008c597c4813d37c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies Policy – Finance Resume Checker",
+    "description": "How Finance Resume Checker uses cookies: the resume check runs in your browser without storing files, and payments are handled by the payment provider.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "aae8de7fe670fa7059490590a4c7ecc7959f0d4c20747a26109784ac14c52999",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:5ae6fa8cba5281921e0be7385acc8e2fdbc3be2d6598b387da9c602a9c494bb4",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund & Cancellation – Finance Resume Checker",
+    "description": "Refunds and cancellations on Finance Resume Checker: plans are one-time purchases that never renew, and refund requests go through the contact form.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "2c5a3cba3513bd784298d88545b16dccbc255d7daf5446b48a931023a696d309",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ab471a94625f1b0bb3152eae9e2823844230c92e019505d6743e965fbfb5f5e3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  }
+],
   "nav": [
-    {
-      "label": "IB Resume Checker",
-      "href": "/investment-banking-resume-checker/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/"
-    }
-  ],
+  {
+    "label": "Checker",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "Investment Banking",
+    "href": "/investment-banking-resume-checker/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#f3f4f2",
-    "surface": "#ffffff",
-    "text": "#17211c",
-    "accent": "#a6232e",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#f6f7f9",
+  "surface": "#ffffff",
+  "text": "#17202b",
+  "accent": "#a61e22",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "A document under examination: one wide tool stage on top, th",
-    "navigationModel": "Header carries the checker, pricing and contact; every other",
-    "heroComposition": "Compact h1 line, then the tool panel filling the viewport; t",
-    "radiusFamily": "One family: 10px frames for tool panel and cards, 6px for in",
-    "buttonGeometry": "Plain solid rectangles, slightly rounded; no capsules, no ba",
-    "surfaceTreatment": "White surfaces one tone above the cool-paper ground with a h",
-    "backgroundTexture": "None; flat cool-paper ground, the annotation motif lives in",
-    "dataDisplay": "Findings as an annotated checklist: green tick rows for pass",
-    "iconLanguage": "Few single-weight line icons at 20px; the red-pen circle and",
-    "sectionSequence": [
-      "tool",
-      "how-it-works",
-      "twelve-rules",
-      "score-bands",
-      "faq",
-      "closing"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "scan progress: stage named in words, one bar fills, finished",
-      "findings enter one by one, short transform+opacity, resting",
-      "press deepens the fill and shifts 1px"
-    ],
-    "typeScale": 1.4,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 78,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#f3f4f2",
-      "surface": "#ffffff",
-      "text": "#17211c",
-      "accent": "#a6232e",
-      "secondary": "#1f5c3d",
-      "gradient": {
-        "angle": 150,
-        "from": "#eadbda",
-        "to": "#dcb5b7"
-      },
-      "font": "'Source Sans 3', system-ui, sans-serif",
-      "headingFont": "'Archivo', system-ui, sans-serif"
+  "layoutArchetype": "Tool stage first: every page leads with its one large workin",
+  "navigationModel": "Header carries the brand left, four task links grouped centr",
+  "heroComposition": "HeroTool only: one compact serif H1 line, the tool frame ben",
+  "radiusFamily": "One family: 10px on tool and cards, 6px on inner controls; n",
+  "buttonGeometry": "Flat solid rectangles, slightly rounded; the primary in desk",
+  "surfaceTreatment": "White surfaces sit one tone above the cool paper ground; not",
+  "backgroundTexture": "None; the ground is flat cool paper.",
+  "dataDisplay": "Rules and keyword tables are real tables with ink/pass ticks",
+  "iconLanguage": "Sparse 20px single-weight line icons; no tinted icon tiles a",
+  "sectionSequence": [
+    "tool-stage",
+    "how-it-works",
+    "the-12-rules",
+    "score-bands",
+    "finance-language",
+    "what-paying-adds",
+    "questions",
+    "closing-back-to-the-scan"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "The score lands with a short stamp-in (scale 0.92 to 1, 240m",
+    "Findings appear one rule at a time as parsing resolves each",
+    "The primary button scales to 0.97 on press and names the run"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#f6f7f9",
+    "surface": "#ffffff",
+    "text": "#17202b",
+    "accent": "#a61e22",
+    "secondary": "#46536a",
+    "gradient": {
+      "angle": 150,
+      "from": "#ecdddf",
+      "to": "#deb6b9"
     },
-    "variantDefaults": {
-      "hero": "Compact title line then the tool frame; never a marketing he",
-      "cards": "White surface, hairline edge, labelled figures inside; no ic",
-      "primaryButton": "Solid red-pen red fill, white label, 6px radius; hover deepe",
-      "secondaryButton": "White fill, 2px accent border, accent label; hover pale red",
-      "quietLink": "Underlined text link in accent colour, 24px+ clickable heigh",
-      "dropzone": "2px dashed #9AA39D edge on white with an embedded 'Choose fi",
-      "textInput": "White fill, 1px #D8DBD6 border, 6px radius, 44px height; hov",
-      "select": "Same family as text input with a drawn chevron, appearance:n",
-      "slider": "Not used on this site's tool; if a future page needs one: da",
-      "checkbox": "accent-color red-pen red with the design's own box at 20px,"
-    },
-    "aestheticDirection": "red-pen markup on cool paper",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.2
-      },
-      "displayFloorBoost": 1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Marked up the way a banker reads it",
-      "lede": "Score your finance resume against 12 ATS rules in your browser — free, no account, nothing uploaded."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Instrument Sans', 'Segoe UI', sans-serif",
+    "headingFont": "'Source Serif 4', Georgia, serif"
   },
+  "variantDefaults": {
+    "hero": "Tool stage: one compact title line, then the tool frame; the",
+    "cards": "Plain tonal surfaces, no icon tops; list-like content is a n",
+    "faq": "Quiet collapsed rows, one style site-wide",
+    "table": "Real bordered tables only where data compares; content secti",
+    "primaryButton": "Solid desk-red #A61E22, white 600 text, 6px corners, 48px ta",
+    "secondaryButton": "White fill, 2px ink border, ink text; hover fills #E8EBEF; u",
+    "input": "White field, 2px #C9CFD6 edge, 6px corners, 44px tall; focus",
+    "select": "Same edge, fill and focus as input, with a drawn caret; the",
+    "slider": "Ink track, desk-red thumb, the live value printed beside it",
+    "dropzone": "White face, 2px #C9CFD6 solid edge, centred icon, title, for",
+    "link": "Quiet in-text links are underlined desk-red text with a 24px"
+  },
+  "aestheticDirection": "redlined deal draft",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.3
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 0.9,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Pass the machine's first read.",
+    "lede": "A free 0–100 ATS score with a fix for every finding, parsed entirely in your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "tool",
+        "emphasis": "lead",
+        "capability": "frc-scan"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "tool stage: one compact serif H1 line, then the tool frame a",
+                "source": "tool",
+                "emphasis": "lead"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "three plain numbered steps in a row, numbers at text size",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "the 12 rules as a two-column numbered plain list, no icon ti",
+                "source": "twelve-rules"
+              }
+            ]
+          },
+          {
+            "type": "aside",
+            "span": 5,
+            "sticky": true,
+            "children": [
+              {
+                "type": "dataGrid",
+                "variant": "band table: score range, band name, what it means; ticks dra",
+                "source": "score-bands"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "dataGrid",
+                "variant": "keyword table: role, expected terms, pass/fail ticks in acce",
+                "source": "finance-language"
+              }
+            ]
+          },
+          {
+            "type": "aside",
+            "span": 4,
+            "children": [
+              {
+                "type": "media",
+                "variant": "the marked-draft figure set quiet in the side column",
+                "source": "finance-language"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "two offer cards, felt benefit first in the lead size, entitl",
+                "source": "paid"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "faq",
+                "source": "faq"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "actions",
+                "variant": "closing: one link saying the tool's verb, back to #tool"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/investment-banking-resume-checker/": {
     "root": {
       "type": "shell",
       "children": [
@@ -370,45 +517,77 @@
               "children": [
                 {
                   "type": "hero",
-                  "variant": "compact title line above the tool, nothing else",
+                  "variant": "same tool stage as home, preset for banking: the H1 names th",
                   "source": "tool",
                   "emphasis": "lead"
                 },
                 {
                   "type": "tool",
-                  "variant": "one bounded panel: full-width drop zone on top, solid red pr",
+                  "variant": "the site's real scan, preset with the banking standard: same",
                   "source": "tool",
-                  "capability": "resume-ats-scan",
-                  "motion": "scan progress names the stage and fills one bar; findings en"
+                  "capability": "frc-scan"
                 }
               ]
             }
           ]
         },
         {
-          "type": "prose",
-          "variant": "three plain steps at reading measure, each step numbering re",
-          "source": "how-it-works"
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "numbered two-column plain list of what banking desks expect",
+                  "source": "industry-lexicon"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "the section's framing note held beside the list",
+                  "source": "industry-lexicon"
+                }
+              ]
+            }
+          ]
         },
         {
-          "type": "cards",
-          "variant": "the 12 rules as a labelled checklist grid, pass state drawn",
-          "source": "twelve-rules"
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "faq",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
         },
         {
-          "type": "dataGrid",
-          "variant": "four score bands as a compact table with tinted band cells",
-          "source": "score-bands"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "one link reading the tool's own verb, smooth scroll to #tool",
-          "source": "closing",
-          "motion": "smooth scroll only, instant under reduced motion"
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "closing: one link back to this page's scan"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "footer"
@@ -416,584 +595,982 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one-line headline, no prose",
-            "source": "plans",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "three plan cards side by side: Free $0, Single Polish $9.90",
-            "source": "plans"
-          },
-          {
-            "type": "table",
-            "variant": "grouped comparison rows, recommended column tinted",
-            "source": "comparison"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "page title",
-                    "source": "what-to-write",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "what to include and the reply expectation",
-                    "source": "what-to-write"
-                  },
-                  {
-                    "type": "prose",
-                    "variant": "what this form cannot do",
-                    "source": "limits"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "free-check"
-          },
-          {
-            "type": "prose",
-            "source": "paid-rewrites"
-          },
-          {
-            "type": "prose",
-            "source": "payments-accounts"
-          },
-          {
-            "type": "prose",
-            "source": "requests"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "service"
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "prose",
-            "source": "accounts-termination"
-          },
-          {
-            "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "prose",
-            "source": "law"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-set"
-          },
-          {
-            "type": "prose",
-            "source": "third-party"
-          },
-          {
-            "type": "prose",
-            "source": "no-tracking"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "prose",
-            "source": "how-to-request"
-          },
-          {
-            "type": "prose",
-            "source": "cancellation"
-          },
-          {
-            "type": "prose",
-            "source": "decisions"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 12,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "compact title line above the tool, nothing else",
-                    "source": "tool",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "tool",
-                    "variant": "one bounded panel: full-width drop zone on top, solid red pr",
-                    "source": "tool",
-                    "capability": "resume-ats-scan",
-                    "motion": "scan progress names the stage and fills one bar; findings en"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "variant": "three plain steps at reading measure, each step numbering re",
-            "source": "how-it-works"
-          },
-          {
-            "type": "cards",
-            "variant": "the 12 rules as a labelled checklist grid, pass state drawn",
-            "source": "twelve-rules"
-          },
-          {
-            "type": "dataGrid",
-            "variant": "four score bands as a compact table with tinted band cells",
-            "source": "score-bands"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "variant": "one link reading the tool's own verb, smooth scroll to #tool",
-            "source": "closing",
-            "motion": "smooth scroll only, instant under reduced motion"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [],
-  "toolSpecs": [
-    {
-      "id": "resume-ats-scan",
-      "title": "Resume ATS scan",
-      "jtbd": "Parse an uploaded finance resume (PDF or DOCX) entirely in the visitor's browser, score it 0–100 against 12 published ATS rules, and list each rule's pass/fail finding with a rule-based fix suggestion on the parsed text.",
-      "inputs": [
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "resume",
-          "kind": "file",
-          "label": "Resume",
-          "required": true,
-          "typical": {
-            "kind": "document",
-            "profile": "a 1–2 page finance resume as PDF or DOCX, 50–500 KB"
-          }
-        }
-      ],
-      "output": {
-        "label": "Score and findings",
-        "description": "A circled 0–100 score, then one row per ATS rule with pass or fail, the finding quoted from the parsed text, and a rule-based fix suggestion"
-      },
-      "acceptance": [
-        {
-          "id": "invoice-pdf-scan",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "/100"
-            },
-            {
-              "kind": "contains",
-              "value": "INV-2026-001"
-            }
-          ],
-          "files": {
-            "resume": {
-              "name": "sample-invoice.pdf",
-              "mimeType": "application/pdf",
-              "base64": "JVBERi0xLjQK"
-            }
-          }
+          "type": "nav"
         },
         {
-          "id": "error-corrupt",
-          "given": {},
-          "expect": [
+          "type": "row",
+          "children": [
             {
-              "kind": "contains",
-              "value": "could not read"
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "one headline and one plain line; the plan cards follow immed",
+                  "source": "plans",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "cards",
+                  "variant": "three plan cards side by side: Free quiet, Single Polish the",
+                  "source": "plans",
+                  "span": 12
+                },
+                {
+                  "type": "dataGrid",
+                  "variant": "the plan comparison table, recommended column tinted",
+                  "source": "comparison",
+                  "span": 12,
+                  "mobilePresentation": "cards"
+                },
+                {
+                  "type": "faq",
+                  "variant": "collapsed billing questions with the refund page linked",
+                  "source": "faq",
+                  "span": 12
+                },
+                {
+                  "type": "actions",
+                  "variant": "closing: one link back to the free scan on the home tool",
+                  "span": 12
+                }
+              ]
             }
-          ],
-          "files": {
-            "resume": {
-              "name": "broken.pdf",
-              "mimeType": "application/pdf",
-              "base64": "bm90IGEgcGRm"
-            }
-          },
-          "expectedState": "error"
+          ]
+        },
+        {
+          "type": "footer"
         }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The file is parsed by an in-browser PDF/DOCX text extractor loaded from the page's own assets; the file and its text never leave the visitor's device. Only a paid cloud rewrite (not part of this tool)"
+      ]
     }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Parse an uploaded finance resume (PDF or DOCX) entirely in the visitor's browser, score it 0–100 against 12 published ATS rules, and list each rule's pass/fail finding with a rule-based fix suggestion on the parsed text."
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "one line, then the message form",
+                  "source": "write-about",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "what to include for each kind of message, held beside the fo",
+                  "source": "write-about"
+                },
+                {
+                  "type": "prose",
+                  "variant": "what the site cannot help with, set quieter",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "free-scan",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "cloud-rewrites"
+                },
+                {
+                  "type": "prose",
+                  "source": "contact-and-deletion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "acceptable-use",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "purchases"
+                },
+                {
+                  "type": "prose",
+                  "source": "violations"
+                },
+                {
+                  "type": "prose",
+                  "source": "governing-law"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "scope",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "local-checks"
+                },
+                {
+                  "type": "prose",
+                  "source": "payments"
+                },
+                {
+                  "type": "prose",
+                  "source": "questions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "one-time-purchases",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "refunds"
+                },
+                {
+                  "type": "prose",
+                  "source": "how-to-request"
+                },
+                {
+                  "type": "prose",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "frc-scan"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "tool stage: one compact serif H1 line, then the tool frame a",
+                  "source": "tool",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "three plain numbered steps in a row, numbers at text size",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "the 12 rules as a two-column numbered plain list, no icon ti",
+                  "source": "twelve-rules"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "dataGrid",
+                  "variant": "band table: score range, band name, what it means; ticks dra",
+                  "source": "score-bands"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "dataGrid",
+                  "variant": "keyword table: role, expected terms, pass/fail ticks in acce",
+                  "source": "finance-language"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the marked-draft figure set quiet in the side column",
+                  "source": "finance-language"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "two offer cards, felt benefit first in the lead size, entitl",
+                  "source": "paid"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "faq",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "closing: one link saying the tool's verb, back to #tool"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "frc-scan",
+    "title": "Free local ATS scan",
+    "jtbd": "Parse an uploaded finance resume (PDF or DOCX) entirely in the visitor's browser, score it 0–100 against 12 published ATS rules, and list each rule's pass/fail finding with a rule-based fix suggestion on the parsed text.",
+    "inputs": [
+      {
+        "id": "frc-file",
+        "kind": "file",
+        "label": "Resume file",
+        "required": true
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": false
+    "output": {
+      "label": "Score report",
+      "description": "A 0–100 score plus each of the 12 rules marked pass or fail, with a rule-based fix suggestion on every flagged line."
+    },
+    "acceptance": [
+      {
+        "id": "scan-scores",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "12"
+          }
+        ],
+        "files": {
+          "frc-file": {
+            "name": "sample-resume.pdf",
+            "mimeType": "application/pdf",
+            "base64": "JVBERi0xLjQK"
+          }
+        }
+      },
+      {
+        "id": "scan-rejects",
+        "given": {},
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ],
+        "files": {
+          "frc-file": {
+            "name": "broken.pdf",
+            "mimeType": "application/pdf",
+            "base64": "bm90LWEtcGRm"
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The free lane uploads nothing; the parsed text stays in the open tab and is not stored."
   },
-  "publicSalesAllowed": true,
-  "googleSiteVerification": "_8hg2Gx9BFeA8_mrJtPztfUss4tfwPOP7s5PutJqfbQ",
-  "freeFirstLaunch": {
-    "reason": "live_keys_missing",
-    "deferred": [
-      "live_payment_keys"
-    ]
-  },
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  {
+    "id": "frc-rewrite",
+    "title": "Cloud bullet rewrite",
+    "jtbd": "Rewrite flagged resume bullets into finance-role wording with an LLM called through the site owner's key proxy, returning replacement text for each flagged bullet.",
+    "inputs": [
+      {
+        "id": "flagged-bullets",
+        "kind": "text",
+        "label": "Flagged bullets",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "Rewritten bullets",
+      "description": "Replacement text for each submitted flagged bullet, in finance-role wording."
+    },
+    "acceptance": [
+      {
+        "id": "basic",
+        "given": {
+          "flagged-bullets": "Led diligence work on deals"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "not-contains",
+            "value": "undefined"
+          }
+        ]
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "Cloud rewrites are paid-plan only; the free scan never sends anything."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Parse an uploaded finance resume (PDF or DOCX) entirely in the visitor's browser, score it 0–100 against 12 published ATS rules, and list each rule's pass/fail finding with a rule-based fix suggestion on the parsed text.","Rewrite flagged resume bullets into finance-role wording with an LLM called through the site owner's key proxy, returning replacement text for each flagged bullet."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"live_keys_missing","deferred":["live_payment_keys"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "265a56e6cf03729bb0b628010c7ff09d593f7ecad14b5c6cb49f59eb365752f4",
   "assetPlan": [
-    {
-      "path": "/images/entities/band-ready.svg",
-      "subject": "Ready to send",
-      "purpose": "",
-      "alt": "Ready to send",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "band-ready",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/band-close.svg",
-      "subject": "Close to ready",
-      "purpose": "",
-      "alt": "Close to ready",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "band-close",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/band-fixable.svg",
-      "subject": "Fixable, fix it first",
-      "purpose": "",
-      "alt": "Fixable, fix it first",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "band-fixable",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/band-rebuild.svg",
-      "subject": "Rebuild first",
-      "purpose": "",
-      "alt": "Rebuild first",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "band-rebuild",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-price-row.svg",
-      "subject": "Price",
-      "purpose": "",
-      "alt": "Price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-price-row",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-rewrites-row.svg",
-      "subject": "Cloud rewrites",
-      "purpose": "",
-      "alt": "Cloud rewrites",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-rewrites-row",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-duration-row.svg",
-      "subject": "Lasts",
-      "purpose": "",
-      "alt": "Lasts",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-duration-row",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-where-row.svg",
-      "subject": "Where the check runs",
-      "purpose": "",
-      "alt": "Where the check runs",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-where-row",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-fit-row.svg",
-      "subject": "Best for",
-      "purpose": "",
-      "alt": "Best for",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-fit-row",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#F3F4F2;--surface:#FFFFFF;--surface-alt:#E9EBE8;--text:#17211C;--text-soft:#3D4A43;--accent:#A6232E;--accent-deep:#7E1820;--pass:#1F5C3D;--line:#D8DBD6;--radius:10px;--radius-small:6px;--font-heading:'Archivo',system-ui,sans-serif;--font-body:'Source Sans 3',system-ui,sans-serif}body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}h1,h2,h3{font-family:var(--font-heading);font-weight:600;letter-spacing:-0.015em}a{color:var(--accent)}a:hover{color:var(--accent-deep)}.tool-frame{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}.score-circle{font-family:var(--font-heading);border:4px solid var(--accent);border-radius:9999px;color:var(--accent)}.rule-pass{color:var(--pass)}.rule-fail{color:var(--accent)}.ss-primary{background:var(--accent);color:#fff;border-radius:var(--radius-small);min-height:48px}.ss-primary[aria-disabled='true']{opacity:.55;cursor:not-allowed}.ss-primary:hover{background:var(--accent-deep)}.ss-primary:active{transform:translateY(1px)}.ss-secondary{background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-small);min-height:48px}.ss-secondary:hover{background:#FBF4F4}.ss-field input,.ss-field select,.ss-field textarea{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-small);min-height:44px;font:inherit;color:var(--text)}.ss-field input:hover,.ss-field select:hover,.ss-field textarea:hover{border-color:#9AA39D}.ss-field input:focus,.ss-field select:focus,.ss-field textarea:focus{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}.drop-zone{border:2px dashed #9AA39D;border-radius:var(--radius)}.drop-zone:hover,.drop-zone.is-over{border-color:var(--accent);background:#FBF4F4}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}",
+  {
+    "path": "/images/entities/rule-single-column.svg",
+    "subject": "Single-column layout",
+    "purpose": "",
+    "alt": "Single-column layout",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-single-column",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-headings.svg",
+    "subject": "Standard section headings",
+    "purpose": "",
+    "alt": "Standard section headings",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-headings",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-file-type.svg",
+    "subject": "Machine-readable file",
+    "purpose": "",
+    "alt": "Machine-readable file",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-file-type",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-selectable-text.svg",
+    "subject": "Selectable text",
+    "purpose": "",
+    "alt": "Selectable text",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-selectable-text",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-dates.svg",
+    "subject": "Consistent dates",
+    "purpose": "",
+    "alt": "Consistent dates",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-dates",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-contact.svg",
+    "subject": "Contact details in the body",
+    "purpose": "",
+    "alt": "Contact details in the body",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-contact",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-no-graphics.svg",
+    "subject": "No graphics or photos",
+    "purpose": "",
+    "alt": "No graphics or photos",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-no-graphics",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-fonts.svg",
+    "subject": "Standard fonts",
+    "purpose": "",
+    "alt": "Standard fonts",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-fonts",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-one-page.svg",
+    "subject": "One page",
+    "purpose": "",
+    "alt": "One page",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-one-page",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-jd-keywords.svg",
+    "subject": "Job description keywords",
+    "purpose": "",
+    "alt": "Job description keywords",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-jd-keywords",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-quantified.svg",
+    "subject": "Quantified achievements",
+    "purpose": "",
+    "alt": "Quantified achievements",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-quantified",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rule-acronyms.svg",
+    "subject": "Acronyms spelled out",
+    "purpose": "",
+    "alt": "Acronyms spelled out",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rule-acronyms",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-ready.svg",
+    "subject": "85–100",
+    "purpose": "",
+    "alt": "85–100",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-ready",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-minor.svg",
+    "subject": "70–84",
+    "purpose": "",
+    "alt": "70–84",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-minor",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-restructure.svg",
+    "subject": "50–69",
+    "purpose": "",
+    "alt": "50–69",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-restructure",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-rebuild.svg",
+    "subject": "0–49",
+    "purpose": "",
+    "alt": "0–49",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-rebuild",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-scan.svg",
+    "subject": "Rule-based scan and findings",
+    "purpose": "",
+    "alt": "Rule-based scan and findings",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-scan",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-rewrites.svg",
+    "subject": "Cloud AI rewrites of flagged bullets",
+    "purpose": "",
+    "alt": "Cloud AI rewrites of flagged bullets",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-rewrites",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-export.svg",
+    "subject": "Strict one-page .docx export",
+    "purpose": "",
+    "alt": "Strict one-page .docx export",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-export",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-report.svg",
+    "subject": "Full PDF diagnostic report",
+    "purpose": "",
+    "alt": "Full PDF diagnostic report",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-report",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-validity.svg",
+    "subject": "Valid for",
+    "purpose": "",
+    "alt": "Valid for",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-validity",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F6F7F9;--surface:#FFFFFF;--text:#17202B;--muted:#5B6675;--accent:#A61E22;--accent-deep:#8E181B;--accent-notready:#D9A3A4;--line:#C9CFD6;--radius:8px;--radius-inner:6px}html{background:var(--background);color:var(--text);font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}h1,h2,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.2}.ss-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-inner);min-height:48px;font-weight:600;cursor:pointer}.ss-primary:hover{background:var(--accent-deep)}.ss-primary:active{background:#7A1315;transform:translateY(1px)}.ss-primary[aria-disabled=\"true\"]{background:var(--accent-notready);cursor:default;transform:none}.ss-primary[aria-disabled=\"true\"]:hover{background:var(--accent-notready)}.ss-primary:focus-visible{outline:3px solid var(--text);outline-offset:2px}.ss-secondary{background:var(--surface);border:2px solid var(--text);color:var(--text);border-radius:var(--radius-inner);min-height:44px;font-weight:600;cursor:pointer}.ss-secondary:hover{background:#E8EBEF}.ss-secondary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ss-input,.ss-select{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-inner);min-height:44px;font:inherit;color:var(--text)}.ss-input:focus-visible,.ss-select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--text)}.ss-input:disabled,.ss-select:disabled{background:#E8EBEF;color:var(--muted);cursor:not-allowed}.ss-range{accent-color:var(--accent)}.ss-range:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.ss-drop{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);text-align:center}.ss-drop:hover{border-color:var(--accent)}.ss-drop.dragover{border-color:var(--accent);background:#FBF0F0}a{color:var(--accent);text-decoration:underline}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "resume-ats-scan"
-    ],
-    "authE2E": true,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "frc-scan",
+    "frc-rewrite"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Resume Checker",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Support",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refund/"
-        }
-      ]
-    },
-    {
-      "title": "Trust",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Service",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie Policy",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Finance Resume Checker is an independent site run by its owner and is not affiliated with any employer, applicant tracking system vendor or job board. Scores are estimates to guide your own editing, not hiring advice.",
-  "analyticsTags": {
-    "ga4": "G-2XGJ7C04HR",
-    "gtm": "GTM-5MCKXR4F",
-    "clarity": "zxen6gk1jb",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "financeresumechecker.com"
-    }
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Finance Resume Checker",
+        "href": "/"
+      },
+      {
+        "label": "Investment Banking Checker",
+        "href": "/investment-banking-resume-checker/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refunds & Cancellation",
+        "href": "/refund/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies Policy",
+        "href": "/cookies/"
+      }
+    ]
   }
+],
+  "footerNote": "Finance Resume Checker is an independent site run by its owner, not affiliated with any employer, fund or hiring platform. Scores are rule-based checks, not predictions of interviews or offers."
 }

@@ -1,0 +1,95 @@
+{
+  "title": "Investment Banking Resume Checker – Free ATS Score",
+  "description": "Check an investment banking resume free in your browser: 12 ATS rules, a 0–100 score and a fix for every finding. PDF or DOCX, nothing uploaded.",
+  "h1": "Investment Banking Resume Checker",
+  "heroText": "Score your investment banking resume from 0–100 against 12 applicant tracking system rules, with a suggested fix for every finding. The scan runs in your browser: your PDF or DOCX is never uploaded.",
+  "ctas": [
+    {
+      "label": "Score my resume",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Built for banking applications",
+      "body": "Banking recruiters reject a resume in seconds, usually for a formatting or wording fault a human never names. This page runs the finance resume checker with that screening in mind: it flags what an investment banking resume most often loses points for, then returns the finding in plain words with a rule-based fix. The general [free finance resume score](/) explains each of the 12 rules in detail.",
+      "items": [
+        {
+          "title": "What the scan flags first",
+          "body": "Dates that sit under the wrong employer, headings a parser cannot read, missing measurable results, and bullets that describe duties instead of outcomes. Each finding names the rule, quotes the line, and suggests the correction."
+        }
+      ]
+    },
+    {
+      "id": "industry-lexicon",
+      "title": "How banking resumes differ",
+      "body": "The scan applies the same 12 rules as the free checker; what changes on this page is the standard your wording is read against. Banking desks expect a specific shape, and the findings reflect it.",
+      "items": [
+        {
+          "title": "Quantified achievements",
+          "body": "A banker's bullet names the transaction, its size and the outcome: \"Built the model for a $450M acquisition\" reads; \"worked on M&A deals\" does not. The scan marks every bullet that carries no number and suggests where a figure belongs."
+        },
+        {
+          "title": "One-page discipline",
+          "body": "Analyst and associate resumes in banking are one page, and recruiters treat a second page as a defect before they read a word. The scan reports exactly what pushes your content past one page."
+        },
+        {
+          "title": "Resume formatting rules",
+          "body": "Banking resumes stay single-column, with a standard font, clearly separated sections and dates that a parser can attach to the right employer. Graphics, text boxes and columns each break parsing, and each finding says which."
+        },
+        {
+          "title": "Hedge fund resume wording",
+          "body": "A hedge fund resume leads with the strategy, the book and the performance, not a list of tools. The same fix engine flags generic verbs and missing numbers that read as filler on a buyside application."
+        },
+        {
+          "title": "Section order bankers expect",
+          "body": "Education first for students and juniors, experience first for laterals, with technical skills stated in the words a desk actually uses. The findings point out where your order or wording departs from the convention."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions banking candidates ask",
+      "body": "Short answers to the four things candidates most often ask before they scan a file here."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my resume uploaded when I use the checker?",
+      "answer": "No. Parsing, scoring and every finding are produced on your own device, in the browser you opened the page in. The file never leaves your computer, so you can scan a draft you would not yet send to anyone. Details are on the privacy page."
+    },
+    {
+      "question": "What does the score mean for a banking application?",
+      "answer": "It is a 0–100 measure of how well the file passes 12 published parsing and formatting rules, not a prediction of interviews. Use each finding as the work list: clearing the flagged rules removes the mechanical faults that get a resume filtered before a recruiter reads it."
+    },
+    {
+      "question": "Can the tool rewrite the bullets it flags?",
+      "answer": "Yes, on a paid plan only. A stronger cloud model rewrites each flagged bullet into finance-role wording, and Single Polish adds a strict one-page .docx export and a full PDF report. The free device-side scan stays free with no limit."
+    },
+    {
+      "question": "What if a finding looks wrong for my situation?",
+      "answer": "The 12 rules are general finance conventions and cannot know your desk's own preferences. If a finding contradicts a standard you know, write to us through the form on the contact page with the sentence it flagged and what you expected, and it will be reviewed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Investment Banking Resume Checker",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://financeresumechecker.com/investment-banking-resume-checker/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free device-side scan against 12 ATS rules"
+    }
+  }
+}

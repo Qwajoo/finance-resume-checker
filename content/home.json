@@ -1,16 +1,16 @@
 {
-  "title": "Finance Resume Checker — Free ATS Check for Finance Resumes",
-  "description": "This finance resume checker scores your finance resume 0–100 against 12 ATS rules in your browser, with a fix for every finding. Free, no account, nothing uploaded.",
+  "title": "Finance Resume Checker – Free ATS Score & Fix Suggestions",
+  "description": "Check your finance resume free in your browser. A 0–100 ATS score against 12 published rules, each finding with a fix. No sign-up, nothing uploaded.",
   "h1": "Finance Resume Checker",
-  "heroText": "Upload a PDF or DOCX and this finance resume checker scores it 0–100 against 12 published ATS rules, in seconds, in your browser. The scan runs on your own device: your file is parsed locally and never uploaded to a server. Every rule returns a pass or fail finding with a fix written against your own wording, so you know exactly what to change before you send an investment banking resume, a hedge fund resume, or any other application in finance. The full scan is free, needs no account, and every version you test costs nothing — the [privacy policy](/privacy/) explains how your data is handled.",
+  "heroText": "Finance Resume Checker scores your resume 0–100 against 12 published ATS rules, entirely in your browser. Your PDF or DOCX is parsed on your own device and never uploaded, no sign-up is needed, and every finding comes with a rule-based fix you can apply before you apply.",
   "ctas": [
     {
-      "label": "Scan my resume free",
+      "label": "Score my resume free",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See plan prices",
+      "label": "See what the paid plans add",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,209 +18,271 @@
   "sections": [
     {
       "id": "tool",
-      "title": "What the scan gives you",
-      "body": "One upload, one score, and a list of findings you can act on straight away.",
-      "items": [
-        {
-          "title": "A 0–100 score",
-          "body": "Your overall ATS readiness, weighted across the 12 rules listed below. The score recalculates every time you scan a new version, so you can see whether each edit helped before you apply again."
-        },
-        {
-          "title": "A pass or fail on every rule",
-          "body": "Each of the 12 rules returns its own finding on your text, from section headings to quantified achievements, showing what an employer's parsing software would read and where it would stumble."
-        },
-        {
-          "title": "A fix for every flagged rule",
-          "body": "Every fail comes with a rule-based suggestion applied to your own wording, not generic advice, so the next edit is specific: which bullet, which line, which heading."
-        },
-        {
-          "title": "An honest scope",
-          "body": "The checker measures what applicant tracking software can read in your document. It cannot judge your experience or predict an interview, and the free scan does not rewrite your resume. Rewriting is what the paid plans sell."
-        }
-      ]
+      "title": "Your free ATS resume check",
+      "body": "Upload a PDF or DOCX above. The check runs on your device, the file stays there, and the score appears in seconds."
     },
     {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "Every step happens on this page. Nothing is installed and nothing is sent away.",
+      "body": "The checker reads your resume the way an applicant tracking system does, then grades what it finds. It is the same two steps every time, whether your target is an investment banking analyst seat or a private equity resume shortlist.",
       "steps": [
         {
-          "title": "Choose your file",
-          "body": "Select a PDF or DOCX of your resume — the two formats finance recruiters ask for. Parsing happens on your own device: the text layer is read in your browser and the file itself never leaves it. That is also why the scan needs no account and sets no daily limit."
+          "title": "1. Upload your PDF or DOCX",
+          "body": "The parser extracts your text sections on your own device. Scanned images and heavily designed files are the most common reason a resume fails machine screening, and the checker will tell you if yours is one of them."
         },
         {
-          "title": "The 12 rules score your resume",
-          "body": "Each published rule checks a different part of the document: whether the file's text is machine-readable, whether the layout survives parsing, and whether the content is written the way finance hiring teams and their screening software read it. Your score is the weighted result across all twelve."
+          "title": "2. It scores against 12 published rules",
+          "body": "Each rule checks one thing a parsing engine looks at: layout, section headings, dates, contact details, file type and the wording of your bullets. You get a pass or fail on every rule, not just a number."
         },
         {
-          "title": "Fix what failed, then scan again",
-          "body": "Work through the flagged rules using the suggested fixes, save a new version, and scan it again. Most resumes move up a band after two or three passes."
+          "title": "3. Read the findings and the fixes",
+          "body": "Every failed rule names the exact problem and suggests a fix on your own text, so a resume keyword match problem or a date inconsistency is something you can correct in minutes."
         },
         {
-          "title": "Repeat until it's ready",
-          "body": "Every scan is free, so rerun the check after every round of edits. The score updates with each version, so you can confirm each change moved the number before you send the application."
+          "title": "4. Decide whether you need the cloud rewrite",
+          "body": "The free check ends here. If you want flagged bullets rewritten into finance-role wording by a stronger cloud model, the paid plans sell that separately — nothing is sent anywhere during the free check."
         }
       ]
     },
     {
       "id": "twelve-rules",
-      "title": "The 12 rules behind your score",
-      "body": "Every rule the checker scores is published here, with the weight it carries — 100 points in total. Nothing is hidden behind a sign-up, and the same 12 rules score every resume the same way on every scan.",
-      "items": [
-        {
-          "title": "Machine-readable text (10 points)",
-          "body": "The file must carry a real text layer. A scanned image or a resume exported as flat graphics gives parsing software nothing to read, and this rule fails immediately regardless of how the page looks."
-        },
-        {
-          "title": "Standard section headings (10 points)",
-          "body": "Sections named Experience, Education and Skills are recognised by every screening system. Inventive headings such as My Journey leave a parser guessing what content sits under them."
-        },
-        {
-          "title": "Single-column layout (8 points)",
-          "body": "Multi-column designs can reorder text when parsed: your education may be read as part of a job. One straight column keeps every line in the order you wrote it."
-        },
-        {
-          "title": "No tables or text boxes (8 points)",
-          "body": "Tables and text boxes often lose their cell order during parsing, scattering dates and job titles. The same content as plain lines survives intact."
-        },
-        {
-          "title": "Contact details in the body (8 points)",
-          "body": "Names, phone numbers and email addresses placed in a document header or footer are skipped by many parsers, leaving a recruiter with no way to reach you."
-        },
-        {
-          "title": "Consistent date format (7 points)",
-          "body": "One date style throughout, for example Mon YYYY for every role and degree. Mixed formats make employment timelines harder to read and can shorten what a system calculates as your experience."
-        },
-        {
-          "title": "One-page length (10 points)",
-          "body": "For finance roles up to associate level, a one page resume is the working norm at banks and funds. Two pages for the same stage of career is a structural flag, not a style choice."
-        },
-        {
-          "title": "Standard fonts (5 points)",
-          "body": "Common typefaces map cleanly to the characters a parser expects. Decorative fonts can substitute or drop characters, turning a clean file into garbled text downstream."
-        },
-        {
-          "title": "No photos or icons (6 points)",
-          "body": "Photographs, rating bars and skill icons are read as images, not information, and can push readable text out of position. Text states your skills better than graphics do."
-        },
-        {
-          "title": "Strong action verbs (6 points)",
-          "body": "Bullets that open with what you did (built, modelled, executed, closed) read as achievements. Passive openings read as job descriptions and lose the reader in the first line."
-        },
-        {
-          "title": "Quantified achievements (12 points)",
-          "body": "Numbers are the strongest signal on a finance resume: deal size, portfolio return, budget owned, hours saved. The heaviest content weight goes to bullets that carry them."
-        },
-        {
-          "title": "Job description keywords (10 points)",
-          "body": "Mirror the job description keywords for the skills and systems the role names, in the words the posting uses. A strong resume keyword match is what puts you in a recruiter's filtered shortlist."
-        }
-      ]
-    },
-    {
-      "id": "score-bands",
-      "title": "What your score means",
-      "body": "The bands are fixed, and the same score means the same thing every time you scan. A score cannot predict an interview: it measures what screening software can read, not how a human judges your story.",
+      "title": "The 12 rules behind the score",
+      "body": "The score is not a black box. These are the same 12 rules the checker grades, published here so you can fix a resume without running the tool again. Most finance resumes lose points on three of them: text trapped in tables or text boxes, creative section headings a parser cannot recognize, and bullets without numbers. Fixing those three usually moves a resume score by 20 points or more.",
       "table": {
-        "caption": "Score bands and what to do first in each",
+        "caption": "The 12 ATS rules this checker grades",
         "columns": [
-          "Band",
-          "Score",
-          "What it means",
-          "First fix"
+          "Rule",
+          "What the checker looks for"
         ],
         "rows": [
           {
             "cells": [
-              "Ready to send",
-              "80–100",
-              "The parser reads the document cleanly and the content rules pass. Any remaining flag is worth a minute of editing.",
-              "Fix the single remaining rule finding, then scan once more to confirm."
+              "Single-column layout",
+              "One column of text. Two-column and sidebar layouts drop content in most parsers."
             ],
             "status": "working",
-            "recordKey": "band-ready",
-            "observedAt": "2026-12-22"
+            "recordKey": "rule-single-column"
           },
           {
             "cells": [
-              "Close to ready",
-              "60–79",
-              "Structure is sound but content rules are costing points — usually quantified achievements or keyword coverage against the posting.",
-              "Rewrite your weakest bullets with a number each, then rescan."
+              "Standard section headings",
+              "Experience, Education and Skills spelled the way parsing engines expect."
             ],
             "status": "working",
-            "recordKey": "band-close",
-            "observedAt": "2026-12-22"
+            "recordKey": "rule-headings"
           },
           {
             "cells": [
-              "Fixable, fix it first",
-              "40–59",
-              "Several parsing or structure rules fail, so parts of your experience may never reach the recruiter's screen.",
-              "Reformat the flagged structure — headings, columns, dates — before touching content."
+              "Machine-readable file",
+              "A text-based PDF or DOCX, not a scan or a photograph of a page."
             ],
             "status": "working",
-            "recordKey": "band-fixable",
-            "observedAt": "2026-12-22"
+            "recordKey": "rule-file-type"
           },
           {
             "cells": [
-              "Rebuild first",
-              "0–39",
-              "The file is hard for a parser to read at all; the score reflects multiple structural failures at once.",
-              "Start from the machine-readable-text finding: if the file cannot be read, nothing else can be scored."
+              "Selectable text",
+              "No text inside images, charts or text boxes, which parsers skip entirely."
             ],
             "status": "working",
-            "recordKey": "band-rebuild",
-            "observedAt": "2026-12-22"
+            "recordKey": "rule-selectable-text"
+          },
+          {
+            "cells": [
+              "Consistent dates",
+              "One date format throughout, with month and year on every role."
+            ],
+            "status": "working",
+            "recordKey": "rule-dates"
+          },
+          {
+            "cells": [
+              "Contact details in the body",
+              "Your name, email and phone in the page body, not in header or footer margins."
+            ],
+            "status": "working",
+            "recordKey": "rule-contact"
+          },
+          {
+            "cells": [
+              "No graphics or photos",
+              "No icons, headshots or skill bars, none of which survive parsing."
+            ],
+            "status": "working",
+            "recordKey": "rule-no-graphics"
+          },
+          {
+            "cells": [
+              "Standard fonts",
+              "A common typeface at a readable size, so character recognition stays accurate."
+            ],
+            "status": "working",
+            "recordKey": "rule-fonts"
+          },
+          {
+            "cells": [
+              "One page",
+              "A single page for analyst and associate applications, as finance recruiters expect."
+            ],
+            "status": "working",
+            "recordKey": "rule-one-page"
+          },
+          {
+            "cells": [
+              "Job description keywords",
+              "A skills section that names the tools and tasks the posting names."
+            ],
+            "status": "working",
+            "recordKey": "rule-jd-keywords"
+          },
+          {
+            "cells": [
+              "Quantified achievements",
+              "Bullets carrying numbers: deal size, portfolio value, percentage, model output."
+            ],
+            "status": "working",
+            "recordKey": "rule-quantified"
+          },
+          {
+            "cells": [
+              "Acronyms spelled out",
+              "Each acronym written out once, for example leveraged buyout (LBO)."
+            ],
+            "status": "working",
+            "recordKey": "rule-acronyms"
           }
         ],
-        "lastCheckedAt": "2026-12-22"
+        "lastCheckedAt": "2026-12-23"
       }
     },
     {
-      "id": "faq",
-      "title": "Questions about the check",
-      "body": "The answers below cover what the scan does with your file, what the paid plans change, and where to go when something looks wrong."
+      "id": "score-bands",
+      "title": "What your resume score means",
+      "body": "The 0–100 grade is a machine-screening score: it measures how cleanly an applicant tracking system can read your resume, not how strong your experience is. A high score tells you nothing will be lost in parsing; it does not promise an interview. Use the bands below to decide what to do next.",
+      "table": {
+        "caption": "Score bands and what to do in each",
+        "columns": [
+          "Score",
+          "What it means",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "85–100",
+              "Your resume parses cleanly on every rule.",
+              "Send it. Re-check after every edit."
+            ],
+            "status": "working",
+            "recordKey": "band-ready"
+          },
+          {
+            "cells": [
+              "70–84",
+              "Minor parsing risks. Usually one or two formatting rules failed.",
+              "Fix the flagged rules before you apply."
+            ],
+            "status": "working",
+            "recordKey": "band-minor"
+          },
+          {
+            "cells": [
+              "50–69",
+              "Real content loss is likely in machine screening.",
+              "Restructure the failed sections, then re-check."
+            ],
+            "status": "working",
+            "recordKey": "band-restructure"
+          },
+          {
+            "cells": [
+              "0–49",
+              "A parser probably cannot read this resume reliably.",
+              "Rebuild in a single-column, text-based format first."
+            ],
+            "status": "working",
+            "recordKey": "band-rebuild"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
     },
     {
-      "id": "closing",
-      "title": "Check your finance resume now",
-      "body": "Drop in your PDF or DOCX on this page and read your score in under a minute — the scan is free."
+      "id": "finance-language",
+      "title": "Built for finance wording",
+      "body": "A generic ats resume checker grades formatting. Finance screening also turns on vocabulary: whether your bullets carry the terms a banking or fund posting actually uses. The checker's fix suggestions push bullets toward finance-role wording — deal work, valuation output and quantified achievements — so a private equity resume reads like one and a risk or quant resume carries its own vocabulary.",
+      "items": [
+        {
+          "title": "Investment banking",
+          "body": "Modeling, valuation and deal execution language, with transaction figures in every bullet. A dedicated page grades an investment banking resume against the same 12 rules: see the [investment banking resume checker](/investment-banking-resume-checker/)."
+        },
+        {
+          "title": "Private equity and hedge funds",
+          "body": "Portfolio companies, monitor decks, diligence and performance attribution. Fund recruiters look for that vocabulary before they look at anything else."
+        },
+        {
+          "title": "Quant and risk",
+          "body": "Python, statistics, VaR, stress testing and model validation, stated with the output your work produced rather than the tasks you were assigned."
+        },
+        {
+          "title": "Matching the posting",
+          "body": "Paste nothing anywhere: the rules grade your skills and bullet wording against the terms finance postings repeat, so your resume keyword match reflects the language a screener searches for."
+        }
+      ]
+    },
+    {
+      "id": "paid",
+      "title": "When you want the bullets rewritten",
+      "body": "The free check never sends your file anywhere. When you want flagged bullets rewritten into finance-role wording, the paid plans run that step on a stronger cloud model, and your input is sent to the site's server for it. Two one-time purchases, no subscription. For comparison, ATS Resume AI sells a one-time $9.95 week of full access [on its pricing page](https://atsresumeai.com/pricing) (as of 22 Dec 2026), and Finance CV Check offers a free first-pass score with an optional paid PDF report ([financecvcheck.com](https://www.financecvcheck.com), as of 22 Dec 2026). Full plan details and the refund terms live on [pricing](/pricing/) and [refunds](/refund/).",
+      "items": [
+        {
+          "title": "Single Polish — $9.90 once",
+          "body": "One full AI deep diagnosis, bullet-by-bullet rewrites of the flagged lines (10 cloud rewrites), a strict one-page Wall Street-format DOCX export, and a complete PDF diagnosis report. The rewrites never expire."
+        },
+        {
+          "title": "Season Pass — $29 once",
+          "body": "30 targeted AI rewrites valid for 90 days, plus unlimited re-flow exports of your resume as a local DOCX. Nothing renews and the rewrites do not expire at month end."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions before you check",
+      "body": "Most questions the checker raises are answered below. If yours is not, the contact page and the linked policies cover the rest."
     }
   ],
   "faq": [
     {
-      "question": "Is the scan really free?",
-      "answer": "Yes. The full check is free: the 0–100 score, all 12 rule findings and the rule-based fix suggestions, with no account, and every version you scan is free. The paid plans sell a different job entirely, AI rewriting of your flagged bullets plus a formatted one-page DOCX export. Those are the only things on this site that cost money."
+      "question": "Is the resume check really free?",
+      "answer": "Yes. The check runs on your own device, needs no account, no payment and has no daily limit. Free use costs nothing to run, so it stays free. Only the cloud rewrite step is sold, on the paid plans."
     },
     {
-      "question": "Is my resume uploaded to a server?",
-      "answer": "Not during the scan. Parsing and scoring happen in your browser, so the file stays on your device. The only case where text leaves your device is a paid AI rewrite, which sends the flagged bullet text to the server that produces the rewrite. The free scan and the paid rewrite are separate paths, and each one says so before you use it."
+      "question": "Is my resume uploaded anywhere?",
+      "answer": "No. The free check parses and scores your PDF or DOCX entirely in your browser, and the file never leaves your device. Only a paid cloud rewrite sends your text to the site's server, and only the text it needs."
     },
     {
-      "question": "What is an applicant tracking system?",
-      "answer": "An applicant tracking system (ATS) is the software employers use to collect applications and read them: employers, dates, degrees, skills. If the system cannot parse your document cleanly, details can land under the wrong job or vanish from a recruiter's search entirely, usually with no explanation. The scan shows you exactly what such software can and cannot read in your file."
+      "question": "What file formats can I check?",
+      "answer": "PDF and DOCX. The file must contain selectable text: a scanned image of a page cannot be parsed, and the checker will report that as a failed rule rather than guess at it."
     },
     {
-      "question": "Which file formats does the checker accept?",
-      "answer": "PDF and DOCX. Make sure the PDF carries a real text layer: a document exported as an image, or a scan of a paper resume, has nothing for the parser to read and fails the machine-readable-text rule even when it looks perfect on screen. A DOCX saved from Word or Google Docs parses cleanly and is the safest starting point."
+      "question": "Will a score of 100 get me an interview?",
+      "answer": "No. The score measures machine readability only. It tells you an applicant tracking system can read every section of your resume; whether you are invited depends on your experience and the role."
     },
     {
-      "question": "Can the tool rewrite my bullets for me?",
-      "answer": "The free scan gives a rule-based rewrite example on every flagged bullet, so you can make each fix yourself. Full AI rewrites of your text, plus a one-page DOCX export in the standard finance format, are part of the paid plans, and using them is subject to our [terms of service](/terms/)."
+      "question": "What do the paid plans include?",
+      "answer": "Single Polish ($9.90 once) adds a full AI diagnosis, finance-role rewrites of your flagged bullets, a strict one-page DOCX export and a PDF report. Season Pass ($29 once) adds 30 targeted rewrites for 90 days. Details are on the [pricing page](/pricing/), and the [refund terms](/refund/) explain cancellations."
     },
     {
-      "question": "A finding looks wrong. What should I do?",
-      "answer": "Write through the form on the [contact page](/contact/). Say which rule failed, paste the exact text it flagged, and describe what you expected instead. The rules score patterns in text, so valid but unusual formatting can be flagged; a report with the exact wording lets it be checked and corrected."
+      "question": "Is this only for investment banking resumes?",
+      "answer": "No. The same 12 rules apply to any finance application, from equity research to quant. The investment banking page presets the tool with banking-specific wording examples, and fund, risk and quant vocabulary is covered by the same fix suggestions."
     },
     {
-      "question": "How do I cancel a plan or get a refund?",
-      "answer": "Nothing renews on this site, so there is nothing to cancel. Both paid plans are one-time payments: the Season Pass runs its 90 days and ends, and Single Polish stays yours until its 6 rewrites are used. If a payment went wrong, the [refund policy](/refund/) says what to send through the message form and how the decision is made."
+      "question": "What happens to my data?",
+      "answer": "During the free check, nothing leaves your browser. If you buy a cloud rewrite, the text you send is used for that request only. The [privacy policy](/privacy/) states this in full, and the [terms of service](/terms/) govern use of the paid plans."
     },
     {
-      "question": "Does the site track me with cookies?",
-      "answer": "The site runs no advertising or tracking cookies. The only content involved is the resume you scan, which stays on your device during the free check. The [cookie notice](/cookies/) lists everything the site sets and why, in plain language."
+      "question": "Something looks wrong with my result. What do I include when I write in?",
+      "answer": "Use the form on the [contact page](/contact/) and include the resume sections the checker flagged, the rule it failed them on, and what you expected instead. That is enough to reproduce and correct a parsing or scoring error."
     }
   ],
   "schema": {
@@ -228,46 +290,42 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "name": "Finance Resume Checker",
+        "@id": "https://financeresumechecker.com/#website",
         "url": "https://financeresumechecker.com/",
-        "description": "A free browser-based ATS check for finance resumes, scored against 12 published rules."
+        "name": "Finance Resume Checker"
       },
       {
         "@type": "Organization",
+        "@id": "https://financeresumechecker.com/#organization",
         "name": "Finance Resume Checker",
-        "url": "https://financeresumechecker.com/",
-        "description": "An independent site, run by its owner, that checks finance resumes against applicant tracking system rules."
+        "url": "https://financeresumechecker.com/"
       },
       {
         "@type": "SoftwareApplication",
+        "@id": "https://financeresumechecker.com/#tool",
         "name": "Finance Resume Checker",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Any modern web browser",
+        "operatingSystem": "Web browser",
         "url": "https://financeresumechecker.com/",
-        "description": "Scores a finance resume 0–100 against 12 published ATS rules in the visitor's browser, with a pass/fail finding and a rule-based fix for every rule.",
+        "description": "Free browser-based finance resume ATS checker scoring 0–100 against 12 published rules.",
         "offers": [
           {
             "@type": "Offer",
-            "name": "Free scan",
+            "name": "Free check",
             "price": "0",
-            "priceCurrency": "USD",
-            "description": "Full 12-rule scan and fix suggestions, free, in the browser."
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "name": "Single Polish",
             "price": "9.90",
-            "priceCurrency": "USD",
-            "category": "one-time purchase",
-            "description": "One deep AI diagnosis of one resume with 6 flagged-bullet rewrites, a strict one-page DOCX export and a full PDF report, one-time purchase."
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "name": "Season Pass",
-            "price": "29.00",
-            "priceCurrency": "USD",
-            "category": "one-time purchase",
-            "description": "30 targeted AI rewrites across companies and postings within 90 days, plus unlimited local DOCX re-exports, one-time purchase."
+            "price": "29",
+            "priceCurrency": "USD"
           }
         ]
       }

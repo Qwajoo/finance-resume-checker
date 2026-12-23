@@ -1,14 +1,27 @@
 {
   "available": [
+    "/images/entities/rule-single-column.svg",
+    "/images/entities/rule-headings.svg",
+    "/images/entities/rule-file-type.svg",
+    "/images/entities/rule-selectable-text.svg",
+    "/images/entities/rule-dates.svg",
+    "/images/entities/rule-contact.svg",
+    "/images/entities/rule-no-graphics.svg",
+    "/images/entities/rule-fonts.svg",
+    "/images/entities/rule-one-page.svg",
+    "/images/entities/rule-jd-keywords.svg",
+    "/images/entities/rule-quantified.svg",
+    "/images/entities/rule-acronyms.svg",
     "/images/entities/band-ready.svg",
-    "/images/entities/band-close.svg",
-    "/images/entities/band-fixable.svg",
+    "/images/entities/band-minor.svg",
+    "/images/entities/band-restructure.svg",
     "/images/entities/band-rebuild.svg",
-    "/images/entities/pricing-price-row.svg",
-    "/images/entities/pricing-rewrites-row.svg",
-    "/images/entities/pricing-duration-row.svg",
-    "/images/entities/pricing-where-row.svg",
-    "/images/entities/pricing-fit-row.svg"
+    "/images/entities/pricing-price.svg",
+    "/images/entities/pricing-scan.svg",
+    "/images/entities/pricing-rewrites.svg",
+    "/images/entities/pricing-export.svg",
+    "/images/entities/pricing-report.svg",
+    "/images/entities/pricing-validity.svg"
   ],
   "missing": []
 }

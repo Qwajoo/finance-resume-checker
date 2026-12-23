@@ -1,49 +1,53 @@
 {
-  "title": "Contact Finance Resume Checker",
-  "description": "Write to us through the message form: a resume score that looks wrong, a billing or plan question, or a privacy request. Say what you expected.",
+  "title": "Contact – Finance Resume Checker",
+  "description": "Write to Finance Resume Checker about a result that looks wrong, a paid order, a feature request or a privacy request.",
   "h1": "Contact",
-  "heroText": "This site is run by its owner alone, so messages go to one person and answers take a little time. Use the message form on this page — it is the only way in, and every message is read.",
-  "ctas": [],
+  "heroText": "Use the message form on this page. It reaches the site's owner, and every message is read.",
+  "ctas": [
+    {
+      "label": "Open the message form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "write-about",
       "title": "What to write about",
-      "body": "",
+      "body": "One form handles every kind of message. Include the details listed for yours so the answer does not need a second round.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "If a resume score or a rule finding seems mistaken, describe the input: your file type, roughly how the resume is laid out, the rule that flagged it, and what you expected instead. That is enough to reproduce the case."
+          "body": "Include the sentence the tool flagged and the result you expected. A finding can be mistaken for your situation, and a report with the exact input can be checked line by line."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "For a charge, a cancellation, or a rewrite allowance that did not update, include the date of the payment and the plan you bought. Refund requests belong on the [refund page](/refund/), which explains what to send."
+          "title": "A paid order or billing question",
+          "body": "Include what you bought and roughly when, and describe what went wrong or what you expected instead. Refund conditions are on the refund page."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Write through the form: tell us which purchase email you used and what you want removed, and we confirm once it is done. What the free check keeps (nothing) is described on the [privacy page](/privacy/)."
+          "body": "Say what you want removed or answered. The privacy page describes what the free scan and the cloud rewrites handle."
+        },
+        {
+          "title": "A missing feature or a suggestion",
+          "body": "Describe the task you were trying to finish. Suggestions are read before each change, and the ones that recur get built."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "What we cannot help with",
-      "body": "",
+      "title": "What the site cannot help with",
+      "body": "A few things fall outside this site, and it is quicker to say so plainly.",
       "items": [
         {
-          "title": "Career services",
-          "body": "We check and rewrite resumes; we do not write yours from scratch, place you in a role, coach interviews, or review a private equity resume against a specific opening at a named firm."
+          "title": "Personal career coaching",
+          "body": "The tool scores and rewrites text; it does not advise on which desk to target or how to interview, and no such advice is offered by message."
         },
         {
-          "title": "Employer-side screening",
-          "body": "This site serves candidates. We do not score applicants on behalf of employers or provide applicant tracking system software for recruiting teams."
+          "title": "Guaranteed outcomes",
+          "body": "No score, rewrite or export guarantees interviews or offers, and messages asking for a promise cannot change that. Results depend on your material and the employer."
         }
       ]
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Finance Resume Checker",
-    "url": "https://financeresumechecker.com/contact/"
-  }
+  ]
 }

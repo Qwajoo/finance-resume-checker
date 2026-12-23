@@ -1,35 +1,39 @@
 {
-  "title": "Refund Policy — Finance Resume Checker",
-  "description": "Refund requests are reviewed case by case through the message form. Both paid plans are one-time purchases, so nothing renews and there is no subscription to cancel.",
-  "h1": "Refund Policy",
-  "heroText": "How refunds work, and what to send when you ask for one.",
+  "title": "Refund & Cancellation – Finance Resume Checker",
+  "description": "Refunds and cancellations on Finance Resume Checker: plans are one-time purchases that never renew, and refund requests go through the contact form.",
+  "h1": "Refund & Cancellation",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
+      "id": "one-time-purchases",
+      "title": "Plans are one-time purchases",
+      "body": "Finance Resume Checker sells no subscription. Single Polish costs $9.90 once and Season Pass costs $29 once. Neither renews, and neither charges again, so there is nothing to cancel: once the purchase is made, it runs until its rewrites are used. Free checks, including a quant resume score with all twelve rule findings, stay free and are not affected by any purchase."
+    },
+    {
+      "id": "refunds",
+      "title": "When we refund",
+      "body": "We refund a purchase in full if the paid features never worked for you: the cloud rewrites returned an error on every attempt, or the export produced a file you could not open. Requests go through the message form on the contact page."
+    },
+    {
       "id": "how-to-request",
       "title": "How to request a refund",
-      "body": "Send a refund request through the message form on our [contact page](/contact/). Include the plan you bought, the payment date, and what went wrong — a rewrite result that was not delivered, a double charge, or a purchase made in error are the usual cases. Each request is reviewed case by case and we reply either way."
+      "body": "Send one message through the form that includes the email address you paid with, the date of the purchase, and what went wrong. For a rewrite result that disappointed you, include one original bullet and the replacement you received. A one page resume is short, so that is usually all we need to reproduce the problem. [Start a refund request](/contact/)."
     },
     {
-      "id": "cancellation",
-      "title": "Cancellation instead of refund",
-      "body": "Both paid plans are one-time purchases: a single payment and nothing that renews. Single Polish covers one resume until its 6 rewrites are used; the Season Pass covers one full application season, 90 days, and simply ends when they are up. There is no subscription to cancel or chase — the only question is whether the plan worked for you."
-    },
-    {
-      "id": "decisions",
-      "title": "How decisions are made",
-      "body": "Requests made soon after a purchase, for a service that clearly did not work, are approved. Requests long after purchase, or for results the plan delivered, usually are not. Approved refunds are returned by the same payment method you used."
-    },
-    {
-      "id": "before-you-buy",
-      "title": "Before you buy",
-      "body": "The scans themselves stay free: the [investment banking resume checker](/investment-banking-resume-checker/) and the homepage checker run entirely on your own device with no account, so a paid plan is only worth it if you want the AI rewrites and the DOCX export on top of the same check."
+      "id": "limits",
+      "title": "What we cannot refund",
+      "body": "We do not refund plans whose rewrites and exports worked and were simply unused, and we cannot refund a result you already exported and used. If a purchase was made by mistake and nothing has been used, ask through the form and we will review it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "url": "https://financeresumechecker.com/refund/"
+    "name": "Refund & Cancellation",
+    "url": "https://financeresumechecker.com/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Finance Resume Checker"
+    }
   }
 }

@@ -1,40 +1,39 @@
 {
-  "title": "Terms of Service — Finance Resume Checker",
-  "description": "The terms for using Finance Resume Checker: what the free check and paid plans provide, acceptable use, account termination and governing law.",
+  "title": "Terms of Service – Finance Resume Checker",
+  "description": "The terms of Finance Resume Checker: acceptable use, one-time purchases, what happens on violation, and the law that governs the service.",
   "h1": "Terms of Service",
-  "heroText": "The agreement between you and this site. It covers the free on-device check and the paid rewrite plans as they work today.",
+  "heroText": "These terms govern the use of Finance Resume Checker, its free scan and its paid plans. They state what you may do, what you buy, and what happens if the terms are broken.",
   "ctas": [],
   "sections": [
     {
-      "id": "service",
-      "title": "What the service provides",
-      "body": "The free check parses a resume you upload, scores it against 12 published rules, and lists each finding. Paid plans add cloud rewrites of your wording in the amounts shown on the pricing page. The service gives you an assessment to act on; it does not guarantee interviews, offers, or outcomes with any employer."
-    },
-    {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the service for your own job applications. Do not upload documents you have no right to process, attempt to extract the site's models or rule sets, resell access, or run automated bulk requests against the paid plans. Rewrites are for resume text; do not submit other material."
+      "body": "The service may be used for checking and improving resumes you have the right to edit.",
+      "items": [
+        {
+          "title": "Your files",
+          "body": "Upload and scan only resumes you own or are authorised to edit. Uploading another person's resume without their consent is not permitted."
+        },
+        {
+          "title": "Fair use of the plans",
+          "body": "Paid rewrites are for your own applications. Automated bulk use, reselling rewrite output as a service, or any attempt to circumvent a plan's limits is not permitted."
+        }
+      ]
     },
     {
-      "id": "accounts-termination",
-      "title": "Accounts and termination",
-      "body": "An account exists once you buy a plan. Both paid plans are one-time purchases: a plan ends on its own when its allowance or term runs out, and nothing renews or needs cancelling. We may suspend or terminate an account that breaks the acceptable-use terms above; where the breach involves a paid plan, no refund of the amount already paid is owed."
+      "id": "purchases",
+      "title": "Purchases and billing",
+      "body": "Single Polish and Season Pass are one-time purchases at the prices shown on the pricing page, with the entitlements described there. Season Pass covers 90 days from purchase. Refund conditions are stated on the refund page."
     },
     {
-      "id": "liability",
-      "title": "Disclaimers and liability",
-      "body": "The check and rewrites are provided as they are, without warranty of a particular score, parsing result, or hiring outcome. You stay responsible for the accuracy of your own resume. To the extent law allows, the site's liability for any claim is limited to what you paid in the twelve months before it."
+      "id": "violations",
+      "title": "Consequences of violation",
+      "body": "If these terms are broken, access to the paid features may be suspended or ended, and a purchase may be forfeited when the violation involves abuse of the plans. Where the free scan alone is involved, access to paid features can be restricted without affecting the device-side scan."
     },
     {
-      "id": "law",
-      "title": "Governing law and jurisdiction",
-      "body": "These terms are governed by the law of the owner's place of establishment, and disputes are brought before the courts of that jurisdiction, without affecting mandatory consumer protections in your own country of residence."
+      "id": "governing-law",
+      "title": "No guarantee and governing law",
+      "body": "The service scores and rewrites text; it does not guarantee interviews, offers or any hiring outcome. The service is provided by an independent site run by its owner, the site name is not affiliated with any employer or firm named on it, and the terms are governed by the law of the jurisdiction where the owner is established, whose courts have jurisdiction over disputes."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "url": "https://financeresumechecker.com/terms/"
-  }
+  ]
 }
