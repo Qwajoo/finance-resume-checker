@@ -2,7 +2,7 @@
   "title": "Finance Resume Checker — Free ATS Check for Finance Resumes",
   "description": "This finance resume checker scores your finance resume 0–100 against 12 ATS rules in your browser, with a fix for every finding. Free, no account, nothing uploaded.",
   "h1": "Finance Resume Checker",
-  "heroText": "Upload a PDF or DOCX and this finance resume checker scores it 0–100 against 12 published ATS rules, in seconds, in your browser. The scan runs on your own device: your file is parsed locally and never uploaded to a server. Every rule returns a pass or fail finding with a fix written against your own wording, so you know exactly what to change before you send an investment banking resume, a hedge fund resume, or any other application in finance. The full scan is free, needs no account, and has no limit on how many versions you test — the [privacy policy](/privacy/) explains how your data is handled.",
+  "heroText": "Upload a PDF or DOCX and this finance resume checker scores it 0–100 against 12 published ATS rules, in seconds, in your browser. The file is parsed on your own device and never uploaded to a server, every rule returns a pass or fail finding with a fix written against your own wording, and the full scan is free with no account — the [privacy policy](/privacy/) explains how your data is handled.",
   "ctas": [
     {
       "label": "Scan my resume free",
@@ -23,19 +23,19 @@
       "items": [
         {
           "title": "A 0–100 score",
-          "body": "Your overall ATS readiness, weighted across the 12 rules listed below. The score recalculates every time you scan a new version, so you can see whether each edit helped before you apply again."
+          "body": "Your overall ATS readiness, weighted across the 12 rules below, recalculated on every scan so each edit shows its effect."
         },
         {
           "title": "A pass or fail on every rule",
-          "body": "Each of the 12 rules returns its own finding on your text, from section headings to quantified achievements, showing what an employer's parsing software would read and where it would stumble."
+          "body": "Each of the 12 rules returns its own finding on your text, showing what an employer's parsing software would read and where it would stumble."
         },
         {
           "title": "A fix for every flagged rule",
-          "body": "Every fail comes with a rule-based suggestion applied to your own wording, not generic advice, so the next edit is specific: which bullet, which line, which heading."
+          "body": "Every fail carries a rule-based suggestion applied to your own wording: which bullet, which line, which heading."
         },
         {
           "title": "An honest scope",
-          "body": "The checker measures what applicant tracking software can read in your document. It cannot judge your experience or predict an interview, and the free scan does not rewrite your resume. Rewriting is what the paid plans sell."
+          "body": "The checker measures what applicant tracking software can read. It cannot judge your experience or predict an interview — rewriting is what the paid plans sell."
         }
       ]
     },
@@ -46,81 +46,81 @@
       "steps": [
         {
           "title": "Choose your file",
-          "body": "Select a PDF or DOCX of your resume, the two formats finance recruiters ask for. Parsing happens on your own device: the text layer is read in your browser and the file itself never leaves it. That is also why the scan needs no account and sets no daily limit."
+          "body": "Select a PDF or DOCX of your resume, the two formats finance recruiters ask for. Parsing happens in your browser: the file itself never leaves your device."
         },
         {
           "title": "The 12 rules score your resume",
-          "body": "Each published rule checks a different part of the document: whether the file's text is machine-readable, whether the layout survives parsing, and whether the content is written the way finance hiring teams and their screening software read it. Your score is the weighted result across all twelve."
+          "body": "Each published rule checks a different part of the document, from machine-readable text to content written the way finance screening software reads it. Your score is the weighted result across all twelve."
         },
         {
           "title": "Fix what failed, then scan again",
-          "body": "Work through the flagged rules using the suggested fixes, save a new version, and scan it again. Most resumes move up a band after two or three passes."
+          "body": "Work through the flagged rules with the suggested fixes, save a new version, and scan again. Most resumes move up a band after two or three passes."
         },
         {
           "title": "Repeat until it's ready",
-          "body": "There is no limit on scans, so rerun the check after every round of edits. The score updates with each version, so you can confirm each change moved the number before you send the application."
+          "body": "Scans are unlimited, so rerun the check after every round of edits and confirm each change moved the number before you apply."
         }
       ]
     },
     {
       "id": "twelve-rules",
       "title": "The 12 rules behind your score",
-      "body": "Every rule the checker scores is published here, with the weight it carries, 100 points in total. Nothing is hidden behind a sign-up, and the same 12 rules score every resume the same way on every scan.",
+      "body": "Every rule the checker scores is published here with its weight — 100 points in total. Nothing is hidden behind a sign-up.",
       "items": [
         {
           "title": "Machine-readable text (10 points)",
-          "body": "The file must carry a real text layer. A scanned image or a resume exported as flat graphics gives parsing software nothing to read, and this rule fails immediately regardless of how the page looks."
+          "body": "The file must carry a real text layer — a scanned image or flat graphics gives parsing software nothing to read."
         },
         {
           "title": "Standard section headings (10 points)",
-          "body": "Sections named Experience, Education and Skills are recognised by every screening system. Inventive headings such as My Journey leave a parser guessing what content sits under them."
+          "body": "Experience, Education and Skills are recognised by every screening system; inventive headings leave a parser guessing."
         },
         {
           "title": "Single-column layout (8 points)",
-          "body": "Multi-column designs can reorder text when parsed: your education may be read as part of a job. One straight column keeps every line in the order you wrote it."
+          "body": "Multi-column designs can reorder text when parsed — one straight column keeps every line in the order you wrote it."
         },
         {
           "title": "No tables or text boxes (8 points)",
-          "body": "Tables and text boxes often lose their cell order during parsing, scattering dates and job titles. The same content as plain lines survives intact."
+          "body": "Tables and text boxes often lose their cell order, scattering dates and titles. Plain lines survive parsing intact."
         },
         {
           "title": "Contact details in the body (8 points)",
-          "body": "Names, phone numbers and email addresses placed in a document header or footer are skipped by many parsers, leaving a recruiter with no way to reach you."
+          "body": "Details placed in a header or footer are skipped by many parsers, leaving no way to reach you."
         },
         {
           "title": "Consistent date format (7 points)",
-          "body": "One date style throughout, for example Mon YYYY for every role and degree. Mixed formats make employment timelines harder to read and can shorten what a system calculates as your experience."
+          "body": "One date style throughout, for example Mon YYYY; mixed formats make employment timelines harder to read."
         },
         {
           "title": "One-page length (10 points)",
-          "body": "For finance roles up to associate level, a one page resume is the working norm at banks and funds. Two pages for the same stage of career is a structural flag, not a style choice."
+          "body": "For finance roles up to associate level, one page is the working norm at banks and funds."
         },
         {
           "title": "Standard fonts (5 points)",
-          "body": "Common typefaces map cleanly to the characters a parser expects. Decorative fonts can substitute or drop characters, turning a clean file into garbled text downstream."
+          "body": "Common typefaces map cleanly to the characters a parser expects; decorative fonts can substitute or drop them."
         },
         {
           "title": "No photos or icons (6 points)",
-          "body": "Photographs, rating bars and skill icons are read as images, not information, and can push readable text out of position. Text states your skills better than graphics do."
+          "body": "Photos, rating bars and skill icons are read as images, not information, and can push text out of position."
         },
         {
           "title": "Strong action verbs (6 points)",
-          "body": "Bullets that open with what you did (built, modelled, executed, closed) read as achievements. Passive openings read as job descriptions and lose the reader in the first line."
+          "body": "Bullets that open with what you did (built, modelled, executed, closed) read as achievements; passive openings read as job descriptions."
         },
         {
           "title": "Quantified achievements (12 points)",
-          "body": "Numbers are the strongest signal on a finance resume: deal size, portfolio return, budget owned, hours saved. The heaviest content weight goes to bullets that carry them."
+          "body": "Numbers are the strongest signal on a finance resume — deal size, portfolio return, budget owned — and carry the heaviest content weight."
         },
         {
           "title": "Job description keywords (10 points)",
-          "body": "Mirror the job description keywords for the skills and systems the role names, in the words the posting uses. A strong resume keyword match is what puts you in a recruiter's filtered shortlist."
+          "body": "Mirror the posting's own words for the skills and systems it names; keyword match is what puts you in a recruiter's shortlist."
         }
       ]
     },
     {
       "id": "score-bands",
       "title": "What your score means",
-      "body": "The bands are fixed, and the same score means the same thing every time you scan. A score cannot predict an interview: it measures what screening software can read, not how a human judges your story.",
+      "body": "The bands are fixed, and the same score means the same thing on every scan. A score measures what screening software can read, not how a human judges your story.",
       "table": {
         "caption": "Score bands and what to do first in each",
         "columns": [
@@ -134,8 +134,8 @@
             "cells": [
               "Ready to send",
               "80–100",
-              "The parser reads the document cleanly and the content rules pass. Any remaining flag is worth a minute of editing.",
-              "Fix the single remaining rule finding, then scan once more to confirm."
+              "The parser reads the document cleanly and the content rules pass.",
+              "Fix the single remaining finding, then rescan to confirm."
             ],
             "status": "working",
             "recordKey": "band-ready",
@@ -145,7 +145,7 @@
             "cells": [
               "Close to ready",
               "60–79",
-              "Structure is sound but content rules are costing points — usually quantified achievements or keyword coverage against the posting.",
+              "Structure is sound but content rules cost points — usually quantified achievements or keyword coverage.",
               "Rewrite your weakest bullets with a number each, then rescan."
             ],
             "status": "working",
@@ -174,8 +174,7 @@
             "recordKey": "band-rebuild",
             "observedAt": "2026-12-22"
           }
-        ],
-        "lastCheckedAt": "2026-12-22"
+        ]
       }
     },
     {
@@ -192,35 +191,35 @@
   "faq": [
     {
       "question": "Is the scan really free?",
-      "answer": "Yes. The full check is free: the 0–100 score, all 12 rule findings and the rule-based fix suggestions, with no account and no limit on how many versions you scan. The paid plans sell a different job entirely, AI rewriting of your flagged bullets plus a formatted one-page DOCX export. Those are the only things on this site that cost money."
+      "answer": "Yes: the 0–100 score, all 12 rule findings and the fix suggestions, with no account and no scan limit. The paid plans sell a different job — AI rewriting of flagged bullets plus a formatted DOCX export. See [plan prices](/pricing/)."
     },
     {
       "question": "Is my resume uploaded to a server?",
-      "answer": "Not during the scan. Parsing and scoring happen in your browser, so the file stays on your device. The only case where text leaves your device is a paid AI rewrite, which sends the flagged bullet text to the server that produces the rewrite. The free scan and the paid rewrite are separate paths, and each one says so before you use it."
+      "answer": "Not during the scan: parsing and scoring happen in your browser, so the file stays on your device. The only text that leaves it is a paid AI rewrite's flagged bullets, and each path says so before you use it."
     },
     {
       "question": "What is an applicant tracking system?",
-      "answer": "An applicant tracking system (ATS) is the software employers use to collect applications and read them: employers, dates, degrees, skills. If the system cannot parse your document cleanly, details can land under the wrong job or vanish from a recruiter's search entirely, usually with no explanation. The scan shows you exactly what such software can and cannot read in your file."
+      "answer": "The software employers use to collect applications and read them — employers, dates, degrees, skills. If it cannot parse your document, details can land under the wrong job or vanish from a recruiter's search; the scan shows exactly what such software reads in your file."
     },
     {
       "question": "Which file formats does the checker accept?",
-      "answer": "PDF and DOCX. Make sure the PDF carries a real text layer: a document exported as an image, or a scan of a paper resume, has nothing for the parser to read and fails the machine-readable-text rule even when it looks perfect on screen. A DOCX saved from Word or Google Docs parses cleanly and is the safest starting point."
+      "answer": "PDF and DOCX. The PDF needs a real text layer — an image-only export or paper scan fails the machine-readable-text rule — while a DOCX from Word or Google Docs parses cleanly."
     },
     {
       "question": "Can the tool rewrite my bullets for me?",
-      "answer": "The free scan gives a rule-based rewrite example on every flagged bullet, so you can make each fix yourself. Full AI rewrites of your text, plus a one-page DOCX export in the standard finance format, are part of the paid plans, and using them is subject to our [terms of service](/terms/)."
+      "answer": "The free scan gives a rule-based example fix on every flagged bullet. Full AI rewrites and the one-page DOCX export are part of the paid plans, subject to our [terms of service](/terms/)."
     },
     {
       "question": "A finding looks wrong. What should I do?",
-      "answer": "Write through the form on the [contact page](/contact/). Say which rule failed, paste the exact text it flagged, and describe what you expected instead. The rules score patterns in text, so valid but unusual formatting can be flagged; a report with the exact wording lets it be checked and corrected."
+      "answer": "Write through the form on the [contact page](/contact/): say which rule failed and paste the exact text it flagged, so the wording can be checked and corrected."
     },
     {
       "question": "How do I cancel a plan or get a refund?",
-      "answer": "Monthly and yearly plans can be cancelled at any time, and the [refund policy](/refund/) sets out when a payment is returned and how to request it. The 7-Day Pass is a one-time purchase with nothing that renews, so there is nothing to cancel on it: it simply expires after seven days."
+      "answer": "Monthly and yearly plans can be cancelled at any time, and the [refund policy](/refund/) sets out when a payment is returned and how to request it. The 7-Day Pass is a one-time purchase that simply expires."
     },
     {
       "question": "Does the site track me with cookies?",
-      "answer": "The site runs no advertising or tracking cookies. The only content involved is the resume you scan, which stays on your device during the free check. The [cookie notice](/cookies/) lists everything the site sets and why, in plain language."
+      "answer": "No advertising or tracking cookies. The resume you scan stays on your device; the [cookie notice](/cookies/) lists everything the site sets and why."
     }
   ],
   "schema": {

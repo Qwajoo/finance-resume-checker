@@ -114,8 +114,7 @@
             "recordKey": "pricing-fit-row",
             "observedAt": "2026-12-23"
           }
-        ],
-        "lastCheckedAt": "2026-12-23"
+        ]
       }
     },
     {
@@ -139,11 +138,11 @@
     },
     {
       "question": "Do you offer refunds?",
-      "answer": "Refund requests are reviewed case by case. Send one through the message form on our [contact page](/contact/) with the purchase date and what went wrong; the full policy lives on our [refund page](/refund/). A 7-Day Pass is not renewed automatically, so there is no recurring charge to dispute."
+      "answer": "Refund requests are reviewed case by case. Send one through the message form on our [contact page](/contact/) with the purchase date and what went wrong; the full policy lives on our [refund page](/refund/). The pass is not renewed automatically, so there is no recurring charge to dispute."
     },
     {
       "question": "Is the 7-Day Pass a subscription?",
-      "answer": "No. It is a single payment that unlocks 15 rewrites for 7 days, then expires on its own. Nothing renews, nothing needs cancelling, and you can buy another pass for a later application push if you want one."
+      "answer": "No. It is a single payment that unlocks 15 rewrites, then expires on its own. Nothing renews, nothing needs cancelling, and you can buy another pass for a later application push if you want one."
     }
   ],
   "schema": {

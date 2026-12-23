@@ -9,7 +9,7 @@
 
 /* ---- Legal documents: one heading style, prose stack, no imagery ---- */
 .legal-doc { display: flex; flex-direction: column; }
-.legal-doc .ss-section { max-inline-size: 46rem; }
+.legal-doc .ss-section { max-inline-size: none; }
 .legal-body p { margin: 0 0 0.9em; line-height: 1.6; }
 .legal-body p:last-child { margin-block-end: 0; }
 .legal-body a { color: var(--accent-deep); text-underline-offset: 3px; }
@@ -28,7 +28,8 @@
 .ss-btn-ghost:active { background: #eceeea; }
 
 /* ---- Pricing: the four plans side by side ---- */
-.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.plan-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+@media (min-width: 720px) { .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .plan-card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 0; border-radius: var(--radius); padding: 22px 20px; }
 .plan-card[data-featured] { border: 2px solid var(--accent); }
 .plan-name { margin: 0; font-family: "Archivo", sans-serif; font-size: 1.08rem; }

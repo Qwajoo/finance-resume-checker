@@ -433,16 +433,17 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
           )}
         </Dropzone>
       </div>
-      <div className="capability-actions" data-jtbd-action="scan-resume">
-        <PrimaryAction
-          className="primary"
-          aria-disabled={ready ? undefined : true}
-          aria-busy={busy || undefined}
-          onClick={onScanClick}
-        >
-          {primaryLabel}
-        </PrimaryAction>
-      </div>
+      {fileName || busy ? (
+        <div className="capability-actions" data-jtbd-action="scan-resume">
+          <PrimaryAction
+            className="primary"
+            aria-busy={busy || undefined}
+            onClick={onScanClick}
+          >
+            {primaryLabel}
+          </PrimaryAction>
+        </div>
+      ) : null}
       <Fields>
         <Field className="ss-role-row" label={t.roleLabel} htmlFor="scan-role">
           <select
