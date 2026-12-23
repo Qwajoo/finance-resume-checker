@@ -1,6 +1,6 @@
 {
   "title": "Refund Policy — Finance Resume Checker",
-  "description": "Refund requests are reviewed case by case through the message form. Subscriptions can be cancelled anytime and stay active until the paid period ends.",
+      "description": "Refund requests are reviewed case by case through the message form. Both paid plans are one-time purchases, so nothing renews and there is no subscription to cancel.",
   "h1": "Refund Policy",
   "heroText": "How refunds work, and what to send when you ask for one.",
   "ctas": [],
@@ -13,7 +13,7 @@
     {
       "id": "cancellation",
       "title": "Cancellation instead of refund",
-      "body": "A Pro subscription can be cancelled anytime from your account settings, and stays active until the period you paid for ends, so there is nothing further to cancel or chase. A 7-Day Pass is a one-time purchase: it never renews, so the only question is whether its first 7 days worked for you."
+      "body": "Both paid plans are one-time purchases: a single payment and nothing that renews. Single Polish covers one resume until its 15 rewrites are used; the Season Pass covers one full application season, 90 days, and simply ends when they are up. There is no subscription to cancel or chase — the only question is whether the plan worked for you."
     },
     {
       "id": "decisions",

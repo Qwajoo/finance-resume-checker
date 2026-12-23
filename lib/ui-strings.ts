@@ -124,9 +124,9 @@ const primary = {
   footerCopyright: "© {year} Finance Resume Checker",
 
   planFree: "Free",
-  planPro: "Pro monthly",
-  planProYearly: "Pro yearly",
-  planPass: "7-Day Pass",
+  planPro: "Single Polish",
+  planProYearly: "Season Pass",
+  planPass: "Season Pass",
 
   contactNameLabel: "Name (optional)",
   contactEmailLabel: "Your email",

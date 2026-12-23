@@ -216,7 +216,7 @@
     },
     {
       "question": "How do I cancel a plan or get a refund?",
-      "answer": "Monthly and yearly plans can be cancelled at any time, and the [refund policy](/refund/) sets out when a payment is returned and how to request it. The 7-Day Pass is a one-time purchase with nothing that renews, so there is nothing to cancel on it: it simply expires after seven days."
+      "answer": "Both paid plans are one-time purchases with nothing that renews, so there is nothing to cancel: the Season Pass simply ends after its 90 days, and Single Polish ends when its rewrites are used. The [refund policy](/refund/) sets out when a payment is returned and how to request it."
     },
     {
       "question": "Does the site track me with cookies?",
@@ -255,27 +255,19 @@
           },
           {
             "@type": "Offer",
-            "name": "Pro",
-            "price": "9.00",
-            "priceCurrency": "USD",
-            "category": "renewing subscription",
-            "description": "40 AI rewrites of flagged bullets per month."
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro (yearly)",
-            "price": "90.00",
-            "priceCurrency": "USD",
-            "category": "renewing subscription",
-            "description": "40 AI rewrites of flagged bullets per month, billed yearly."
-          },
-          {
-            "@type": "Offer",
-            "name": "7-Day Pass",
-            "price": "9.95",
+            "name": "Single Polish",
+            "price": "9.90",
             "priceCurrency": "USD",
             "category": "one-time purchase",
-            "description": "15 AI rewrites over 7 days, one-time purchase."
+            "description": "15 AI rewrites of flagged bullets for one resume, one-time purchase."
+          },
+          {
+            "@type": "Offer",
+            "name": "Season Pass",
+            "price": "29.00",
+            "priceCurrency": "USD",
+            "category": "one-time purchase",
+            "description": "40 AI rewrites of flagged bullets a month for 90 days, one-time purchase."
           }
         ]
       }
