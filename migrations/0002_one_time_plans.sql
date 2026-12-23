@@ -3,6 +3,6 @@
 UPDATE plans SET active = 0 WHERE id IN ('pro_monthly', 'pro_yearly', 'pass_7day');
 
 INSERT INTO plans (id, name, price_cents, billing_period, rewrite_allowance, active) VALUES
-  ('single_polish', 'Single Polish', 990, 'one-time', 15, 1),
-  ('season_pass', 'Season Pass', 2900, '90-day', 120, 1)
+  ('single_polish', 'Single Polish', 990, 'one-time', 6, 1),
+  ('season_pass', 'Season Pass', 2900, '90-day', 30, 1)
 ON CONFLICT (id) DO NOTHING;

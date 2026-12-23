@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import siteConfig from "../lib/site-config.json";
+import { siteConfig } from "../lib/site-config";
 
 type AnalyticsTags = {
   ga4?: string;

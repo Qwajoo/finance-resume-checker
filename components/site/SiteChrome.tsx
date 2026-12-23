@@ -7,11 +7,35 @@
 // writes none itself.
 import { Brand, Footer, Header } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
-import { fill, uiStringsFor } from "@/lib/ui-strings";
+import { fill, uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 import { usePathname } from "next/navigation";
 
 const withoutTrailingSlash = (path: string) =>
   path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+
+/** The account area's words, from the strings (the file writes none itself). */
+function accountLabels(t: UiStrings) {
+  return {
+    google: t.accountGoogle,
+    email: t.accountEmail,
+    emailLink: t.accountEmailLink,
+    sent: t.accountSent,
+    retry: t.accountRetry,
+    close: t.accountClose,
+    signIn: t.accountSignIn,
+    comingSoon: t.accountComingSoon,
+    signOut: t.accountSignOut,
+    manage: t.accountManage,
+    upgrade: t.accountUpgrade,
+    account: t.accountLabel,
+    plan: (name: string) => fill(t.accountPlan, { plan: name }),
+  };
+}
+
+/** The tier id a session carries, mapped to its plan name from the strings. */
+const planNameFor = (t: UiStrings) => (id: string) =>
+  id === "single_polish" ? t.planPro : id === "season_pass" ? t.planProYearly : t.planFree;
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
@@ -38,9 +62,18 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           {item.label}
         </a>
       ))}
-      // Free-first launch: no account exists to sign into and nothing is for
-      // sale yet, so the header carries no sign-in or checkout control.
-      actions={undefined}
+      // Sign-in is live (the Google keys are bound on both Workers; GET
+      // /api/auth/config answers sign_in_ready): the account area sits at the
+      // row's right end, and the phone menu lists the same account as a column.
+      actions={
+        <AccountArea labels={accountLabels(t)} planName={planNameFor(t)} pricingHref="/pricing/" />
+      }
+      group={{
+        label: t.accountLabel,
+        links: (
+          <AccountArea layout="list" labels={accountLabels(t)} planName={planNameFor(t)} pricingHref="/pricing/" />
+        ),
+      }}
       menuLabel={t.menuLabel}
     />
   );

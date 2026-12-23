@@ -18,7 +18,7 @@
     {
       "id": "accounts-termination",
       "title": "Accounts and termination",
-      "body": "An account exists once you buy a plan. You may cancel anytime from your account settings and keep access until the paid period ends. We may suspend or terminate an account that breaks the acceptable-use terms above; where the breach involves a paid plan, no refund of the current period is owed."
+      "body": "An account exists once you buy a plan. Both paid plans are one-time purchases: a plan ends on its own when its allowance or term runs out, and nothing renews or needs cancelling. We may suspend or terminate an account that breaks the acceptable-use terms above; where the breach involves a paid plan, no refund of the amount already paid is owed."
     },
     {
       "id": "liability",
@@ -35,6 +35,6 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Service",
-    "url": "https://site.example/terms/"
+    "url": "https://financeresumechecker.com/terms/"
   }
 }
