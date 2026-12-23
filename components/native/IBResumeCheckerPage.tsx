@@ -42,11 +42,9 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
   return (
     <Section key={section.id} id={section.id} title={section.title}>
       {paragraphs(section.body)}
-      {section.id === "scan" ? (
+      {section.id === "tool" ? (
         <>
-          <div id="tool">
-            <ResumeScanTool defaultRole="Investment banking analyst" t={t} />
-          </div>
+          <ResumeScanTool defaultRole="Investment banking analyst" t={t} />
           {content.ctas[0] ? (
             <p>
               <a href={content.ctas[0].href}>{content.ctas[0].label}</a>

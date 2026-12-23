@@ -19,6 +19,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import type { PageContent, PageSection } from "@/lib/content";
 import ResumeScanTool from "./ResumeScanTool";
+import RewriteTool from "./RewriteTool";
 import type { NativeRouteProps } from "./registry";
 
 const paragraphs = (text: string): ReactNode[] =>
@@ -45,8 +46,9 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
     );
   }
   return (
-    <Section key={section.id} id={section.id} title={section.title}>
+    <Section key={section.id} id={section.id === "tool" ? "tool-section" : section.id} title={section.title}>
       {paragraphs(section.body)}
+      {section.id === "paid" ? <RewriteTool t={t} /> : null}
       {section.steps?.length ? (
         <Points
           ordered

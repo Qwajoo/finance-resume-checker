@@ -229,8 +229,8 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
 // ---- OfferCard ----
 
 export type OfferCardProps = Marks & {
-  /** The result, the export or download, or a return visit. */
-  moment?: "result" | "export" | "return";
+  /** The result, the export or download, a free limit met, or a return visit. */
+  moment?: PaywallMoment;
   offer: PaywallOffer;
   /** The pain just met or the value just felt, in one line. */
   title: string;

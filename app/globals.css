@@ -117,7 +117,28 @@
 .sheet-band { font-weight: 700; font-size: 0.85rem; }
 .sheet-file, .sheet-summary { margin: 0; }
 .sheet-summary { color: var(--text-quiet); }
-.sheet-device { margin: 0; color: var(--text-quiet); font-size: 0.88rem; }
+/* ---- Cloud bullet rewrite (frc-rewrite) ---- */
+.ss-rewrite-field textarea {
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 8px);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+.ss-rewrite-field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ss-rewrite-note { margin-top: 0.6rem; }
+.rewrite-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.9rem; }
+.rewrite-pair { display: grid; gap: 0.35rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+.rewrite-pair:last-child { border-bottom: 0; padding-bottom: 0; }
+.rewrite-before { margin: 0; color: var(--text-quiet); font-size: 0.92rem; }
+.rewrite-before::before { content: "Was: "; font-weight: 600; color: var(--text-quiet); }
+.rewrite-after { margin: 0; font-weight: 600; }
+.rewrite-after::before { content: "Now: "; font-weight: 600; color: var(--accent); }
+
 
 .marksheet { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .marksheet li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding-block: 9px; }
@@ -188,6 +209,18 @@ table caption { caption-side: bottom; text-align: start; color: var(--text-quiet
 .ss-faq-item { border-block: 0; }
 /* Section leads keep a reading measure (the kit's 880px head runs to ~107 characters). */
 .ss-head { max-inline-size: min(var(--ss-lead, 880px), 62ch); }
+/* FAQ sections stay on the shared content edge (x=120 at 1440) like every other
+   section; only the prose inside keeps a reading measure. The kit's
+   .ss-section[data-reading] > .ss-container { grid-column: content } moves the
+   whole block 80px right of the edge the rest of the page shares. */
+main .ss-section[data-reading] > .ss-container { grid-column: feature; }
+main .ss-section[data-reading] > .ss-container > .ss-flow,
+main .ss-section[data-reading] > .ss-container > .ss-head { max-inline-size: min(100%, 62ch); }
+@container ss-reading (min-width: 60rem) {
+  /* Keep reading sections on the page's shared left edge (x=120 at 1440):
+     the kit centres their container; we only cap the prose measure. */
+  main .ss-section[data-reading]:not([data-brief]) > .ss-container { inline-size: min(100%, var(--ss-measure, 62ch)); margin-inline: 0; }
+}
 /* Four- and five-column tables get real widths and scroll in their frame on a phone. */
 .ss-scroll > table { inline-size: 100%; min-inline-size: 740px; }
 
