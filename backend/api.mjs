@@ -178,11 +178,20 @@ async function apiContact(env, request) {
   const message = String(body?.message ?? "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "bad_request", detail: "email" }, 400);
   if (!message || message.length > 10000) return json({ error: "bad_request", detail: "message" }, 400);
-  const result = await db(env)
-    .prepare("INSERT INTO shipsite_contact_messages (name, email, body, created_at) VALUES (?, ?, ?, ?)")
-    .bind(name, email, message, Date.now())
+  const id = "msg_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  let path = "/contact/";
+  try {
+    const referer = request.headers.get("Referer");
+    if (referer) path = new URL(referer).pathname;
+  } catch {
+    // keep the /contact/ default
+  }
+  const payload = JSON.stringify({ name, email, message });
+  await db(env)
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(id, path, payload, Date.now())
     .run();
-  return json({ ok: true, id: result?.meta?.last_row_id ?? null });
+  return json({ ok: true, id });
 }
 
 // Aggregate analytics: the kit posts {name, path, props, sid}; aggregate
