@@ -1,6 +1,6 @@
 {
   "title": "Refund & Cancellation – Finance Resume Checker",
-  "description": "Refunds and cancellations on Finance Resume Checker: plans are one-time purchases that never renew, and refund requests go through the contact form. Paid plans are coming soon — not yet open for purchase.",
+  "description": "Refunds and cancellations on Finance Resume Checker: plans are one-time purchases that never renew, and refund requests go through the contact form. Paid plans are one-time purchases on the secure Waffo checkout, available now.",
   "h1": "Refund & Cancellation",
   "heroText": "",
   "ctas": [],
@@ -8,7 +8,7 @@
     {
       "id": "one-time-purchases",
       "title": "Plans are one-time purchases",
-      "body": "Finance Resume Checker sells no subscription. Single Polish costs $9.90 once and Season Pass costs $29 once. Neither renews, and neither charges again, so there is nothing to cancel: once the purchase is made, it runs until its rewrites are used. These plans are coming soon and not yet open for purchase, so no purchase can be made today; this page's terms take effect once buying opens. Free checks, including a quant resume score with all twelve rule findings, stay free and are not affected by any purchase."
+      "body": "Finance Resume Checker sells no subscription. Single Polish costs $9.90 once and Season Pass costs $29 once. Neither renews, and neither charges again, so there is nothing to cancel: once the purchase is made, it runs until its rewrites are used. Both plans are available now as one-time payments on the secure Waffo checkout, and this page's terms apply from the day of purchase. Free checks, including a quant resume score with all twelve rule findings, stay free and are not affected by any purchase."
     },
     {
       "id": "refunds",
