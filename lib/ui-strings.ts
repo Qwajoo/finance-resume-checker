@@ -102,6 +102,7 @@ const primary = {
   resultFileLine: "{name} · {words} words",
   resultFixLabel: "Fix",
   resultJson: "Raw report (JSON)",
+  resultDownload: "Download report (.json)",
   resultPass: "Pass",
   resultFail: "Fail",
   resultNotGraded: "Not graded",

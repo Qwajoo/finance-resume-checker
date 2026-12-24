@@ -122,6 +122,8 @@ export function useAccount(): Account {
 export type AccountAreaLabels = {
   google: string; email: string; emailLink: string; sent: string; retry: string; close: string;
   signIn: string;
+  /** The guest's way back to a paid entitlement: opens sign-in, then matches the paid email server-side. */
+  restore: string;
   comingSoon: string;
   signOut: string;
   upgrade: string;
@@ -133,7 +135,7 @@ export type AccountAreaLabels = {
 
 const ENGLISH: AccountAreaLabels = {
   google:"Continue with Google", email:"Email", emailLink:"Send sign-in link", sent:"Check your inbox for a sign-in link.", retry:"Could not send the link. Try again.", close:"Close",
-  signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", upgrade: "Upgrade",
+  signIn: "Sign in", restore: "Restore purchase", comingSoon: "Sign-in coming soon", signOut: "Sign out", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -234,6 +236,7 @@ function ContinueHere({ here, options, googleReady, words }: {
     return () => { controller.abort(); sdk?.cancel(); };
   }, [visible, options.google, googleReady]);
   return <>
+    <button type="button" data-shipsite-restore-purchase="true" style={{...look.signIn, background:"transparent", color:"inherit"}} onClick={() => { modal.current?.show(); modal.current?.querySelector<HTMLElement>("a,input")?.focus({preventScroll:true}); show(true); }}>{words.restore}</button>
     <button type="button" style={look.signIn} onClick={() => { modal.current?.show(); modal.current?.querySelector<HTMLElement>("a,input")?.focus({preventScroll:true}); show(true); }}>{words.signIn}</button>
     <dialog ref={modal} aria-labelledby={title} onKeyDown={event=>{if(event.key==="Escape")modal.current?.close();}} onClose={() => {emailRequest.current?.abort(); emailRequest.current=null; setBusy(false); show(false); setMessage("");}}
       style={{position:"fixed",inset:0,margin:"auto",zIndex:1000,boxShadow:"0 8px 48px #0003",width:"min(23rem,90vw)",padding:"1.4rem",boxSizing:"border-box",border:0,borderRadius:18}}>
