@@ -2,7 +2,7 @@
   "title": "Pricing – Finance Resume Checker",
   "description": "See what the free scan covers and what the two one-time plans add: Single Polish at $9.90 and Season Pass at $29. No subscription. Single Polish $9.90 and Season Pass $29 are available now as one-time purchases on the secure Waffo checkout.",
   "h1": "Finance Resume Checker pricing",
-  "heroText": "The scan is free and runs on your own device. The two plans below are one-time purchases for the cloud work your device cannot do: rewriting flagged bullets into finance wording and producing a deliverable file. Buy now — each plan is a one-time payment on the secure Waffo checkout. Nothing here renews.",
+  "heroText": "The scan is free and runs on your own device. The two plans below are one-time purchases for the cloud work your device cannot do: rewriting flagged bullets into finance wording and producing a deliverable file. Nothing here renews.",
   "ctas": [
     {
       "label": "Start free",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan below states exactly what it includes and what it costs, once. Nothing here renews. Every paid plan is a one-time payment on the secure Waffo checkout, available right now.",
+      "body": "Every plan below states exactly what it includes and what it costs, once. Nothing here renews.",
       "items": [
         {
           "title": "Free",

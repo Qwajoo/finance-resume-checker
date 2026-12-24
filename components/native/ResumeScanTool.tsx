@@ -7,7 +7,7 @@
 // lib/ui-strings.ts. The page passes `defaultRole` to preset the Target role
 // select — the IB tool_variant page presets the investment banking lexicon;
 // the home page leaves the select on General.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent, FormEvent } from "react";
 import {
   Dropzone,
@@ -227,6 +227,14 @@ function Mark({ passed }: { passed: boolean }) {
 function ReportSheet({ outcome, t }: { outcome: ReportOutcome; t: UiStrings }) {
   const report = outcome.report;
   const failed = report.rules.filter((rule) => !rule.passed);
+  const jsonUrl = useMemo(
+    () =>
+      URL.createObjectURL(
+        new Blob([JSON.stringify(reportJson(outcome, t), null, 2)], { type: "application/json" }),
+      ),
+    [outcome, t],
+  );
+  useEffect(() => () => URL.revokeObjectURL(jsonUrl), [jsonUrl]);
   return (
     <article className="sheet">
       <header className="sheet-head">
@@ -276,6 +284,11 @@ function ReportSheet({ outcome, t }: { outcome: ReportOutcome; t: UiStrings }) {
           <code>{JSON.stringify(reportJson(outcome, t), null, 2)}</code>
         </pre>
       </details>
+      <p className="sheet-actions">
+        <a className="sheet-download" data-shipsite-export="json" download="finance-resume-report.json" href={jsonUrl}>
+          {t.resultDownload}
+        </a>
+      </p>
     </article>
   );
 }
