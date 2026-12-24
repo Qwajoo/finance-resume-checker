@@ -94,10 +94,10 @@ export default function RewriteTool({ t }: { t: UiStrings }) {
 
   const offer: PaywallOffer = {
     id: "single-polish",
-    tierId: "single_polish",
+    tierId: "single-polish",
     button: t.offerButton,
     terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=single_polish",
+    href: "/api/pay/checkout?plan=single-polish",
   };
 
   const run = async () => {

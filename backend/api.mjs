@@ -408,8 +408,9 @@ async function apiRewriteGet(env, request, id) {
 async function apiWebhook(env, request) {
   const raw = await request.text();
   const verdict = await verifyWebhookSignature(env, request.headers, raw);
-  if (verdict === "unconfigured") return json({ ok: true, ignored: "webhook_key_unconfigured" });
-  if (verdict === "bad") return json({ error: "invalid_signature" }, 401);
+  // No verified signature, no side effects — an unconfigured key is a failure,
+  // never a free pass: anything unsigned answers 400.
+  if (verdict !== "ok") return json({ error: "invalid_signature" }, 400);
   let event;
   try {
     event = JSON.parse(raw);
@@ -508,7 +509,10 @@ function providerOrderDecision(provider, order) {
 }
 
 async function apiCheckout(env, request, url) {
-  const tierSpec = TIER_CATALOG[url.searchParams.get("plan") ?? ""];
+  // The pricing contract's tier ids are hyphenated ("single-polish"); the
+  // catalog keys stay canonical ("single_polish"). Accept both spellings.
+  const planId = (url.searchParams.get("plan") ?? "").replace(/-/g, "_");
+  const tierSpec = TIER_CATALOG[planId];
   const keys = payKeys(env);
   const productId = tierSpec ? env[tierSpec.productVar] : null;
   if (!tierSpec || !keys || !productId) return notForSale(url, "Checkout");
@@ -520,12 +524,12 @@ async function apiCheckout(env, request, url) {
       `INSERT INTO orders (id, provider_order_id, account_id, plan_id, amount_cents, status, currency, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, 'pending', 'USD', ?, ?)`,
     )
-    .bind(orderId, orderId, session?.account_id ?? null, tierSpec === TIER_CATALOG.single_polish ? "single_polish" : url.searchParams.get("plan"), tierSpec.amountCents, Date.now(), Date.now())
+    .bind(orderId, orderId, session?.account_id ?? null, planId, tierSpec.amountCents, Date.now(), Date.now())
     .run();
   let checkoutUrl;
   try {
     ({ checkoutUrl } = await createCheckoutSession({
-      env, keys, productId, tierId: url.searchParams.get("plan"), origin: url.origin, orderId,
+      env, keys, productId, tierId: planId, origin: url.origin, orderId,
     }));
   } catch (error) {
     console.error(`checkout_provider_failed: ${error?.message ?? error}`);

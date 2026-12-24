@@ -209,7 +209,7 @@ console.log("== offline-waffo: real handlers, isolated storage, mock provider, n
   const raw = JSON.stringify({ type: "order.paid", data: { id: providerId } });
   const bad = new Request("https://preview.example.test/api/pay/webhook", { method: "POST", headers: { "x-waffo-signature": "v1=AAAA" }, body: raw });
   const rBad = await handleApiRequest(bad, env);
-  check("bad signature rejected with 401", rBad.status === 401);
+  check("bad signature rejected with 400", rBad.status === 400);
 
   // foreign project metadata → acknowledged, no side effects
   const foreignRaw = JSON.stringify({ type: "order.paid", data: { id: providerId, orderMerchantExternalId: orderId, metadata: { shipsite_project_id: "prj_other" } } });
@@ -234,7 +234,10 @@ console.log("== offline-waffo: real handlers, isolated storage, mock provider, n
   delete env.WAFFO_WEBHOOK_PUBLIC_KEY;
   const raw = JSON.stringify({ type: "order.paid", data: { id: "prov_x", orderMerchantExternalId: "ord_x", metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID } } });
   const r = await handleApiRequest(req("/api/pay/webhook", { method: "POST", headers: { "x-waffo-signature": `v1=${signWebhook(raw)}` }, body: JSON.parse(raw) }), env);
-  check("unconfigured key acknowledged without side effects", (await r.json()).ignored === "webhook_key_unconfigured");
+  check("unconfigured key answers 400, nothing granted", r.status === 400);
+  // contract plan id (hyphen) opens the same hosted checkout as the internal id
+  const hyphen = await handleApiRequest(req("/api/pay/checkout?plan=single-polish"), env);
+  check("hyphen plan id opens hosted checkout", hyphen.status === 302 && String(hyphen.headers.get("Location")).startsWith("https://checkout.waffo.test/"));
   env.WAFFO_WEBHOOK_PUBLIC_KEY = pemPublic;
 }
 
