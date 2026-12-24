@@ -256,7 +256,8 @@ async function apiMe(env, request) {
 
 async function apiPlan(env, request) {
   const session = await sessionFor(request, env);
-  if (!session || !db(env)) return json({ tier: "free", rewrite_allowance: 0, rewrite_used: 0 });
+  if (!session || !db(env))
+    return json({ tier: "free", rewrite_allowance: 0, rewrite_used: 0, text_max: TEXT_MAX, rate_per_minute: RATE_PER_MINUTE });
   const plan = await planFor(env, session);
   return json({
     tier: plan.id,

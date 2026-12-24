@@ -61,7 +61,8 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
         />
       ) : null}
       {section.table ? (
-        <div className="ss-scroll">
+        <>
+          <div className="ss-scroll">
           <table>
             {section.table.caption ? <caption>{section.table.caption}</caption> : null}
             <thead>
@@ -84,6 +85,21 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
             </tbody>
           </table>
         </div>
+        {section.table.lastCheckedAt ? (
+          <p className="ss-table-note">
+            Rules last checked{" "}
+            <time dateTime={section.table.lastCheckedAt}>
+              {new Date(`${section.table.lastCheckedAt}T00:00:00Z`).toLocaleDateString("en-US", {
+                timeZone: "UTC",
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </time>
+            .
+          </p>
+        ) : null}
+        </>
       ) : null}
       {section.id === "faq" && content.faq?.length ? (
         <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />

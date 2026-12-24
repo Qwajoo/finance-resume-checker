@@ -250,3 +250,17 @@ body .ss-hero-tool .ss-drop { min-block-size: clamp(8.5rem, 18svh, 12rem); }
   .marksheet-scroll { max-block-size: 184px; }
   .ss-field.ss-role-row { flex-direction: column; align-items: stretch; gap: 4px; }
 }
+
+/* WCAG 1.4.11: a control's edge must read against a white fill (was 1:1 at
+   390px with the near-white kit line). Shared for every select. */
+.ss-field-control > select,
+.ss-tool :where(select) {
+  border: 1px solid #5b6472;
+  border-radius: 6px;
+}
+
+/* Narrow screens: the label column of a comparison table keeps its words on
+   one line instead of squeezing to a sliver (post-launch finding, 390px). */
+.ss-scroll :is(td, th):first-child {
+  min-inline-size: 14rem;
+}
