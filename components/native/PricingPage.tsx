@@ -29,7 +29,7 @@ function splitPrice(body: string) {
 
 function PlanCards({ section, t }: { section: PageSection; t: UiStrings }) {
   const plans = section.items ?? [];
-    const tierCheckout: Record<string, string> = { "Single Polish": "single_polish", "Season Pass": "season_pass" };
+    const tierCheckout: Record<string, string> = { "Single Polish": "single-polish", "Season Pass": "season-pass" };
   // The pricing contract's recommended tier (pricing.md: most_popular on
   // single_polish) — the entry offer, marked so the page reads as a pricing
   // page (P16) and the cheapest way in is where the eye lands first.
@@ -59,7 +59,7 @@ function PlanCards({ section, t }: { section: PageSection; t: UiStrings }) {
                 offer={tierCheckout[item.title]}
                 moment="page"
               >
-                {tierCheckout[item.title] === "single_polish" ? t.planBuySingle : t.planBuySeason}
+                {tierCheckout[item.title] === "single-polish" ? t.planBuySingle : t.planBuySeason}
               </PayCta>
             ) : null}
           </article>

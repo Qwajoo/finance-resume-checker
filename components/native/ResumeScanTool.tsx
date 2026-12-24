@@ -421,10 +421,10 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
   // checkout link is the pricing contract's own.
   const resultOffer: PaywallOffer = {
     id: "single-polish",
-    tierId: "single_polish",
+    tierId: "single-polish",
     button: t.offerButton,
     terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=single_polish",
+    href: "/api/pay/checkout?plan=single-polish",
   };
 
   const fileInput = (

@@ -26,7 +26,7 @@ function derFromPem(pem) {
 
 // PKCS#1 RSAPrivateKey → PKCS#8 PrivateKeyInfo (WebCrypto imports PKCS#8 only).
 function pkcs1ToPkcs8(der) {
-  const oid = new Uint8Array([0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x05, 0x00]);
+  const alg = new Uint8Array([0x30, 0x0d, 0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x05, 0x00]);
   const lenBytes = (n) => {
     if (n < 0x80) return [n];
     const bytes = []; let v = n;
@@ -34,7 +34,6 @@ function pkcs1ToPkcs8(der) {
     return [0x80 | bytes.length, ...bytes];
   };
   const version = new Uint8Array([0x02, 0x01, 0x00]);
-  const alg = new Uint8Array(oid);
   const octet = new Uint8Array([0x04, ...lenBytes(der.length), ...der]);
   const inner = new Uint8Array([...version, ...alg, ...octet]);
   return new Uint8Array([0x30, ...lenBytes(inner.length), ...inner]);
@@ -141,18 +140,34 @@ export async function listProducts(keys) {
 }
 
 /**
- * Verify a webhook's RSA signature against the platform public key held in
- * WAFFO_WEBHOOK_PUBLIC_KEY. Returns "ok", "unconfigured" (no key: acknowledge
- * without side effects) or "bad".
+ * Verify a webhook's RSA signature against Waffo's webhook public key. The
+ * key is picked by environment: WAFFO_WEBHOOK_TEST_PUBLIC_KEY on preview,
+ * WAFFO_WEBHOOK_PROD_PUBLIC_KEY in production (legacy overrides: the
+ * PAYMENT_WEBHOOK_PUBLIC_KEY where an older profile saved one, then
+ * WAFFO_WEBHOOK_PUBLIC_KEY). Signature format is `t=<unix-ms>,v1=<base64>`
+ * (X-Waffo-Signature), signed over `${t}.${rawBody}` with RSASSA-PKCS1-v1_5
+ * SHA-256. Returns "ok" or "bad" only — an unconfigured or missing key is
+ * "bad", so nothing unsigned is ever granted.
  */
 export async function verifyWebhookSignature(env, headers, rawBody) {
-  const pem = env.WAFFO_WEBHOOK_PUBLIC_KEY;
-  if (!pem) return "unconfigured";
+  const pem =
+    (env.SHIPSITE_ENVIRONMENT === "production"
+      ? (env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY ?? env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY)
+      : (env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY ?? env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY)) ??
+    env.PAYMENT_WEBHOOK_PUBLIC_KEY ??
+    env.WAFFO_WEBHOOK_PUBLIC_KEY;
+  if (!pem) return "bad";
   const raw = headers.get("x-waffo-signature") ?? headers.get("x-signature") ?? "";
-  const v1 = /v1[=:]([A-Za-z0-9+/=]+)/.exec(raw)?.[1] ?? raw.trim();
+  const t = /(?:^|,)\s*t[=:]\s*([0-9]+)/.exec(raw)?.[1];
+  const v1 = /(?:^|,)\s*v1[=:]\s*([A-Za-z0-9+/=]+)/.exec(raw)?.[1];
   if (!v1) return "bad";
-  const key = await importVerifyKey(pem);
-  const sig = Uint8Array.from(atob(v1), (c) => c.charCodeAt(0));
-  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sig, enc.encode(rawBody));
-  return ok ? "ok" : "bad";
+  try {
+    const key = await importVerifyKey(pem);
+    const payload = t ? `${t}.${rawBody}` : rawBody;
+    const sig = Uint8Array.from(atob(v1), (c) => c.charCodeAt(0));
+    const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sig, enc.encode(payload));
+    return ok ? "ok" : "bad";
+  } catch {
+    return "bad";
+  }
 }

@@ -1,10 +1,11 @@
 "use client";
 
-// The site's buy buttons. A checkout control only shows when the Worker
-// actually sells (its /api/pay/status answers ready with this project's
-// products): on the preview that is the test checkout, on production the live
-// one — and where the owner has not connected payment keys yet, nothing
-// renders, so no visitor ever meets a dead checkout control.
+// The site's buy buttons. The anchor is part of the page's server-rendered
+// HTML (so the checkout link exists before hydration); once the Worker's
+// /api/pay/status has answered, a control that does not actually sell —
+// keys not connected or sales paused — is removed from the DOM, so no
+// visitor ever meets a dead checkout control. The Worker's /api/pay/checkout
+// enforces the same rule server-side, whatever the page renders.
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -20,7 +21,7 @@ export type PayCtaProps = {
 };
 
 export default function PayCta({ plan, offer, moment = "page", className, children }: PayCtaProps) {
-  const [state, setState] = useState<"loading" | "ready" | "off">("loading");
+  const [state, setState] = useState<"unknown" | "ready" | "off">("unknown");
   useEffect(() => {
     let alive = true;
     fetch("/api/pay/status")
@@ -35,7 +36,7 @@ export default function PayCta({ plan, offer, moment = "page", className, childr
       alive = false;
     };
   }, []);
-  if (state !== "ready") return null;
+  if (state === "off") return null;
   const params = new URLSearchParams({ plan });
   if (offer) params.set("offer", offer);
   return (
