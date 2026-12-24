@@ -156,6 +156,29 @@
       }
     },
     {
+      "id": "worked-example",
+      "title": "A worked example: three real finance-analyst bullets",
+      "body": "The three bullets below come from a real finance-analyst resume, kept editable and reusable as a test file. They are typical of the resumes the checker flags.",
+      "steps": [
+        {
+          "title": "The original bullets — what a real analyst resume often sends",
+          "body": "Responsible for financial modeling and analysis for client projects.\nWorked on deals with senior team members.\nHelped prepare materials for investor meetings."
+        },
+        {
+          "title": "What the free check finds in these three (quoting each rule)",
+          "body": "Bullet 1 fails Quantified achievements (no number) and Acronyms spelled out. Bullet 2 fails Quantified achievements and Job description keywords — no deal size, no tools. Bullet 3 passes one-page and headings but adds no evidence. These findings are quoted from the same 12 rules in the table above, run by the same browser-local engine: PDF/DOCX parsing, 12 rules, 0–100 score, per-finding fixes."
+        },
+        {
+          "title": "Fixing each one, before and after",
+          "body": "Fixes Quantified achievements — Before: \"Responsible for financial modeling and analysis for client projects.\" After: \"Built 3-statement models and DCF valuations (leveraged buyout, LBO) for 2 mid-market deals up to $120M, cutting client reporting prep from 5 hours to 1.\"\nFixes Quantified achievements and Job description keywords — Before: \"Worked on deals with senior team members.\" After: \"Supported 4 sell-side transactions with VPs on diligence, data-room management and CIM drafting.\"\nFixes Quantified achievements — Before: \"Helped prepare materials for investor meetings.\" After: \"Prepared 20+ investor-update decks for a $400M portfolio, tracking 15 KPIs per company.\""
+        },
+        {
+          "title": "Verify it on your own resume, right now",
+          "body": "Upload your own PDF or DOCX above and get a 0–100 score with per-finding fixes — nothing uploaded, no sign-up — then re-check after each edit."
+        }
+      ]
+    },
+    {
       "id": "score-bands",
       "title": "What your resume score means",
       "body": "The 0–100 grade is a machine-screening score: it measures how cleanly an applicant tracking system can read your resume, not how strong your experience is. A high score tells you nothing will be lost in parsing; it does not promise an interview. Use the bands below to decide what to do next.",
