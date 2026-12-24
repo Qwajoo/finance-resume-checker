@@ -1,8 +1,8 @@
 {
   "title": "Pricing – Finance Resume Checker",
-  "description": "See what the free scan covers and what the two one-time plans add: Single Polish at $9.90 and Season Pass at $29. No subscription.",
+  "description": "See what the free scan covers and what the two one-time plans add: Single Polish at $9.90 and Season Pass at $29. No subscription. The paid plans are coming soon — not yet open for purchase.",
   "h1": "Finance Resume Checker pricing",
-  "heroText": "The scan is free and runs on your own device. The two plans below are one-time purchases for the cloud work your device cannot do: rewriting flagged bullets into finance wording and producing a deliverable file.",
+  "heroText": "The scan is free and runs on your own device. The two plans below are one-time purchases for the cloud work your device cannot do: rewriting flagged bullets into finance wording and producing a deliverable file. Planned / coming soon — they are not yet open for purchase, so there is nothing to buy here today.",
   "ctas": [
     {
       "label": "Start free",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every plan below states exactly what it includes and what it costs, once. Nothing here renews.",
+      "body": "Every plan below states exactly what it includes and what it costs, once. Nothing here renews. The paid plans are planned / coming soon — not yet open for purchase; buying opens later.",
       "items": [
         {
           "title": "Free",
@@ -114,7 +114,7 @@
   "faq": [
     {
       "question": "Do the plans renew or charge me again?",
-      "answer": "No. Single Polish and Season Pass are one-time purchases. Season Pass covers 90 days from the day you buy it, and neither plan stores a payment method for any later charge. There is no subscription to cancel."
+      "answer": "No. Single Polish and Season Pass are one-time purchases. Season Pass covers 90 days from the day you buy it, and neither plan stores a payment method for any later charge. There is no subscription to cancel. Buying is not open yet: both plans are coming soon."
     },
     {
       "question": "Can I get a refund?",
@@ -122,7 +122,7 @@
     },
     {
       "question": "Is my payment information stored on this site?",
-      "answer": "No. Checkout is handled by a verified external payment provider; the site never sees or stores your card details. Your purchase record keeps only what the refund policy describes."
+      "answer": "No. When paid plans open for purchase, checkout will be handled by a verified external payment provider; the site will never see or store your card details. Your purchase record keeps only what the refund policy describes."
     },
     {
       "question": "Do unused rewrites expire?",

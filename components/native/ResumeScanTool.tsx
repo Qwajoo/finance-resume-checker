@@ -514,7 +514,7 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
   ) : null;
 
   return (
-    <div data-capability="finance-resume-ats-scan" data-operation="scan">
+    <div data-capability="finance-resume-ats-scan" data-operation="scan" data-state={state}>
       <ToolFrame
         id="scan"
         label={t.ariaTool}
