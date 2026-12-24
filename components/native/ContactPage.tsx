@@ -95,7 +95,7 @@ function ContactForm({ t }: { t: UiStrings }) {
 
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const whatToWrite = content.sections.find((section) => section.id === "what-to-write") as ContactSection | undefined;
+  const whatToWrite = content.sections.find((section) => section.id === "write-about") as ContactSection | undefined;
   const limits = content.sections.find((section) => section.id === "limits") as ContactSection | undefined;
   return (
     <>
