@@ -303,8 +303,12 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
-        {account.status === "signed-out" && account.options ? <ContinueHere here={here} options={account.options} googleReady={ready} words={words}/> : ready
-          ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
+        {account.status === "signed-out" && ready
+          ? <>
+            {/* Direct Google sign-in in the header: plain visible link, no modal in the way. */}
+            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.google}</a>
+            <ContinueHere here={here} options={account.options ?? {}} googleReady={false} words={words}/>
+          </>
           : <button type="button" disabled data-shipsite-google-login="true" onClick={loginStarted} style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );

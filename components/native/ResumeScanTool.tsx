@@ -8,7 +8,7 @@
 // select — the IB tool_variant page presets the investment banking lexicon;
 // the home page leaves the select on General.
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { ChangeEvent, DragEvent, FormEvent } from "react";
+import type { ChangeEvent, DragEvent, FormEvent, MouseEvent } from "react";
 import {
   Dropzone,
   Field,
@@ -426,6 +426,14 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
     if (file) applyFile(file);
   };
 
+  // The whole upload area opens the picker: the cursor says clickable, so a click anywhere in it
+  // (not on the choose-file label, which does it natively) must reach the file input.
+  const onAreaClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (busy) return;
+    if ((event.target as HTMLElement).closest("label")) return;
+    inputRef.current?.click();
+  };
+
   const primaryLabel = busy ? t.scanWorking : ready ? t.scanPrimary : t.scanNotReady;
 
   // The PRD's result-position offer: the entry plan's checkout straight from
@@ -454,7 +462,7 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
 
   const scanForm = (
     <form noValidate onSubmit={onSubmit} className="ss-form-contents" aria-busy={busy || undefined}>
-      <div className="ss-drop-wrap" onDragOver={onDragOver} onDragLeave={() => setOver(false)} onDrop={onDrop}>
+      <div className="ss-drop-wrap" onClick={onAreaClick} onDragOver={onDragOver} onDragLeave={() => setOver(false)} onDrop={onDrop}>
         <Dropzone over={over} file={fileInput} choose={fileName ? t.replaceFile : t.chooseFile}>
           {busy && stage ? (
             <div className="ss-progress">
