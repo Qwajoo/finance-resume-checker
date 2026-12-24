@@ -26,7 +26,7 @@ function derFromPem(pem) {
 
 // PKCS#1 RSAPrivateKey → PKCS#8 PrivateKeyInfo (WebCrypto imports PKCS#8 only).
 function pkcs1ToPkcs8(der) {
-  const oid = new Uint8Array([0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x05, 0x00]);
+  const alg = new Uint8Array([0x30, 0x0d, 0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x05, 0x00]);
   const lenBytes = (n) => {
     if (n < 0x80) return [n];
     const bytes = []; let v = n;
@@ -34,7 +34,6 @@ function pkcs1ToPkcs8(der) {
     return [0x80 | bytes.length, ...bytes];
   };
   const version = new Uint8Array([0x02, 0x01, 0x00]);
-  const alg = new Uint8Array(oid);
   const octet = new Uint8Array([0x04, ...lenBytes(der.length), ...der]);
   const inner = new Uint8Array([...version, ...alg, ...octet]);
   return new Uint8Array([0x30, ...lenBytes(inner.length), ...inner]);

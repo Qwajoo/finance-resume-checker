@@ -397,42 +397,60 @@ async function apiRewriteGet(env, request, id) {
   return json({ id, status: "done", result: entry.result });
 }
 
-// Webhook: sales are paused, so no provider webhook is registered and this
-// normally stays silent. When keys exist it verifies the HMAC signature over
-// the raw body; anything that does not match this project is acknowledged
-// without side effects.
+// Webhook: one enabled Waffo delivery path. Verified with Waffo's own RSA
+// platform key (WAFFO_WEBHOOK_PUBLIC_KEY) — never an HMAC and never a bare
+// secret comparison. Only deliveries that verify AND carry this project's
+// metadata are acted on; anything else is acknowledged without side effects.
+// The buyer is never taken from the event: the grant keeps the account that
+// the pending order was bound to at checkout, so a wrong-buyer delivery
+// cannot move an order to another account, and a duplicate callback finds
+// the order already paid and changes nothing.
 async function apiWebhook(env, request) {
-  const secret = env.PAYMENT_WEBHOOK_SECRET ?? env.PAYMENT_TEST_PRIVATE_KEY;
-  if (!secret) return json({ error: "payment_not_configured" }, 503);
   const raw = await request.text();
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw));
-  const expected = [...new Uint8Array(mac)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-  const header = (request.headers.get("X-Signature") ?? "").replace(/^sha256=/, "").toLowerCase();
-  if (header !== expected) return json({ error: "invalid_signature" }, 401);
+  const verdict = await verifyWebhookSignature(env, request.headers, raw);
+  if (verdict === "unconfigured") return json({ ok: true, ignored: "webhook_key_unconfigured" });
+  if (verdict === "bad") return json({ error: "invalid_signature" }, 401);
   let event;
   try {
     event = JSON.parse(raw);
   } catch {
     return json({ ok: true });
   }
-  const projectId = event?.data?.metadata?.shipsite_project_id ?? event?.metadata?.shipsite_project_id;
-  if (!db(env) || projectId !== env.SHIPSITE_PROJECT_ID) return json({ ok: true });
-  const providerOrder = event?.data?.id ?? event?.id;
-  const planId = event?.data?.metadata?.shipsite_tier_id ?? event?.metadata?.shipsite_tier_id;
-  const amount = Number(event?.data?.amount ?? event?.amount ?? 0);
-  const status = String(event?.type ?? "").includes("refund") ? "refunded" : "paid";
-  if (!providerOrder || !planId) return json({ ok: true });
-  const existing = await db(env).prepare("SELECT id, status FROM orders WHERE provider_order_id = ?").bind(String(providerOrder)).first();
-  const rowId = existing?.id ?? `ord_${crypto.randomUUID().slice(0, 12)}`;
-  await db(env)
-    .prepare(
-      `INSERT INTO orders (id, provider_order_id, account_id, plan_id, amount_cents, status, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT (id) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at`,
-    )
-    .bind(rowId, String(providerOrder), String(event?.data?.account_id ?? event?.account_id ?? "unknown"), String(planId), Math.round(amount), status, Date.now())
-    .run();
+  if (!db(env)) return json({ ok: true });
+  const data = event?.data ?? {};
+  const metadata = data?.metadata ?? event?.metadata ?? {};
+  const projectId = metadata?.shipsite_project_id ?? event?.metadata?.shipsite_project_id;
+  if (!projectId || projectId !== env.SHIPSITE_PROJECT_ID) return json({ ok: true });
+  const providerOrder = String(data?.id ?? event?.id ?? "");
+  // The signed delivery must name this site's own order reference
+  // (orderMerchantExternalId / metadata.order_id). If it does not, the only
+  // accepted join is a verified provider lookup by the exact provider order
+  // id — never the last pending row, and never a session id.
+  let ref = String(data?.orderMerchantExternalId ?? metadata?.order_id ?? "");
+  const keys = payKeys(env);
+  if (!ref && providerOrder && keys) {
+    try {
+      const provider = await findOrderByRef(keys, providerOrder);
+      ref = provider?.orderMerchantExternalId ?? "";
+    } catch (error) {
+      console.error(`webhook_lookup_failed: ${error?.message ?? error}`);
+    }
+  }
+  if (!ref) return json({ ok: true, ignored: "no_order_reference" });
+  const order = await db(env).prepare("SELECT id, plan_id, amount_cents, status, account_id FROM orders WHERE id = ?").bind(ref).first();
+  if (!order) return json({ ok: true, ignored: "unknown_order_reference" });
+  const planId = metadata?.shipsite_tier_id;
+  if (planId && planId !== order.plan_id) return json({ ok: true, ignored: "tier_mismatch" });
+  const isRefund = String(event?.type ?? "").includes("refund");
+  const total = Number(data?.priceSnapshot?.total ?? Number.NaN);
+  const decision = isRefund
+    ? { status: "refunded" }
+    : { status: "paid", paid: data?.status ? String(data.status).toLowerCase() !== "pending" : true, amountCents: Number.isFinite(total) ? Math.round(total * 100) : null, currency: data?.currency ?? "USD" };
+  // Never bind the buyer or account from the delivery itself: an email in a
+  // signed event proves nothing about who paid. Only the server-side provider
+  // retrieval (return route / verified lookup) binds those; the grant here
+  // leaves account_id and buyer_email untouched (COALESCE keeps the original).
+  await grantOrder(env, order, { ...decision, accountId: null, buyerEmail: null });
   return json({ ok: true });
 }
 
