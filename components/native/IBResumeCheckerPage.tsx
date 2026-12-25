@@ -84,6 +84,10 @@ export default function IBResumeCheckerPage({ content, config }: NativeRouteProp
           <p className="page-lead">{inline(content.heroText)}</p>
         </header>
         {content.sections.map((section) => renderSection(section, content, t))}
+        <p className="related-pages">
+          Reading is not scoring: run the investment banking resume checker on your own resume, and see{" "}
+          <a href="/investment-banking-resume-example/">the full investment banking resume example</a> for every section built to pass.
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

@@ -1,0 +1,135 @@
+{
+  "title": "Investment Banking Resume Example (Copy & ATS-Check It)",
+  "description": "A full one-page investment banking analyst resume example you can copy, with the reasoning behind each section and an embedded checker to test it and your own resume.",
+  "h1": "Investment Banking Resume Example: Full Text, Section by Section, Checked Live",
+  "heroText": "Below is a complete one-page investment banking analyst resume example you can copy as plain text, followed by the reasoning behind every section and the ATS findings the checker returns on it. The investment banking resume checker is linked here so you can run this sample — or paste your own resume — and see your score in about thirty seconds, entirely in your browser.",
+  "ctas": [
+    {
+      "label": "Scan this example now",
+      "href": "/investment-banking-resume-checker/",
+      "primary": true
+    },
+    {
+      "label": "See the 12 scoring rules",
+      "href": "/#twelve-rules"
+    }
+  ],
+  "sections": [
+    {
+      "id": "full-example",
+      "title": "The full one-page investment banking analyst resume sample",
+      "body": "This ib analyst resume example is paste-ready plain text: single column, standard headings, education first (the right order for a student or analyst-track candidate), one experience block with deal bullets, and a plain skills list. No real bank or person is named — swap the placeholders for your own details. Copy it, edit it, and keep the headings and line structure exactly as written.",
+      "items": [
+        {
+          "title": "Example text — copy everything",
+          "body": "MORGAN ELLIS\nNew York, NY | (555) 010-4471 | morgan.ellis@email.com | linkedin.com/in/morganellis\n\nSUMMARY\nInvestment banking analyst with two years of M&A execution experience across sell-side and buy-side mandates totaling $1.2B in transaction value; strong financial modeling, valuation and deal-materials skills in Excel and PowerPoint.\n\nEDUCATION\nB.S. Economics, Wharton-style State University — May 2022\nGPA 3.8 | Coursework: Corporate Finance, Accounting, Statistics\n\nEXPERIENCE\nInvestment Banking Analyst, Crescent Point Advisors — New York, NY | July 2022 – Present\n• Built three-statement, DCF and accretion/dilution models for a $480M sell-side mandate in industrial services\n• Ran comparable-company and precedent-transaction analyses across 14 target companies, shortlisting 5 for management review\n• Produced 11 client-ready pitch books and board decks under 48-hour turnaround for live M&A processes\n• Performed LBO analysis and sensitivity tables supporting a $250M sponsor bid, identifying 2 valuation upside drivers\n• Automated diligence data aggregation in Excel, cutting per-deal research time from 8 hours to 3\n\nSummer Analyst, Harborline Capital Partners — Chicago, IL | June 2021 – August 2021\n• Screened 90 companies against fund criteria and drafted 6 investment committee memos\n• Updated weekly trading comps and sector monitors for a $400M coverage universe\n\nSKILLS\nFinancial modeling (DCF, LBO, merger models, comps) | Valuation | Excel (pivot tables, INDEX/MATCH, macros) | PowerPoint | Capital markets analysis"
+        },
+        {
+          "title": "What makes this an IB example, not a generic one",
+          "body": "Every experience bullet names a deal artifact — a model, a comps set, a pitch book, an IC memo — with a dollar figure or a count attached. That is the vocabulary investment banking recruiters and their keyword screens both look for, and it is exactly what the finance keyword list the checker scores against is built from."
+        }
+      ]
+    },
+    {
+      "id": "why-structured-this-way",
+      "title": "Why each section is written this way",
+      "body": "An applicant tracking system reads your resume in one pass: it extracts text top to bottom, assigns lines to sections, and scores or filters you before a human opens the file. Every choice in the example above exists so that pass succeeds.",
+      "items": [
+        {
+          "title": "Standard headings it can classify",
+          "body": "SUMMARY, EDUCATION, EXPERIENCE and SKILLS are the exact labels the checker's parsing rules expect. A heading like \"What I Bring\" or \"My Journey\" forces the parser to guess where your content belongs — usually wrongly."
+        },
+        {
+          "title": "Contact details as ordinary top-of-page text",
+          "body": "Name, phone, email and LinkedIn sit in the document body, never in a header or footer, which many parsers skip. No icons or glyphs next to them, so nothing comes through as junk characters."
+        },
+        {
+          "title": "Dates in one consistent format",
+          "body": "Every role uses Month Year – Month Year, attached to the right employer on the same line. Mixed date formats are a common parsing fault and one of the 12 published rules the checker grades."
+        },
+        {
+          "title": "One page, one column, real text",
+          "body": "The whole investment banking resume sample fits a single page in a single column of selectable text — no tables, text boxes or graphics. This is the shape all of the structural rules assume, so a resume built this way starts with every layout rule already satisfied."
+        }
+      ]
+    },
+    {
+      "id": "deal-bullets",
+      "title": "Deal bullets: before and after",
+      "body": "The bullets are where most IB drafts fail. The pattern is the same every time: an original bullet fails one rule, and the fix adds a deal, a number and a result. Here are three new IB-specific examples you can apply to your own draft.",
+      "items": [
+        {
+          "title": "Bullet 1: before — \"Worked on several M&A deals across sectors\"",
+          "body": "Fails the bullet-wording rule: it is a duty, with no number and no outcome. After: \"Supported three sell-side M&A mandates totaling $600M in enterprise value across industrials and healthcare.\" Now it carries a count, a transaction size and a role — and it contains deal terms the keyword screen acts on."
+        },
+        {
+          "title": "Bullet 2: before — \"Helped with financial models for client presentations\"",
+          "body": "\"Helped\" hides your contribution and the bullet has no measurable output. After: \"Built DCF and merger models underpinning 7 client pitch books delivered within 48-hour turnarounds.\" The fix names the model type, the artifact and the volume."
+        },
+        {
+          "title": "Bullet 3: before — \"Responsible for valuation analysis\"",
+          "body": "\"Responsible for\" states a job description, not an achievement. After: \"Performed comparable-company and precedent-transaction valuations across 12 targets, narrowing a $250M buy-side shortlist from 15 to 4.\" Every fix in this section clears its finding on a rescan and raises the score."
+        }
+      ]
+    },
+    {
+      "id": "how-the-ats-reads-it",
+      "title": "How the ATS reads this exact example",
+      "body": "Run the sample above through the checker and the parser extracts each block cleanly, because every structural rule finds what it looks for. Walking through what it sees makes the 12 published rules concrete.",
+      "items": [
+        {
+          "title": "What the parser extracts",
+          "body": "It reads the name and contact line into the contacts rule and finds phone, email and LinkedIn present in the body. It maps the four standard headings to their sections. It parses both date ranges in one format and attaches them to the right employers. It counts the length at one page. It reads the skills line as plain text — no rating bars to drop."
+        },
+        {
+          "title": "Where the remaining findings come from",
+          "body": "The structural rules pass. What the scan still surfaces is content-level: the keyword rule checks the summary and bullets against the finance keyword list for your selected industry, and the bullet-wording rule flags any line that states a duty instead of a quantified deal result. Those are the two findings that matter most for an IB application, because a recruiter's keyword screen acts on the same words."
+        },
+        {
+          "title": "Why the score is trustworthy",
+          "body": "Every rule and its weight is published on the [methodology page](/#twelve-rules), so no finding is a black box — you can read why each point was deducted and verify the fix yourself with a rescan."
+        }
+      ]
+    },
+    {
+      "id": "check-the-example",
+      "title": "Check the example — then your own",
+      "body": "The checker on the investment banking resume checker page opens with this example preloaded and editable, so you can scan the sample, read its findings, then delete the sample text and paste in your own resume — or upload your PDF or DOCX — and rescan. The scan runs entirely in your browser on your own device; nothing is uploaded, so you can check a draft you would not yet show anyone.",
+      "items": [
+        {
+          "title": "The loop to work",
+          "body": "Scan the preloaded example and read each finding, which names the rule, quotes the offending line and suggests the fix. Then replace the sample with your own text and rescan. Work top to bottom: fix the structural findings first (layout, headings, dates, contacts), then rewrite the flagged bullets with a deal, a number and a result. Two or three scans usually clear a full draft."
+        }
+      ]
+    },
+    {
+      "id": "before-you-copy",
+      "title": "Three changes to make before you copy this into your own resume",
+      "body": "The example is a scaffold, not a finished resume. Make these three changes and it becomes yours.",
+      "items": [
+        {
+          "title": "Swap in your real numbers",
+          "body": "Every dollar figure and count in the sample is a placeholder. Replace them with your actual deal sizes, company counts and time savings — and if a number is confidential, use a scale you can defend in an interview (\"mid-eight-figure sell-side mandate\")."
+        },
+        {
+          "title": "Match the target job description's keywords",
+          "body": "Pull the exact terms from the posting — if it says \"transaction execution\" rather than \"deal execution,\" use its wording in your summary and bullets, then confirm coverage with the keyword finding on a rescan."
+        },
+        {
+          "title": "Keep it to one page",
+          "body": "Adding your own roles is where drafts overflow. The sample's length is deliberate: if your edits push past one page, cut the weakest bullet rather than shrinking margins — and let the length finding on a rescan confirm you still fit."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I copy this example as-is into my applications?",
+      "answer": "No — copy it as a structure, then make the three changes above. Submitting the placeholder text unchanged would misrepresent your experience and would fail any keyword screen tuned to the posting you are applying to."
+    },
+    {
+      "question": "Does this example work for summer analyst and internship applications too?",
+      "answer": "Yes. Keep education first, keep the same headings and one-page single-column layout, and replace the analyst bullets with your internship, coursework or society finance work written the same way: a task, a number and a result."
+    }
+  ]
+}

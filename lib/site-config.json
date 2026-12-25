@@ -251,6 +251,17 @@
       "navLabel": "Resume template",
       "lastModified": "2026-12-25",
       "canonical": "/finance-resume-template/"
+    },
+    {
+      "path": "/investment-banking-resume-example/",
+      "contentKey": "investment-banking-resume-example",
+      "role": "guide",
+      "title": "Investment Banking Resume Example (Copy & ATS-Check It)",
+      "description": "A full one-page investment banking analyst resume example you can copy, with the reasoning behind each section and an embedded checker to test it and your own resume.",
+      "index": true,
+      "navLabel": "IB Resume Example",
+      "lastModified": "2026-12-25",
+      "canonical": "/investment-banking-resume-example/"
     }
   ],
   "nav": [
@@ -269,6 +280,10 @@
     {
       "label": "Resume template",
       "href": "/finance-resume-template/"
+    },
+    {
+      "label": "IB Resume Example",
+      "href": "/investment-banking-resume-example/"
     }
   ],
   "navGroups": [],
