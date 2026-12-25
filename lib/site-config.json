@@ -240,6 +240,17 @@
       "copyContractRef": "copy:ab471a94625f1b0bb3152eae9e2823844230c92e019505d6743e965fbfb5f5e3",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/finance-resume-template/",
+      "contentKey": "finance-resume-template",
+      "role": "guide",
+      "title": "Finance Resume Template That Passes ATS Screening",
+      "description": "Copy a one-page finance resume template in plain text, then verify in-browser with the free ATS checker that an applicant tracking system parses it correctly.",
+      "index": true,
+      "navLabel": "Resume template",
+      "lastModified": "2026-12-25",
+      "canonical": "/finance-resume-template/"
     }
   ],
   "nav": [
@@ -254,6 +265,10 @@
     {
       "label": "Investment Banking",
       "href": "/investment-banking-resume-checker/"
+    },
+    {
+      "label": "Resume template",
+      "href": "/finance-resume-template/"
     }
   ],
   "navGroups": [],

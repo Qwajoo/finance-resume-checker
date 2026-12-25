@@ -1,0 +1,135 @@
+{
+  "title": "Finance Resume Template That Passes ATS Screening",
+  "description": "Copy a one-page finance resume template in plain text, then verify in-browser with the free ATS checker that an applicant tracking system parses it correctly.",
+  "h1": "Finance Resume Template (Copyable, ATS-Verified)",
+  "heroText": "Copy the one-page template below, fill in your details, then paste or upload the finished file into the free finance resume checker and see your ATS score before you send it. The template is built from the real, editable finance-analyst example already on this site, so what you check here is the same shape the checker grades best.",
+  "ctas": [
+    {
+      "label": "Check my resume free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the finance-analyst example",
+      "href": "/#worked-example"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-structure",
+      "title": "The structure an ATS can actually read",
+      "body": "An applicant tracking system reads your resume in one pass: it extracts text top to bottom, assigns each line to a section, and scores or filters you before any human opens the file. That pass only works on a single-column, one-page resume in plain, selectable text. Every rule the checker grades — layout, headings, dates, contacts, file type, bullet wording — assumes that shape.",
+      "items": [
+        {
+          "title": "Why image-based \"free\" templates cannot prove anything",
+          "body": "Many ranking pages offer a finance resume template free download as a designed image or a heavily styled graphic file. A template like that may look right, but it cannot prove its own layout parses: nobody has run it through a parser and shown the output. If the text lives in text boxes, tables or artwork, the ATS reads fragments in the wrong order — or nothing at all. A text-based template is verifiable; you can paste it into the checker on this page and watch the findings yourself."
+        }
+      ]
+    },
+    {
+      "id": "section-order",
+      "title": "Section order and what goes in each",
+      "body": "Use these five sections, in this order, with these exact headings. They are the same headings the checker's 12 rules grade, so a resume built this way starts with every structural rule already satisfied.",
+      "items": [
+        {
+          "title": "Header",
+          "body": "Your name, phone, email, city and LinkedIn, as ordinary text at the top of the page — never in a document header or footer, which many parsers skip. No icons or glyphs next to the details."
+        },
+        {
+          "title": "Summary",
+          "body": "Two or three lines naming your target role, your strongest quantified result and your core technical skills. Written in the keywords the job description uses."
+        },
+        {
+          "title": "Education",
+          "body": "Degree, institution, graduation date. Lead with this if you are a student or within a few years of graduating; move it below experience later in your career."
+        },
+        {
+          "title": "Experience",
+          "body": "Reverse-chronological roles, each with consistent dates and three to five bullets. Every bullet states an achievement with a number — deal size, percentage, dollar figure — not a duty."
+        },
+        {
+          "title": "Skills",
+          "body": "A plain list of the tools and technical terms the desk uses: modeling, valuation, the specific software. No rating bars, no proficiency graphics."
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "title": "The copyable one-page template",
+      "body": "This is paste-ready text built from the site's real, editable finance-analyst example. Copy it into your editor, replace the placeholders, and keep the headings and line structure exactly as written. It works unchanged as a financial analyst resume template, and as a finance cv template for private equity, hedge fund or quant targets — change the summary line and the keywords in the bullets to match the desk you are applying to.",
+      "items": [
+        {
+          "title": "Template text",
+          "body": "JORDAN AVERY\nCity, State | (555) 010-0199 | jordan.avery@email.com | linkedin.com/in/jordanavery\n\nSUMMARY\nFinance analyst with two years of valuation and modeling experience across M&A engagements; built models supporting $300M+ in transaction value; proficient in Excel, PowerPoint and capital-markets analysis.\n\nEDUCATION\nB.S. Finance, State University — May 2023\nGPA 3.7 | Coursework: Corporate Finance, Econometrics, Financial Accounting\n\nEXPERIENCE\nFinancial Analyst, Meridian Advisory Group — New York, NY | June 2023 – Present\n• Built three-statement and DCF models for sell-side engagements totaling $450M in enterprise value\n• Performed comparable-company and precedent-transaction analyses across 12 targeted acquisitions\n• Drafted client-ready materials for weekly partner meetings, reducing preparation time by 30%\n• Automated data collection in Excel, cutting per-deal research time from 6 hours to 2\n\nFinancial Analyst Intern, Halden Capital — Chicago, IL | May 2022 – August 2022\n• Screened 80 companies against fund criteria, producing a shortlist of 9 targets for the investment committee\n• Updated monthly portfolio performance tracking for $200M in assets under management\n\nSKILLS\nFinancial modeling (DCF, LBO, comparables) | Excel (pivot tables, INDEX/MATCH, macros) | PowerPoint | Valuation | Capital markets analysis"
+        },
+        {
+          "title": "Worked example: from template to checked output",
+          "body": "Take the experience bullet \"worked on M&A deals\" — the kind of line most drafts start with. Run through the checker, it returns a finding under the bullet-wording rule: no number, duty instead of outcome. Replace it with \"Built the model for a $450M acquisition\" and re-scan: the finding clears, and the score rises because the bullet now carries a transaction, a size and a result. That is the whole loop — paste, read the findings, fix each one, scan again."
+        }
+      ]
+    },
+    {
+      "id": "parsing-breakers",
+      "title": "Template choices that break parsing",
+      "body": "These are the design flourishes that make a template look polished and fail a parser. Each one maps to a named rule in the checker, so every fault here comes back as a finding you can fix.",
+      "items": [
+        {
+          "title": "Two-column layouts",
+          "body": "Parsers read left column then right, splitting sections and dates apart. Fails the layout rule."
+        },
+        {
+          "title": "Text boxes and tables",
+          "body": "Text inside a text box or table cell is often extracted out of order or skipped entirely. Fails the layout rule."
+        },
+        {
+          "title": "Graphics, icons and glyphs",
+          "body": "Skill bars, rating stars and decorative symbols either vanish or come through as junk characters. Fails the bullet-wording rule where they replace real content."
+        },
+        {
+          "title": "Contact details in a header or footer",
+          "body": "Many applicant tracking systems ignore document headers and footers, so your phone and email never reach the recruiter's system. Fails the contacts rule."
+        },
+        {
+          "title": "Scanned-image exports",
+          "body": "A PDF saved as an image has no selectable text, so the parser reads nothing. Fails the file-type rule — always export text-based PDF or DOCX."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "Verify your filled-in template",
+      "body": "The checker runs on this page. Paste your completed template as text or upload the file, and the scan runs entirely in your browser on your own device — the file stays local and nothing is uploaded, so you can check a draft you would not yet send to anyone. Your score and every finding appear below the tool, each naming the rule it failed and the fix.",
+      "items": [
+        {
+          "title": "How to read the results",
+          "body": "Work top to bottom through the findings. Each one names the rule, quotes the offending line and suggests the correction; the bullet-wording and keyword findings matter most for finance roles, because they are the ones a recruiter's keyword screen also acts on."
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "Final checklist before you send it",
+      "body": "Run down this list after your last edit and before you submit the application. If every line holds, the mechanical faults that get a resume filtered before a human reads it are gone.",
+      "items": [
+        {
+          "title": "The seven checks",
+          "body": "One page. Single column. Standard section headings exactly as in the template. Dates in one consistent format, attached to the right employer. Acronyms spelled out on first use. Keywords matched to the job description in the summary, bullets and skills. Then one last scan in the checker — a score with no structural findings — before you upload."
+        },
+        {
+          "title": "Desk-specific wording",
+          "body": "The same skeleton serves every finance target; only the vocabulary changes. If you are applying to banking desks specifically, run your finished resume through the [investment banking resume checker](/investment-banking-resume-checker/), which reads your bullets against banking conventions such as transaction naming and deal-size figures."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I send the template as DOCX or PDF?",
+      "answer": "Either parses, as long as it is a text-based export and not a scanned image. If the posting names a preference, follow it; otherwise export a text-based PDF so the layout you checked is the layout the parser sees."
+    },
+    {
+      "question": "Can I add sections the template does not include?",
+      "answer": "Yes — certifications, languages or relevant coursework all parse fine as ordinary headed sections in the same single-column flow. Keep the heading wording plain and put any new section after Skills so the core order the checker grades stays intact."
+    }
+  ]
+}
