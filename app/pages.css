@@ -27,6 +27,12 @@
 .ss-btn-ghost:hover { border-color: var(--text); }
 .ss-btn-ghost:active { background: #eceeea; }
 
+/* ---- Action rows (page CTAs): one row on wide screens, one equal-width stack on narrow ones ---- */
+.ss-action-row { display: flex; flex-wrap: wrap; gap: var(--space-3xs, 10px); align-items: stretch; }
+@media (max-width: 480px) {
+  .ss-action-row > a { flex: 1 1 100%; }
+}
+
 /* ---- Pricing: the four plans side by side ---- */
 .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
 .plan-card { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 0; border-radius: var(--radius); padding: 22px 20px; }
