@@ -460,6 +460,13 @@ function apiPayStatus(env) {
     store: env.WAFFO_STORE_ID,
     ready: Boolean(keys) && Object.keys(products).length === Object.keys(TIER_CATALOG).length,
     keysBound: Boolean(keys),
+    keysChecked: {
+      merchantId: Boolean(env.PAYMENT_MERCHANT_ID),
+      privateKey: Boolean(env.PAYMENT_PRIVATE_KEY),
+      testMerchantId: Boolean(env.PAYMENT_TEST_MERCHANT_ID),
+      testPrivateKey: Boolean(env.PAYMENT_TEST_PRIVATE_KEY),
+      storeId: Boolean(env.WAFFO_STORE_ID),
+    },
     mode: keys?.mode ?? "setup",
     project: env.SHIPSITE_PROJECT_ID ?? null,
     products,
@@ -512,7 +519,14 @@ async function apiCheckout(env, request, url) {
   const tierSpec = TIER_CATALOG[planId];
   const keys = payKeys(env);
   const productId = tierSpec ? env[tierSpec.productVar] : null;
-  if (!tierSpec || !keys || !productId) return notForSale(url, "Checkout");
+  if (!tierSpec) return notForSale(url, "Checkout");
+  if (!keys || !productId) {
+    const missingVar = !keys
+      ? (env.SHIPSITE_ENVIRONMENT === "production" ? "PAYMENT_MERCHANT_ID/PAYMENT_PRIVATE_KEY" : "PAYMENT_TEST_MERCHANT_ID/PAYMENT_TEST_PRIVATE_KEY")
+      : tierSpec.productVar;
+    console.error(`checkout_skipped_keys_unbound: ${missingVar}`);
+    return notForSale(url, "Checkout");
+  }
   if (!db(env)) return json({ error: "storage_unavailable" }, 503);
   const session = await sessionFor(request, env);
   const orderId = `ord_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
@@ -529,7 +543,7 @@ async function apiCheckout(env, request, url) {
       env, keys, productId, tierId: planId, origin: url.origin, orderId,
     }));
   } catch (error) {
-    console.error(`checkout_provider_failed: ${error?.message ?? error}`);
+    console.error(`checkout_provider_failed code=${error?.message ?? error}`);
     return page(
       "Checkout is not answering",
       `<h1>Checkout is not answering</h1><p>The payment provider did not open a checkout for this order. Nothing was charged. Please try again in a moment, or <a href="/contact/">tell us</a>.</p>`,
