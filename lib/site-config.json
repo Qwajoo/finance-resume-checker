@@ -262,6 +262,17 @@
       "navLabel": "IB Resume Example",
       "lastModified": "2026-12-25",
       "canonical": "/investment-banking-resume-example/"
+    },
+    {
+      "path": "/finance-resume-keywords/",
+      "contentKey": "finance-resume-keywords",
+      "role": "guide",
+      "title": "Finance Resume Keywords: Where ATS Screening Reads Them",
+      "description": "Which finance resume keywords ATS reads, where to place them, and a checker that counts which keywords your resume actually hits before you apply.",
+      "index": true,
+      "navLabel": "Finance Resume Keywords",
+      "lastModified": "2026-12-25",
+      "canonical": "/finance-resume-keywords/"
     }
   ],
   "nav": [
@@ -284,6 +295,10 @@
     {
       "label": "IB Resume Example",
       "href": "/investment-banking-resume-example/"
+    },
+    {
+      "label": "Finance Resume Keywords",
+      "href": "/finance-resume-keywords/"
     }
   ],
   "navGroups": [],

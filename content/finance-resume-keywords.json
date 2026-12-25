@@ -1,0 +1,134 @@
+{
+  "title": "Finance Resume Keywords: Where ATS Screening Reads Them",
+  "description": "Which finance resume keywords ATS reads, where to place them, and a checker that counts which keywords your resume actually hits before you apply.",
+  "h1": "Finance Resume Keywords: Where to Put Them So ATS Reads Them",
+  "heroText": "Most finance applicants lose machine screens for two avoidable reasons: they never worked out which finance resume keywords the posting actually screens for, or they scattered them where a parser does not look. This page shows you how to pull the right keywords from a real job description, which ones belong on each desk, and exactly where in the resume they must sit — then you can paste or upload your resume into the free checker on this page and see which of those keywords it actually hits before you apply.",
+  "ctas": [
+    {
+      "label": "Check my keywords free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Investment banking resume checker",
+      "href": "/investment-banking-resume-checker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "pull-keywords",
+      "title": "How to pull keywords for finance resume use from a real job posting",
+      "body": "The keywords that decide your application are not the ones on a generic finance resume keywords list — they are the ones written into the specific posting you are answering. A machine screen is configured against that posting, so the fastest way to build your keyword set is to read the job description the way the screen does: as a list of exact terms that must reappear in your resume.",
+      "items": [
+        {
+          "title": "Extract the exact nouns",
+          "body": "Go through the posting and highlight every concrete noun a machine can match on: role names (financial analyst, investment banking analyst), deal types (M&A, leveraged buyout), document names (comparable company analysis, pitch book), and credential names (CFA, GPA where required). Copy them out verbatim, including abbreviation and spelled-out form if the posting uses both — \"DCF\" and \"discounted cash flow\" are different strings to a parser."
+        },
+        {
+          "title": "Capture the tools",
+          "body": "List every named tool: Excel, PowerPoint, Bloomberg, FactSet, Capital IQ, SQL, Python, VBA, Tableau. Tool names are single unambiguous strings, which makes them the easiest keyword class for an ATS to verify and the easiest one for you to accidentally omit. If a tool appears in the posting but you have genuinely used it, it belongs in your skills block; if you have only touched it once, it belongs nowhere, because a keyword you cannot defend in an interview costs you more than it wins."
+        },
+        {
+          "title": "Prioritize what repeats",
+          "body": "Count how many times each term appears across the posting and the requirements section. A responsibility named in the title, the summary, and three bullet points is a core screening term; a term named once in a long wishlist is a tiebreaker at most. Weight your edits accordingly: the repeated job description keywords go into your summary and your strongest bullets, the single-mention terms go into skills if you have them at all."
+        },
+        {
+          "title": "Translate responsibilities into achievements",
+          "body": "Each responsibility line in the posting describes an activity the screen expects evidence of. \"Support valuation work\" becomes a bullet about a valuation you actually built. The keyword covers the match; the quantified achievement covers the human reader who sees the resume after the machine passes it."
+        }
+      ]
+    },
+    {
+      "id": "keywords-by-desk",
+      "title": "Keywords for finance resume lists by desk",
+      "body": "The desks screen for different vocabularies, so one merged keywords for finance resume list serves none of them well. Use the list for the desk you are targeting, and pull the posting-specific terms on top of it using the method above. Financial analyst resume keywords sit under the FP&A and research lists — the analyst title spans both, and the posting tells you which side yours falls on.",
+      "items": [
+        {
+          "title": "Investment banking",
+          "body": "M&A, mergers and acquisitions, DCF, discounted cash flow, LBO, leveraged buyout, comparable company analysis, precedent transactions, valuation, financial modeling, pitch book, due diligence, sell-side, buy-side, equity capital markets, debt capital markets, Excel, PowerPoint, VBA. The deal-type terms matter most: name the transactions you worked on and their sizes."
+        },
+        {
+          "title": "Equity research",
+          "body": "Equity research, earnings models, financial modeling, valuation, comparable company analysis, industry coverage, sector, initiation of coverage, earnings calls, 10-K, 10-Q, channel checks, price target, investment thesis, Bloomberg, FactSet, Capital IQ, Excel. Research screens look for evidence you can follow a sector and build and maintain a model over time."
+        },
+        {
+          "title": "Credit",
+          "body": "Credit analysis, underwriting, covenant, leverage ratio, debt service coverage, cash flow analysis, risk rating, loan structuring, collateral, counterparty risk, credit memo, senior debt, subordinated debt, Fitch, Moody's, S&P, Excel. Credit screens reward the ratio and structuring vocabulary, because that is the daily unit of work on the desk."
+        },
+        {
+          "title": "FP&A and financial analyst",
+          "body": "Financial planning and analysis, FP&A, budgeting, forecasting, variance analysis, three-statement model, driver-based model, management reporting, KPI, month-end close, scenario analysis, Excel, pivot tables, Power BI, Tableau, SQL. These financial analyst resume keywords are operational: screens want to see planning cycles, reporting cadence and the modeling you did around them."
+        }
+      ]
+    },
+    {
+      "id": "where-keywords-belong",
+      "title": "Where keywords belong so the parser actually reads them",
+      "body": "A keyword can be perfectly chosen and still score nothing if it sits where the parser does not assign weight. Two locations do the work, and they do different jobs.",
+      "items": [
+        {
+          "title": "The skills block: exact-match terms",
+          "body": "Your skills section is where parseable exact-match strings live — tool names, methodologies, certifications. Keep it a plain list of terms written exactly as the posting writes them: \"Financial modeling (DCF, LBO, comparables) | Excel (pivot tables, macros) | PowerPoint\". No rating bars, no graphics, no synonyms — the parser matches strings, and \"advanced spreadsheet skills\" does not match \"Excel\". This is also the right home for the single-mention wishlist terms you can honestly claim."
+        },
+        {
+          "title": "The bullets: keyword next to a quantified achievement",
+          "body": "Repeated, high-priority keywords belong inside experience bullets, where each one sits next to a number — deal size, dollar figure, percentage, count. \"Built DCF and comparable company analyses for sell-side engagements totaling $450M in enterprise value\" puts the keyword in context and gives the human reader proof. A keyword stranded in isolation — a bullet like \"responsible for valuation\" or a keyword appended to an unrelated sentence — reads as filler to the recruiter and often fails the bullet-wording rule the checker grades, because there is no achievement attached."
+        },
+        {
+          "title": "The summary: the highest-priority terms, once",
+          "body": "The two or three lines at the top should name the target role and your one or two strongest screening terms with your best quantified result. The summary is the first text a parser assigns, and it is where the role-title keyword earns its match."
+        }
+      ]
+    },
+    {
+      "id": "stuffing-fails",
+      "title": "Why keyword stuffing loses points instead of winning them",
+      "body": "The old advice — repeat every keyword as many times as possible — no longer works, and on a finance resume it actively hurts. Modern ATS parsing reads context and repetition patterns, not just string counts.",
+      "items": [
+        {
+          "title": "Repetition without context is a pattern, not a signal",
+          "body": "When a term appears far more often than a genuine resume would place it, or appears in bullets that carry no achievement, the parse flags the pattern. A stuffed list can fail the same keyword-match rule it tries to game: the screen verifies that a keyword sits in a plausible statement, and a bare repetition fails that check."
+        },
+        {
+          "title": "Stuffing crowds out the structure the screen also grades",
+          "body": "A resume bent around keyword density loses the quantified bullets, clean section headings and consistent dates that the same screen parses for. You trade points you would have earned on structure for a keyword count that context-reading already discounts."
+        },
+        {
+          "title": "The fix is placement, not volume",
+          "body": "Every keyword you identified earns its place once in the right location — summary, the relevant bullets, skills — with evidence attached. If a term cannot be placed honestly with a real achievement behind it, leave it out. One well-placed mention outweighs five buried ones."
+        }
+      ]
+    },
+    {
+      "id": "checker",
+      "title": "Check which keywords your resume actually hits",
+      "body": "Everything above tells you where keywords go; the checker tells you which ones your resume currently lands. Paste your resume as text or upload the file below, choose your target desk, and the scan runs entirely in your browser — the file stays on your device and nothing is uploaded, so you can check a draft you would not yet send to anyone. Your keyword hits and every other finding appear below the tool, each naming the rule it failed and the fix.",
+      "items": [
+        {
+          "title": "The checker embedded on this page",
+          "body": "This is the same free finance resume checker that runs on the site's home page, embedded here so you can go from reading about keywords to measuring yours without leaving the page. It works at desktop width and on a phone — the input field, desk selector and scan button stay usable at 320 pixels wide, and results render below the input in both layouts."
+        },
+        {
+          "title": "Worked example: from input to checked output",
+          "body": "Take the editable finance-analyst example bullet \"Built the model for a $450M acquisition\" — vague on method, thin on keywords. Change it to \"Built DCF and comparable company analyses for a $450M acquisition\" and rescan: the keyword findings now register DCF and comparable company analysis, the bullet-wording rule stays satisfied because the number remains attached, and the score reflects the added matches. That is the loop the page teaches — edit toward the posting's exact nouns, place them next to numbers, rescan, and keep what moves the findings."
+        },
+        {
+          "title": "Reading the keyword findings",
+          "body": "The results separate keyword misses from structural findings. Work the keyword misses first, mapping each one to a posting term you verified in the steps above, then place it in skills or a quantified bullet. Any keyword you cannot place honestly is a posting term for a job you are weaker on — better to know before the screen tells you."
+        }
+      ]
+    },
+    {
+      "id": "recheck-per-application",
+      "title": "Re-check against each new posting",
+      "body": "Keyword hits are not a property of your resume — they are a property of your resume against one job description. The same resume that clears an FP&A posting can miss a credit posting's ratio vocabulary entirely, and a bank's IB posting screens for deal terms a research desk never mentions. Rerun the free check for every application, after you have tuned the bullets to that posting's terms. It takes under a minute, and it is the verification no ranking page offers: you see your own resume's hits, not a generic score. For investment banking targets specifically, run the investment banking resume checker, which applies the desk's deal and modeling vocabulary on top of the standard rules.",
+      "items": [
+        {
+          "title": "The per-application routine",
+          "body": "Pull the posting's exact nouns and repeated terms, place the priority ones in your summary and quantified bullets and the rest in skills, then scan against the desk's keyword list. Repeat per posting — the loop is short enough to run on every application in your pipeline without slowing you down."
+        }
+      ]
+    }
+  ],
+  "faq": []
+}
