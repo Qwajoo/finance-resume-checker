@@ -87,7 +87,8 @@ export default function IBResumeCheckerPage({ content, config }: NativeRouteProp
         <p className="related-pages">
           Reading is not scoring: run the investment banking resume checker on your own resume, and see{" "}
           <a href="/investment-banking-resume-example/">the full investment banking resume example</a> for every section built to pass, and{" "}
-          <a href="/finance-resume-keywords/">where finance resume keywords belong</a> so the screen reads them.
+          <a href="/finance-resume-keywords/">where finance resume keywords belong</a> so the screen reads them, and{" "}
+          <a href="/financial-analyst-resume-example/">the financial analyst resume example</a> for FP&amp;A targets.
         </p>
       </main>
       <SiteFooter config={config} />

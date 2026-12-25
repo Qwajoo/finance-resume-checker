@@ -273,6 +273,17 @@
       "navLabel": "Finance Resume Keywords",
       "lastModified": "2026-12-25",
       "canonical": "/finance-resume-keywords/"
+    },
+    {
+      "path": "/financial-analyst-resume-example/",
+      "contentKey": "financial-analyst-resume-example",
+      "role": "guide",
+      "title": "Financial Analyst Resume Example – Copy & ATS-Check It",
+      "description": "A full financial analyst resume example you can copy, with budgeting and forecasting bullets, ATS guidance and an embedded checker pre-set to the FP&A role.",
+      "index": true,
+      "navLabel": "Financial Analyst Resume Example",
+      "lastModified": "2026-12-25",
+      "canonical": "/financial-analyst-resume-example/"
     }
   ],
   "nav": [
@@ -299,6 +310,10 @@
     {
       "label": "Finance Resume Keywords",
       "href": "/finance-resume-keywords/"
+    },
+    {
+      "label": "Analyst Resume Example",
+      "href": "/financial-analyst-resume-example/"
     }
   ],
   "navGroups": [],

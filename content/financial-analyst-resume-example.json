@@ -1,0 +1,137 @@
+{
+  "title": "Financial Analyst Resume Example – Copy & ATS-Check It",
+  "description": "A full financial analyst resume example you can copy, with budgeting and forecasting bullets, ATS guidance and an embedded checker pre-set to the FP&A role.",
+  "h1": "Financial Analyst Resume Example (Copy & ATS-Check It)",
+  "heroText": "Below is a complete financial analyst resume example written for an FP&A role — budgeting, forecasting and variance analysis, not deal work. Copy it, replace the details with your own, then run it through the checker on this page: it is pre-set to the financial analyst / FP&A role, the scan runs entirely in your browser, and your score and every finding appear below the tool.",
+  "ctas": [
+    {
+      "label": "Check my resume free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Applying to investment banking instead?",
+      "href": "/investment-banking-resume-checker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "example",
+      "title": "The full financial analyst resume example",
+      "body": "This is a paste-ready financial analyst resume sample for a corporate FP&A position. It is written from scratch for the role — budget owners, forecast cycles and variance explanations — not reworded from an investment banking page. Copy the whole block, keep the headings and line structure exactly as written, and replace the placeholders with your own details.",
+      "items": [
+        {
+          "title": "Copyable resume text",
+          "body": "JORDAN AVERY\nCity, State | (555) 010-0199 | jordan.avery@email.com | linkedin.com/in/jordanavery\n\nSUMMARY\nFinancial analyst with two years of FP&A experience supporting a $40M operating budget; own the monthly close-to-forecast cycle for three business units; proficient in Excel, SQL and Power BI.\n\nEDUCATION\nB.S. Finance, State University — May 2023\nGPA 3.7 | Coursework: Corporate Finance, Managerial Accounting, Business Statistics\n\nEXPERIENCE\nFinancial Analyst, FP&A, Northwind Manufacturing — City, State | June 2023 – Present\n• Built the annual operating budget for three business units totaling $40M in spend, approved with no revisions\n• Reduced monthly forecast variance from 8% to 3% by rebuilding the driver-based model in Excel\n• Automated variance reporting in SQL and Power BI, cutting close-cycle reporting time from 3 days to 1\n• Presented monthly variance bridges to department heads, flagging $1.2M in offsetting cost overruns\n\nFinancial Analyst Intern, Halden Capital — City, State | May 2022 – August 2022\n• Prepared weekly flash forecasts for a $200M revenue base, improving accuracy against prior process\n• Reconciled actuals against plan across 15 cost centers for the quarterly business review\n\nSKILLS\nBudgeting | Driver-based forecasting | Variance analysis | Excel (pivot tables, INDEX/MATCH, macros) | SQL | Power BI | Monthly and quarterly close support"
+        },
+        {
+          "title": "Why every bullet looks like that",
+          "body": "Each bullet pairs an action with a number: a budget owned, a variance reduced, time saved, dollars flagged. Nothing on the page says \"responsible for\" or \"assisted with.\" That is not decoration — the checker's bullet-wording rule looks for exactly this, and the keyword rules look for the FP&A vocabulary the example repeats naturally in the summary, bullets and skills line: budgeting, forecasting, variance analysis, and the named tools."
+        }
+      ]
+    },
+    {
+      "id": "bullets",
+      "title": "How to write budgeting and forecasting bullets",
+      "body": "The quantified-achievements style in the example above follows a repeatable pattern. Use it to turn your own duties into bullets that survive both the machine screen and the recruiter's skim.",
+      "items": [
+        {
+          "title": "Name the thing you owned, then size it",
+          "body": "\"Built the annual operating budget\" is a duty until you attach the scope: \"Built the annual operating budget for three business units totaling $40M in spend.\" Budget size, revenue base, number of cost centers, number of business units — any of these makes the ownership concrete."
+        },
+        {
+          "title": "Show the before and after",
+          "body": "Forecast and reporting work has a natural before/after: variance percentage, forecast accuracy, days to close, hours per report. \"Reduced monthly forecast variance from 8% to 3%\" tells the reader you improved a process, not just maintained one. If you only have a before, say what it was and what you changed."
+        },
+        {
+          "title": "Say who used your output",
+          "body": "FP&A work ends in someone else's decision. \"Presented monthly variance bridges to department heads\" shows your analysis reached decision-makers. A junior financial analyst resume example that only lists models built, without who acted on them, reads like a back-office role — one bullet per role naming the audience fixes that."
+        }
+      ]
+    },
+    {
+      "id": "vs-ib",
+      "title": "How this differs from an investment banking resume",
+      "body": "A financial analyst resume and an investment banking resume are different documents that happen to share a job title word. Three differences matter most, and each one is visible when you compare this example against the investment banking resume checker's own example.",
+      "items": [
+        {
+          "title": "The numbers describe operations, not deals",
+          "body": "An IB resume counts transaction value — deal sizes, enterprise values, engagement totals. An FP&A resume counts budgets owned, forecast accuracy and cost flagged. Swapping deal bullets into this example would match the wrong keyword set: the checker scores keyword match against the role you select, and deal vocabulary does not appear in the FP&A list."
+        },
+        {
+          "title": "The skills line names tools, not technical finance processes",
+          "body": "IB resumes lead with modeling and valuation techniques. FP&A desks screen for the reporting stack — Excel at depth, plus SQL and a BI tool in most modern corporate roles. Keep the skills line a plain list of exactly the tools the job description names; no rating bars or proficiency graphics, which parsers cannot read."
+        },
+        {
+          "title": "The summary names an internal function, not a deal team",
+          "body": "An IB summary names banks, transactions and deal experience. This example's summary names the function — FP&A — the budget it supports and the cycle it owns, because the recruiter's keyword screen matches on role and function words, and the ATS needs them in the summary, not just buried in a bullet."
+        }
+      ]
+    },
+    {
+      "id": "how-ats-reads-it",
+      "title": "How an ATS reads this specific example",
+      "body": "Walk the example above through the parser's eyes, line by line. Every choice in it exists so the machine extracts clean text in the right order and assigns it to the right section.",
+      "items": [
+        {
+          "title": "Layout",
+          "body": "One page, single column, plain text — no tables, text boxes or graphics. The parser reads top to bottom and each line lands where a human would expect it."
+        },
+        {
+          "title": "Section headings",
+          "body": "SUMMARY, EDUCATION, EXPERIENCE, SKILLS — the standard headings the checker's rules grade. A creative heading like \"Where I've Added Value\" forces the parser to guess, and guessed sections score as missing."
+        },
+        {
+          "title": "Dates",
+          "body": "Every role carries a month-and-year range in one consistent format, attached directly to its employer line. That is what lets the parser compute tenure per role instead of failing the dates rule."
+        },
+        {
+          "title": "Keyword match",
+          "body": "The FP&A terms appear three times: in the summary, in the bullets and in the skills line. That repetition is deliberate — keyword screens weight the summary and skills heavily, and a term that appears only once may not register as a real competency."
+        },
+        {
+          "title": "Quantified achievements",
+          "body": "Every experience bullet carries a number, so the bullet-wording rule finds no duty-only lines. When you paste your own version in, expect this rule to produce most of your findings — it is the one most drafts fail."
+        }
+      ]
+    },
+    {
+      "id": "checker",
+      "title": "Check your edited version now",
+      "body": "The checker is embedded on this page, pre-set to the financial analyst / FP&A role. Paste your edited resume as text or upload the file — a real, editable example is already in the input, so you can run a scan immediately and see how a working resume scores. The scan runs entirely in your browser; nothing is uploaded. Your score and every finding appear below the tool, each naming the rule it failed and the fix."
+    },
+    {
+      "id": "before-copying",
+      "title": "Three changes to make before you copy this example",
+      "body": "Copy the example as a structure, never as content. These three changes turn it from a sample into your resume.",
+      "items": [
+        {
+          "title": "Replace every number with one from your own work",
+          "body": "The budget sizes, variance percentages and hours saved in this example are placeholders. A copied number you cannot explain in an interview is worse than a modest real one — swap in your own scope and results before anything else."
+        },
+        {
+          "title": "Match the keywords to the job description in front of you",
+          "body": "This example uses a common FP&A vocabulary: budgeting, driver-based forecasting, variance analysis, Excel, SQL, Power BI. Reorder your skills line and summary so the terms your target posting actually uses appear first — the keyword rules score against the role, but the recruiter's screen scores against their posting."
+        },
+        {
+          "title": "Re-run the scan after your edits",
+          "body": "Editing can break parsing: an extra column, a pasted table, a dropped date. Paste your final version back into the checker on this page and clear every finding before you submit. If you are also applying to banking roles, run those versions through the investment banking resume checker instead — same rules, different role preset and keyword list."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this financial analyst resume example suitable for a junior or entry-level applicant?",
+      "answer": "Yes — the example is deliberately a junior financial analyst resume example: one full-time FP&A role and one internship. If you have no full-time role yet, keep the structure, expand the internship to four bullets, and lead with Education above Experience."
+    },
+    {
+      "question": "Can I use this as a template for other finance roles?",
+      "answer": "The structure — one page, single column, standard headings, quantified bullets — works for any finance role. What changes is the keyword set: this financial analyst resume template carries FP&A vocabulary, so for private equity, hedge fund or quant targets, replace the summary and skills terms with that desk's vocabulary and check against the matching role."
+    },
+    {
+      "question": "Does the checker on this page cost anything or require an account?",
+      "answer": "No. The scan is free, needs no registration, and runs locally in your browser — your resume text never leaves your device."
+    }
+  ]
+}
