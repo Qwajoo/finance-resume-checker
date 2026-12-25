@@ -562,7 +562,7 @@ async function apiReturn(env, request, url) {
   if (order.status === "paid") return Response.redirect(`${url.origin}/?paid=${order.plan_id}`, 302);
   let provider;
   try {
-    provider = keys ? await findOrderByRef(keys, order.provider_order_id) : null;
+    provider = keys ? await findOrderByRef(keys, order.id) : null;
   } catch (error) {
     console.error(`return_provider_failed: ${error?.message ?? error}`);
     provider = null;

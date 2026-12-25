@@ -71,8 +71,8 @@ NEXT_PUBLIC_SITE_URL = "https://financeresumechecker.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_d07b3370-854"
 WAFFO_STORE_ID = "STO_7FXOvzb1f10whcHNhZyjxM"
-WAFFO_PRODUCT_SINGLE_POLISH = "PROD_352gFBRnLoFlol6MLC4vhj"
-WAFFO_PRODUCT_SEASON_PASS = "PROD_2ukXyxbV0Wjj39wOrngNRb"
+WAFFO_PRODUCT_SINGLE_POLISH = "PROD_5VhWJwfGKF49T7Rf2PxXPK"
+WAFFO_PRODUCT_SEASON_PASS = "PROD_5ZRq0ayzOkaBAicMvCi8ji"
 
 # This site's own D1: sessions, orders, plans, usage, shipsite_contact_messages
 # and shipsite_events. Migration 0001_init.sql creates them.
