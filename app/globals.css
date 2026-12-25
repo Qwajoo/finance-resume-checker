@@ -172,7 +172,7 @@
 .sheet-json pre { margin: 0; background: var(--surface-alt); padding: 14px; border-radius: var(--radius-tight); font-size: 0.8rem; overflow: auto; max-block-size: 22rem; }
 
 /* The closing action is a link carrying the primary button's look. */
-a.ss-primary { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); font-weight: 600; padding: 14px 28px; min-height: 48px; text-decoration: none; transition: background 160ms ease-out, transform 120ms ease-out; }
+a.ss-primary { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); font-weight: 600; padding: var(--space-3xs, 6px) 28px; min-height: var(--ss-control, 44px); text-decoration: none; transition: background 160ms ease-out, transform 120ms ease-out; }
 a.ss-primary:hover { background: var(--accent-deep); color: var(--on-accent); }
 a.ss-primary:active { background: #6E1416; transform: translateY(2px); }
 a.ss-primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
