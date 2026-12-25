@@ -409,9 +409,7 @@ async function apiRewriteGet(env, request, id) {
 async function apiWebhook(env, request) {
   const raw = await request.text();
   const verdict = await verifyWebhookSignature(env, request.headers, raw);
-  // No verified signature, no side effects — an unconfigured key is a failure,
-  // never a free pass: anything unsigned answers 400.
-  if (verdict !== "ok") return json({ error: "invalid_signature" }, 400);
+  if (verdict !== "ok") return json({ error: "invalid_signature" }, 401);
   let event;
   try {
     event = JSON.parse(raw);
@@ -420,49 +418,47 @@ async function apiWebhook(env, request) {
   }
   if (!db(env)) return json({ ok: true });
   const data = event?.data ?? {};
-  const metadata = data?.metadata ?? event?.metadata ?? {};
-  const projectId = metadata?.shipsite_project_id ?? event?.metadata?.shipsite_project_id;
+  const metadata = (data?.orderMetadata && typeof data.orderMetadata === "object" ? data.orderMetadata : null)
+    || (data?.metadata && typeof data.metadata === "object" ? data.metadata : {}) || {};
+  const projectId = metadata?.shipsite_project_id ?? data?.productMetadata?.shipsite_project_id;
   if (!projectId || projectId !== env.SHIPSITE_PROJECT_ID) return json({ ok: true });
-  const providerOrder = String(data?.id ?? event?.id ?? "");
-  // The signed delivery must name this site's own order reference
-  // (orderMerchantExternalId / metadata.order_id). If it does not, the only
-  // accepted join is a verified provider lookup by the exact provider order
-  // id — never the last pending row, and never a session id.
-  let ref = String(data?.orderMerchantExternalId ?? metadata?.order_id ?? "");
-  const keys = payKeys(env);
-  if (!ref && providerOrder && keys) {
-    try {
-      const provider = await findOrderByRef(keys, providerOrder);
-      ref = provider?.orderMerchantExternalId ?? "";
-    } catch (error) {
-      console.error(`webhook_lookup_failed: ${error?.message ?? error}`);
-    }
-  }
+  const storeId = String(event?.storeId || "");
+  if (storeId && env.WAFFO_STORE_ID && storeId !== env.WAFFO_STORE_ID) return json({ ok: true, ignored: "wrong_store" });
+  const ref = String(data?.orderMerchantExternalId ?? metadata?.order_id ?? "");
   if (!ref) return json({ ok: true, ignored: "no_order_reference" });
   const order = await db(env).prepare("SELECT id, plan_id, amount_cents, status, account_id FROM orders WHERE id = ?").bind(ref).first();
   if (!order) return json({ ok: true, ignored: "unknown_order_reference" });
   const planId = metadata?.shipsite_tier_id;
-  if (planId && planId !== order.plan_id) return json({ ok: true, ignored: "tier_mismatch" });
-  const isRefund = String(event?.type ?? "").includes("refund");
-  const total = Number(data?.priceSnapshot?.total ?? Number.NaN);
-  const decision = isRefund
-    ? { status: "refunded" }
-    : { status: "paid", paid: data?.status ? String(data.status).toLowerCase() !== "pending" : true, amountCents: Number.isFinite(total) ? Math.round(total * 100) : null, currency: data?.currency ?? "USD" };
-  // Never bind the buyer or account from the delivery itself: an email in a
-  // signed event proves nothing about who paid. Only the server-side provider
-  // retrieval (return route / verified lookup) binds those; the grant here
-  // leaves account_id and buyer_email untouched (COALESCE keeps the original).
-  await grantOrder(env, order, { ...decision, accountId: null, buyerEmail: null });
-  return json({ ok: true });
+  if (planId && String(planId).replace(/-/g, "_") !== String(order.plan_id).replace(/-/g, "_")) {
+    return json({ ok: true, ignored: "tier_mismatch" });
+  }
+  const eventType = String(event?.eventType ?? event?.type ?? "");
+  const isRefund = eventType.startsWith("refund");
+  if (!isRefund) {
+    const orderStatus = String(data?.orderStatus ?? "").toLowerCase();
+    const paidEvent = eventType === "order.completed" || (eventType.includes("payment") && eventType.includes("success"));
+    if (!paidEvent || (orderStatus && !["completed", "paid", "active"].includes(orderStatus))) {
+      return json({ ok: true, ignored: "not_paid_event" });
+    }
+  }
+  const subtotal = Number(data?.listPrice?.subtotal ?? data?.subtotal);
+  const amountCents = Number.isFinite(subtotal) ? Math.round(subtotal * 100) : null;
+  const decision = isRefund ? { status: "refunded" } : { status: "paid", paid: true, amountCents, currency: data?.currency ?? "USD" };
+  const outcome = await grantOrder(env, order, { ...decision, accountId: null, buyerEmail: null });
+  return json({ ok: true, granted: Boolean(outcome?.granted), mismatch: Boolean(outcome?.mismatch) });
 }
 
 function apiPayStatus(env) {
   const keys = payKeys(env);
-  const products = Object.entries(TIER_CATALOG)
-    .map(([id, t]) => ({ tier: id, product: env[t.productVar] ?? null }))
-    .filter((p) => p.product);
+  const products = {};
+  for (const [id, t] of Object.entries(TIER_CATALOG)) {
+    const pid = env[t.productVar];
+    if (pid) products[id.replace(/_/g, "-")] = String(pid);
+  }
   return json({
-    ready: Boolean(keys) && products.length === Object.keys(TIER_CATALOG).length,
+    provider: "waffo",
+    store: env.WAFFO_STORE_ID,
+    ready: Boolean(keys) && Object.keys(products).length === Object.keys(TIER_CATALOG).length,
     keysBound: Boolean(keys),
     mode: keys?.mode ?? "setup",
     project: env.SHIPSITE_PROJECT_ID ?? null,

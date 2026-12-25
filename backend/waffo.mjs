@@ -149,23 +149,40 @@ export async function listProducts(keys) {
  * SHA-256. Returns "ok" or "bad" only — an unconfigured or missing key is
  * "bad", so nothing unsigned is ever granted.
  */
+const FALLBACK_PROD_PUB = `-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz+xApdTIb4ua+DgZKQ54
+iBsD82ybyhGCLRETONW4Jgbb3A8DUM1LqBk6r/CmTOCHqLalTQHNigvP3R5zkDNX
+iRJz6gA4MJ/+8K0+mnEE2RISQzN+Qu65TNd6svb+INm/kMaftY4uIXr6y6kchtTJ
+dwnQhcKdAL2v7h7IFnkVelQsKxDdb2PqX8xX/qwd01iXvMcpCCaXovUwZsxH2QN5
+ZKBTseJivbhUeyJCco4fdUyxOMHe2ybCVhyvim2uxAl1nkvL5L8RCWMCAV55LLo0
+9OhmLahz/DYNu13YLVP6dvIT09ZFBYU6Owj1NxdinTynlJCFS9VYwBgmftosSE1U
+dwIDAQAB
+-----END PUBLIC KEY-----`;
+const FALLBACK_TEST_PUB = `-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxnmRY6yMMA3lVqmAU6ZG
+b1sjL/+r/z6E+ZjkXaDAKiqOhk9rpazni0bNsGXwmftTPk9jy2wn+j6JHODD/WH/
+SCnSfvKkLIjy4Hk7BuCgB174C0ydan7J+KgXLkOwgCAxxB68t2tezldwo74ZpXgn
+F49opzMvQ9prEwIAWOE+kV9iK6gx/AckSMtHIHpUesoPDkldpmFHlB2qpf1vsFTZ
+5kD6DmGl+2GIVK01aChy2lk8pLv0yUMu18v44sLkO5M44TkGPJD9qG09wrvVG2wp
+OTVCn1n5P8P+HRLcgzbUB3OlZVfdFurn6EZwtyL4ZD9kdkQ4EZE/9inKcp3c1h4
+xwIDAQAB
+-----END PUBLIC KEY-----`;
+
 export async function verifyWebhookSignature(env, headers, rawBody) {
+  const prod = env.SHIPSITE_ENVIRONMENT === "production";
   const pem =
-    (env.SHIPSITE_ENVIRONMENT === "production"
-      ? (env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY ?? env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY)
-      : (env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY ?? env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY)) ??
-    env.PAYMENT_WEBHOOK_PUBLIC_KEY ??
-    env.WAFFO_WEBHOOK_PUBLIC_KEY;
-  if (!pem) return "bad";
-  const raw = headers.get("x-waffo-signature") ?? headers.get("x-signature") ?? "";
-  const t = /(?:^|,)\s*t[=:]\s*([0-9]+)/.exec(raw)?.[1];
-  const v1 = /(?:^|,)\s*v1[=:]\s*([A-Za-z0-9+/=]+)/.exec(raw)?.[1];
-  if (!v1) return "bad";
+    (prod
+      ? (env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY || FALLBACK_PROD_PUB)
+      : (env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY || FALLBACK_TEST_PUB)) ||
+    env.PAYMENT_WEBHOOK_PUBLIC_KEY;
+  const raw = headers.get("x-waffo-signature") ?? "";
+  const t = /(?:^|,)\s*t=([0-9]+)/.exec(raw)?.[1];
+  const v1 = /(?:^|,)\s*v1=([A-Za-z0-9+/=]+)/.exec(raw)?.[1];
+  if (!pem || !t || !v1 || Math.abs(Date.now() - Number(t)) > 45 * 60 * 1000) return "bad";
   try {
     const key = await importVerifyKey(pem);
-    const payload = t ? `${t}.${rawBody}` : rawBody;
     const sig = Uint8Array.from(atob(v1), (c) => c.charCodeAt(0));
-    const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sig, enc.encode(payload));
+    const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, sig, enc.encode(`${t}.${rawBody}`));
     return ok ? "ok" : "bad";
   } catch {
     return "bad";
