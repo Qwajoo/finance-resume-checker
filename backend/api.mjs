@@ -443,6 +443,10 @@ async function apiWebhook(env, request) {
   }
   const subtotal = Number(data?.listPrice?.subtotal ?? data?.subtotal);
   const amountCents = Number.isFinite(subtotal) ? Math.round(subtotal * 100) : null;
+  // A paid grant is only made when the event carries the amount this site
+  // approved: no amount in the event means nothing verifiable, so nothing
+  // is granted.
+  if (!isRefund && amountCents == null) return json({ ok: true, ignored: "no_amount" });
   const decision = isRefund ? { status: "refunded" } : { status: "paid", paid: true, amountCents, currency: data?.currency ?? "USD" };
   const outcome = await grantOrder(env, order, { ...decision, accountId: null, buyerEmail: null });
   return json({ ok: true, granted: Boolean(outcome?.granted), mismatch: Boolean(outcome?.mismatch) });
@@ -542,7 +546,7 @@ async function apiReturn(env, request, url) {
   const ref = url.searchParams.get("order") ?? "";
   const keys = payKeys(env);
   const order = ref && db(env)
-    ? await db(env).prepare("SELECT id, plan_id, amount_cents, status, account_id FROM orders WHERE id = ?").bind(ref).first()
+    ? await db(env).prepare("SELECT id, provider_order_id, plan_id, amount_cents, status, account_id FROM orders WHERE id = ?").bind(ref).first()
     : null;
   if (!order) return page("Order not found", `<h1>Order not found</h1><p>We could not match this return link to an order. If you completed a purchase, <a href="/contact/">write to us</a> with the email you paid with.</p>`);
   if (order.status === "paid") return Response.redirect(`${url.origin}/?paid=${order.plan_id}`, 302);

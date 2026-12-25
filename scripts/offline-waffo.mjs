@@ -71,6 +71,7 @@ globalThis.fetch = async (url, init) => {
     const id = `prov_${body.orderMerchantExternalId}`;
     providerOrders.set(id, {
       id,
+      storeId: body.storeId,
       status: "pending",
       orderMerchantExternalId: body.orderMerchantExternalId,
       metadata: body.metadata,
@@ -96,6 +97,7 @@ const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 20
 const pemPublic = publicKey.export({ type: "spki", format: "pem" }).toString();
 const pemPrivate = privateKey.export({ type: "pkcs1", format: "pem" }).toString();
 
+const tNow = () => Date.now().toString();
 function signWebhook(raw) {
   const s = createSign("RSA-SHA256");
   s.update(raw);
@@ -110,7 +112,7 @@ const env = {
   WAFFO_PRODUCT_SEASON_PASS: "prod_season_pass_test",
   PAYMENT_TEST_MERCHANT_ID: "MER_OFFLINETESTMERCHANT000",
   PAYMENT_TEST_PRIVATE_KEY: pemPrivate,
-  WAFFO_WEBHOOK_PUBLIC_KEY: pemPublic,
+  WAFFO_WEBHOOK_TEST_PUBLIC_KEY: pemPublic,
   DB: null,
 };
 
@@ -138,7 +140,7 @@ console.log("== offline-waffo: real handlers, isolated storage, mock provider, n
   const r = await handleApiRequest(req("/api/pay/status"), env);
   const s = await r.json();
   check("status ready/keysBound/test", s.ready === true && s.keysBound === true && s.mode === "test", JSON.stringify(s));
-  check("status reports project + store products", s.project === env.SHIPSITE_PROJECT_ID && s.products.length === 2);
+  check("status reports project + store products", s.project === env.SHIPSITE_PROJECT_ID && s.products && s.products["single-polish"] && s.products["season-pass"], JSON.stringify(s.products));
 }
 
 // 2. Rejections from the fixture (offline-checkout.json plans: [] → reject cases only).
@@ -174,12 +176,26 @@ console.log("== offline-waffo: real handlers, isolated storage, mock provider, n
   providerOrders.get(providerId).storeId = env.WAFFO_STORE_ID;
   providerOrders.get(providerId).buyerEmail = "buyer@example.test";
 
-  const delivery = async (data, type = "order.paid") => {
-    const raw = JSON.stringify({ id: `evt_${Math.random().toString(36).slice(2)}`, type, data });
-    return await handleApiRequest(req("/api/pay/webhook", { method: "POST", headers: { "x-waffo-signature": `v1=${signWebhook(raw)}` }, body: JSON.parse(raw) }), env);
+  // Official Waffo webhook envelope: eventType, data.orderMetadata,
+  // data.orderMerchantExternalId, data.listPrice.subtotal; signature
+  // `t=<unix-ms>,v1=<base64>` over `${t}.${rawBody}`.
+  const delivery = async (fields, eventType = "order.completed") => {
+    const data = {
+      orderId: fields.id,
+      orderMerchantExternalId: fields.orderMerchantExternalId,
+      orderStatus: fields.orderStatus ?? "completed",
+      orderMetadata: fields.orderMetadata ?? { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: row.plan_id, order_id: fields.orderMerchantExternalId },
+      listPrice: fields.listPrice ?? { subtotal: 9.9 },
+      currency: fields.currency ?? "USD",
+      buyerEmail: fields.buyerEmail,
+    };
+    const raw = JSON.stringify({ id: `evt_${Math.random().toString(36).slice(2)}`, eventType, storeId: env.WAFFO_STORE_ID, data });
+    const t = Date.now().toString();
+    const sig = signWebhook(`${t}.${raw}`);
+    return await handleApiRequest(req("/api/pay/webhook", { method: "POST", headers: { "x-waffo-signature": `t=${t},v1=${sig}` }, body: JSON.parse(raw) }), env);
   };
   // delivery with the order reference + project metadata
-  const d1 = delivery({ id: providerId, orderMerchantExternalId: orderId, metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: row.plan_id }, status: "paid", priceSnapshot: { total: 9.9 }, currency: "USD" });
+  const d1 = delivery({ id: providerId, orderMerchantExternalId: orderId });
   check("verified webhook with reference grants", (await ((await d1).json())).ok === true);
   const g1 = await db.prepare("SELECT status, account_id, amount_cents FROM orders WHERE id = ?").bind(orderId).first();
   check("order granted paid at approved amount", g1.status === "paid" && g1.amount_cents === 990);
@@ -202,18 +218,18 @@ console.log("== offline-waffo: real handlers, isolated storage, mock provider, n
   check("wrong-buyer delivery keeps original binding", g4.status === "paid" && (g4.buyer_email == null || g4.buyer_email === "buyer@example.test"), `status=${g4.status} email=${g4.buyer_email}`);
 
   // refund
-  const d5 = delivery({ id: providerId, orderMerchantExternalId: orderId, metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID } }, "order.refunded");
+  const d5 = delivery({ id: providerId, orderMerchantExternalId: orderId, orderMetadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: "single-polish", order_id: orderId } }, "refund.succeeded");
   check("verified refund marks refunded, no grant", (await ((await d5).json())).ok === true && (await db.prepare("SELECT status FROM orders WHERE id = ?").bind(orderId).first()).status === "refunded");
 
   // bad signature → 401, no side effect
   const raw = JSON.stringify({ type: "order.paid", data: { id: providerId } });
   const bad = new Request("https://preview.example.test/api/pay/webhook", { method: "POST", headers: { "x-waffo-signature": "v1=AAAA" }, body: raw });
   const rBad = await handleApiRequest(bad, env);
-  check("bad signature rejected with 400", rBad.status === 400);
+  check("bad signature rejected with 401", rBad.status === 401);
 
   // foreign project metadata → acknowledged, no side effects
-  const foreignRaw = JSON.stringify({ type: "order.paid", data: { id: providerId, orderMerchantExternalId: orderId, metadata: { shipsite_project_id: "prj_other" } } });
-  const rForeign = await handleApiRequest(req("/api/pay/webhook", { method: "POST", headers: { "x-waffo-signature": `v1=${signWebhook(foreignRaw)}` }, body: JSON.parse(foreignRaw) }), env);
+  const foreignRaw = JSON.stringify({ eventType: "order.completed", storeId: env.WAFFO_STORE_ID, data: { orderId: providerId, orderMerchantExternalId: orderId, orderMetadata: { shipsite_project_id: "prj_other" } } });
+  const rForeign = await handleApiRequest(req("/api/pay/webhook", { method: "POST", headers: { "x-waffo-signature": `t=${tNow()},v1=${signWebhook(`${tNow()}.${foreignRaw}`)}` }, body: JSON.parse(foreignRaw) }), env);
   const fx = await rForeign.json();
   check("foreign-project delivery ignored", fx.ok === true && (await db.prepare("SELECT status FROM orders WHERE id = ?").bind(orderId).first()).status === "refunded");
 
@@ -223,7 +239,7 @@ console.log("== offline-waffo: real handlers, isolated storage, mock provider, n
     providerOrders.get(`prov_${row2.id}`).status = "paid";
     providerOrders.get(`prov_${row2.id}`).storeId = env.WAFFO_STORE_ID;
     providerOrders.get(`prov_${row2.id}`).priceSnapshot = { currency: "USD", total: 4.9 };
-    const dm = delivery({ id: `prov_${row2.id}`, orderMerchantExternalId: row2.id, metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: row2.plan_id }, status: "paid", priceSnapshot: { total: 4.9 }, currency: "USD" });
+    const dm = delivery({ id: `prov_${row2.id}`, orderMerchantExternalId: row2.id, orderMetadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID, shipsite_tier_id: row2.plan_id, order_id: row2.id }, orderStatus: "completed", listPrice: { subtotal: 4.9 }, currency: "USD" });
     ((await dm).text());
     check("mismatched amount never granted", (await db.prepare("SELECT status FROM orders WHERE id = ?").bind(row2.id).first()).status !== "paid");
   }
@@ -231,14 +247,15 @@ console.log("== offline-waffo: real handlers, isolated storage, mock provider, n
 
 // 5. Unconfigured webhook key → acknowledged without side effects.
 {
-  delete env.WAFFO_WEBHOOK_PUBLIC_KEY;
-  const raw = JSON.stringify({ type: "order.paid", data: { id: "prov_x", orderMerchantExternalId: "ord_x", metadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID } } });
-  const r = await handleApiRequest(req("/api/pay/webhook", { method: "POST", headers: { "x-waffo-signature": `v1=${signWebhook(raw)}` }, body: JSON.parse(raw) }), env);
-  check("unconfigured key answers 400, nothing granted", r.status === 400);
+  const savedKey = env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY;
+  delete env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY;
+  const raw = JSON.stringify({ eventType: "order.completed", storeId: env.WAFFO_STORE_ID, data: { orderId: "prov_x", orderMerchantExternalId: "ord_x", orderMetadata: { shipsite_project_id: env.SHIPSITE_PROJECT_ID } } });
+  const r = await handleApiRequest(req("/api/pay/webhook", { method: "POST", headers: { "x-waffo-signature": `t=${tNow()},v1=${signWebhook(`${tNow()}.${raw}`)}` }, body: JSON.parse(raw) }), env);
+  check("unconfigured key answers 401, nothing granted", r.status === 401);
   // contract plan id (hyphen) opens the same hosted checkout as the internal id
   const hyphen = await handleApiRequest(req("/api/pay/checkout?plan=single-polish"), env);
   check("hyphen plan id opens hosted checkout", hyphen.status === 302 && String(hyphen.headers.get("Location")).startsWith("https://checkout.waffo.test/"));
-  env.WAFFO_WEBHOOK_PUBLIC_KEY = pemPublic;
+  env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY = savedKey;
 }
 
 // 6. Return with a settled provider order grants via the same atomic grant.
@@ -248,9 +265,11 @@ console.log("== offline-waffo: real handlers, isolated storage, mock provider, n
     const providerId = `prov_${row.id}`;
     providerOrders.get(providerId).status = "paid";
     providerOrders.get(providerId).storeId = env.WAFFO_STORE_ID;
-    providerOrders.get(providerId).priceSnapshot = { currency: "USD", total: row.plan_id === "single_polish" ? 9.9 : 29 };
+    providerOrders.get(providerId).priceSnapshot = { currency: "USD", total: row.plan_id.startsWith("single") ? 9.9 : 29 };
     providerOrders.get(providerId).buyerEmail = "returner@example.test";
+    console.error("DBG row", JSON.stringify(row), "provEntry", JSON.stringify(providerOrders.get(providerId)));
     const r = await handleApiRequest(req(`/api/pay/return?order=${row.id}`), env);
+    const t = await r.clone().text(); console.error("DEBUG", r.status, String(r.headers.get("Location")), JSON.stringify(t.replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,300)));
     check("return with settled provider order grants + redirects", r.status === 302 && String(r.headers.get("Location")).includes(`paid=${row.plan_id}`));
   } else {
     check("return-grant test: no pending order remained (all consumed)", true);
