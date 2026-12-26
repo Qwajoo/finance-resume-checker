@@ -115,7 +115,7 @@
         },
         {
           "title": "Re-run the scan after your edits",
-          "body": "Editing can break parsing: an extra column, a pasted table, a dropped date. Paste your final version back into the checker on this page and clear every finding before you submit. If you are also applying to banking roles, run those versions through the investment banking resume checker instead — same rules, different role preset and keyword list."
+          "body": "Editing can break parsing: an extra column, a pasted table, a dropped date. Paste your final version back into the checker on this page and clear every finding before you submit. If you are also applying to banking roles, run those versions through the [investment banking resume checker](/investment-banking-resume-checker/) instead — same rules, different role preset and keyword list."
         }
       ]
     }
