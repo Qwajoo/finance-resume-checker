@@ -100,9 +100,15 @@ export default function RewriteTool({ t }: { t: UiStrings }) {
     href: "/api/pay/checkout?plan=single-polish",
   };
 
+  const jobIdRef = useRef<string>("");
   const run = async () => {
     const text = bullets.trim();
     if (!text || busy) return;
+    if (!jobIdRef.current) {
+      jobIdRef.current = typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    }
     setBusy(true);
     setFail(null);
     if (signedIn === false) {
@@ -114,12 +120,13 @@ export default function RewriteTool({ t }: { t: UiStrings }) {
       const response = await fetch("/api/rewrite", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ resume_text: text, industry }),
+        body: JSON.stringify({ resume_text: text, industry, job_id: jobIdRef.current }),
       });
       if (response.ok) {
         const data = await response.json();
         const list = Array.isArray(data?.rewrites) ? data.rewrites : [];
         if (!list.length) throw new Error("empty");
+        jobIdRef.current = "";
         setResult(list);
         setRemaining(typeof data?.remaining === "number" ? data.remaining : null);
         setTimeout(

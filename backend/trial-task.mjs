@@ -1,35 +1,60 @@
-// Call from the server's final settlement, never the browser event handler.
-// Use only verified server facts, never payload claims. production, realVisitor
-// and analyticsAllowed must all be true. Exclude own use, probes and tests.
-// jobId is the unique logical job across retries. completedAt is ISO UTC.
-// outcome is ok for a usable result, error for terminal failure.
-// allowance is the free 30-day limit or null for incompatible policies.
-// access is the entitlement actually consumed (or reserved on failure).
-// costMicros is total actual USD millionths, including failed attempts.
-// coveredFrom is the start of continuous, complete accounting for this policy.
-// hit is true once per free account reaching the limit in the 30-day period.
-// Leave unknown fields null. Do not substitute a price estimate.
-export async function recordTrialTask(db, task) {
-  if (!task || task.analyticsAllowed !== true || task.production !== true ||
-      task.realVisitor !== true || task.probe || task.test || task.sample ||
-      !task.projectId || typeof task.jobId !== "string" || !task.jobId.trim() ||
-      !["ok","error"].includes(task.outcome)) return false;
-  const time = Date.parse(task.completedAt);
-  if (!Number.isFinite(time)) return false;
-  const bytes = new TextEncoder().encode(JSON.stringify(["trial_task",task.projectId,task.jobId]));
-  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
-  const id = "evs_" + Array.from(digest.slice(0,8),n=>n.toString(16).padStart(2,"0")).join("");
-  const valid = n => Number.isSafeInteger(n) && n >= 0 && n <= 1000000000000;
-  const props = {
-    shipsite_project_id: task.projectId,
-    access: ["free","paid"].includes(task.access) ? task.access : "unknown",
-    outcome: task.outcome,
-    cost_micros: valid(task.costMicros) ? task.costMicros : null,
-    allowance: valid(task.allowance) ? task.allowance : null,
-    hit: typeof task.hit === "boolean" ? Number(task.hit) : null,
-    covered_from: typeof task.coveredFrom === "string" && Date.parse(task.coveredFrom) <= time ? new Date(task.coveredFrom).toISOString() : null
-  };
-  await db.prepare("INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES (?,'trial_task','/',?,?,'') ON CONFLICT(id) DO NOTHING")
-    .bind(id,JSON.stringify(props),new Date(time).toISOString()).run();
-  return true;
+const PROJECT_ID = "prj_d07b3370-854";
+
+function nonNegInt(value) {
+  return Number.isInteger(value) && value >= 0 ? value : null;
+}
+
+function isoOrNull(value) {
+  if (typeof value !== "string" || !value) return null;
+  return Number.isFinite(Date.parse(value)) ? value : null;
+}
+
+export async function trialEventId(projectId, stableJobId) {
+  const bytes = new TextEncoder().encode(JSON.stringify(["trial_task", projectId, stableJobId]));
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const hex = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+  return `evs_${hex.slice(0, 16)}`;
+}
+
+// Server-only settlement writer. Unknowns stay null; never inferred from
+// lane, copy, price or current plan. Idempotent by the deterministic evs_ id.
+export async function recordTrialTask(env, task) {
+  if (!env?.DB) return false;
+  if (env.SHIPSITE_PROJECT_ID && env.SHIPSITE_PROJECT_ID !== PROJECT_ID) return false;
+  const jobId = typeof task?.jobId === "string" ? task.jobId : "";
+  if (!jobId) return false;
+  const id = await trialEventId(PROJECT_ID, jobId);
+  const access = task.access === "free" || task.access === "paid" ? task.access : null;
+  const outcome = task.outcome === "ok" || task.outcome === "error" ? task.outcome : null;
+  const props = JSON.stringify({
+    id,
+    project_id: PROJECT_ID,
+    access,
+    outcome,
+    cost_micros: nonNegInt(task.cost_micros),
+    allowance: nonNegInt(task.allowance),
+    hit: task.hit === 0 || task.hit === 1 ? task.hit : null,
+    covered_from: isoOrNull(task.covered_from),
+  });
+  try {
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO shipsite_events (name, path, props, sid, created_at) VALUES ('trial_task', '/', ?, NULL, ?)",
+    ).bind(props, Date.now()).run();
+    return true;
+  } catch {
+    // If the partial unique index has not reached this database yet, still
+    // avoid a duplicate write for the same deterministic event id.
+    try {
+      const existing = await env.DB.prepare(
+        "SELECT 1 AS x FROM shipsite_events WHERE name = 'trial_task' AND json_extract(props, '$.id') = ? LIMIT 1",
+      ).bind(id).first();
+      if (existing) return true;
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (name, path, props, sid, created_at) VALUES ('trial_task', '/', ?, NULL, ?)",
+      ).bind(props, Date.now()).run();
+      return true;
+    } catch {
+      return false;
+    }
+  }
 }

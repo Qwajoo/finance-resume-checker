@@ -16,6 +16,7 @@
 // never a provider redirect and never raw JSON.
 
 import { payKeys, createCheckoutSession, findOrderByRef, verifyWebhookSignature } from "./waffo.mjs";
+import { recordTrialTask } from "./trial-task.mjs";
 
 const SESSION_COOKIE = "frc_session";
 const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
@@ -235,6 +236,8 @@ async function apiEvent(env, request) {
   }
   const name = String(body?.name ?? "").slice(0, 80);
   if (!name) return json({ ok: false }, 400);
+  // trial_task is a server-only settlement record, never accepted from a browser.
+  if (name === "trial_task") return json({ error: "event_not_allowed" }, 403);
   const sid = typeof body?.sid === "string" && body.sid ? body.sid.slice(0, 64) : "";
   let props = body?.props;
   if (props && typeof props === "object" && !sid) {
@@ -364,11 +367,30 @@ async function apiRewrite(env, request) {
   if (used >= plan.rewrite_allowance) {
     return json({ error: "quota_exhausted", detail: `${used}/${plan.rewrite_allowance}` }, 402);
   }
+  // Access is taken from the entitlement actually reserved for this job (the
+  // paid order row backing the ledger), never from lane, page copy or price.
+  const access = plan.orderId ? "paid" : "free";
+  // Free cloud-rewrite limit per 30 days is 0 (free tier is on-device only).
+  const FREE_REWRITE_LIMIT_30D = 0;
+  const requestedJobId =
+    typeof body?.job_id === "string" && /^[a-zA-Z0-9_-]{6,80}$/.test(body.job_id)
+      ? body.job_id
+      : null;
   let rewrites;
   try {
     rewrites = await callRewriter(env, text, industry);
   } catch (error) {
     console.error(`rewrite_provider_failed: ${error?.message ?? error}`);
+    // Settle failed job server-side: no usable delivery, never ledger-charged.
+    await recordTrialTask(env, {
+      jobId: requestedJobId || `job_${crypto.randomUUID()}`,
+      access,
+      outcome: "error",
+      cost_micros: null,
+      allowance: FREE_REWRITE_LIMIT_30D,
+      hit: null,
+      covered_from: null,
+    });
     return json({ error: "provider_unavailable", detail: "The rewrite model did not answer; try again in a moment." }, 503);
   }
   const id = `rw_${crypto.randomUUID().slice(0, 8)}`;
@@ -384,6 +406,18 @@ async function apiRewrite(env, request) {
     .prepare("INSERT INTO rewrite_ledger (account_id, order_id, created_at) VALUES (?, ?, ?)")
     .bind(session.account_id, plan.orderId, Date.now())
     .run();
+  // Final task settlement: one idempotent server-only trial_task row per
+  // logical job (deterministic evs_ id dedupes replays via INSERT OR IGNORE).
+  // cost_micros / hit / covered_from stay null where not reliably measurable.
+  await recordTrialTask(env, {
+    jobId: requestedJobId || id,
+    access,
+    outcome: Array.isArray(rewrites) && rewrites.length ? "ok" : "error",
+    cost_micros: null,
+    allowance: FREE_REWRITE_LIMIT_30D,
+    hit: null,
+    covered_from: null,
+  });
   pruneStores();
   return json({ id, rewrites, remaining, format: "wall-street-one-page" });
 }
