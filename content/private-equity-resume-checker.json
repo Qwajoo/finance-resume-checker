@@ -1,0 +1,104 @@
+{
+  "title": "Private Equity Resume Checker – Free ATS & Keyword Score",
+  "description": "Check your private equity resume free for ATS formatting, deal experience, quantified bullets and finance keywords. Get a score and fixes without uploading your file.",
+  "h1": "Private Equity Resume Checker",
+  "heroText": "Check your private equity resume for ATS readability, deal-focused wording and quantified outcomes. Upload a PDF or DOCX to get a 0–100 score and findings against 12 published rules, with a suggested fix for each.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Private equity resume checker",
+      "body": "The interactive core above is the site's finance resume checker, presented with private equity guidance as context rather than a separate PE-specific scoring engine. It is free, needs no account, and runs on your device: your PDF or DOCX file is never uploaded. Upload your resume to receive a 0–100 score, rule-by-rule findings and suggested fixes. The general [finance resume checker](/) publishes the full scoring methodology.",
+      "items": [
+        {
+          "title": "Illustrative sample finding",
+          "body": "Finding: a bullet says “Supported diligence on a consumer transaction” but does not explain your contribution or result. Suggested fix: name the diligence workstream you owned, connect it to the transaction stage, and state a defensible outcome. This sample shows the kind of PE-specific interpretation to apply alongside the checker's real rule findings; it is not a score generated for a real candidate."
+        }
+      ]
+    },
+    {
+      "id": "pe-screening",
+      "title": "What PE recruiters and ATS screening look for",
+      "body": "Private equity recruiting combines machine parsing with a fast, skeptical human read. A clean file helps the software extract your experience; specific transactions and credible evidence help a recruiter understand what you actually did. Investment banking experience can support a PE application, but the emphasis shifts from pitching and process volume toward ownership of diligence, investment judgment and work with companies after closing. For the banking emphasis itself, use the [investment banking resume checker](/investment-banking-resume-checker/), which applies its own industry context to the same underlying checker.",
+      "items": [
+        {
+          "title": "Specific transaction experience",
+          "body": "Name the transaction type, your role and the relevant stage where you can do so without breaching confidentiality. Recruiters should be able to distinguish sourcing, diligence and execution from general deal exposure."
+        },
+        {
+          "title": "Sourcing and execution responsibilities",
+          "body": "Separate what you originated or evaluated from what you supported in a live process. Identify responsibilities such as screening targets, building materials for investment discussions, coordinating diligence workstreams or responding to buyer questions."
+        },
+        {
+          "title": "Quantified, defensible outcomes",
+          "body": "Use figures that demonstrate scale, scope or impact rather than adding numbers decoratively. A deal value, portfolio metric or analysis result works only when it is accurate and meaningful; never disclose confidential information to make a bullet look stronger."
+        },
+        {
+          "title": "Parseable structure and clean dates",
+          "body": "Use standard headings such as Experience, Education and Skills, consistent date formatting, and a readable single-column layout. A one-page resume is the conventional PE format for early-career candidates. Choose a parseable PDF or DOCX without text boxes, graphics or column layouts that scramble reading order. If your current layout is the problem, start from the [finance resume template](/finance-resume-template/)."
+        }
+      ]
+    },
+    {
+      "id": "industry-lexicon",
+      "title": "Private equity resume keywords and lexicon",
+      "body": "Resume keyword match means aligning the truthful language of your resume with the terminology in a job description so both an ATS and a recruiter can recognize relevant experience. Use a term because you genuinely performed the work, not because repeating it appears to raise a score. Natural placement inside a specific bullet is stronger than a long list of keywords, and a keyword match does not override weak formatting or vague claims. The broader [finance resume keywords guide](/finance-resume-keywords/) explains placement and matching in more detail.",
+      "items": [
+        {
+          "title": "Origination and diligence",
+          "body": "Deal sourcing, proprietary origination, target screening and due diligence belong near work you can describe concretely. Distinguish commercial, financial, legal or operational diligence according to your real contribution rather than listing every category."
+        },
+        {
+          "title": "Valuation and investment analysis",
+          "body": "Valuation, financial modeling, LBO analysis and scenario or sensitivity analysis fit when you built, reviewed or defended that work. Explain what the analysis informed, such as an entry assumption, valuation range or investment committee discussion."
+        },
+        {
+          "title": "Materials, execution and portfolio work",
+          "body": "Investment memos and transaction execution describe deliverables and process ownership. Portfolio companies, value creation and operational initiatives fit post-investment responsibilities. Include deal size when you can state it accurately, and IRR or MOIC only where those returns are genuinely relevant, attributable to the investment context and safe to disclose."
+        }
+      ]
+    },
+    {
+      "id": "bullet-examples",
+      "title": "Before and after: PE bullet patterns",
+      "body": "These examples are illustrative patterns, not real candidates or verified transactions. Replace every bracketed placeholder with your own substantiated detail, omit anything you cannot verify, and remove confidential information.",
+      "items": [
+        {
+          "title": "Sourcing",
+          "body": "Before: Helped source investment opportunities in the industrial sector. After: Screened [number of targets] industrial targets using [screening criteria], prioritized [specific thesis] and prepared initial assessments for [investment team or deal lead]."
+        },
+        {
+          "title": "Due diligence",
+          "body": "Before: Participated in due diligence for a portfolio acquisition. After: Led [workstream] analysis for a [sector] target, reconciled [data set or performance metric] with management reporting and flagged [specific risk] for the diligence team."
+        },
+        {
+          "title": "Valuation",
+          "body": "Before: Built valuation and LBO models. After: Built an LBO model for a [sector] acquisition with [deal value] enterprise value, testing [key assumption] sensitivities and returns scenarios for [investment committee or deal team]."
+        },
+        {
+          "title": "Execution",
+          "body": "Before: Assisted with transaction execution and prepared investment materials. After: Coordinated [workstream or adviser] inputs through confirmatory diligence, drafted sections of the investment memo and updated the valuation analysis for a [deal value] transaction, with returns assessed against [multiple] entry and exit assumptions."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "Check your revised PE resume",
+      "body": "After replacing generic duties with truthful deal-specific evidence and checking your layout, run the revised file through the checker on this page and work through its findings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I tailor my private equity resume to each job description?",
+      "answer": "Yes, within the bounds of what you actually did. Prioritize the responsibilities a role emphasizes, such as origination for a sourcing-heavy position or diligence and modeling for a generalist role, and use the employer's terminology where it accurately describes your experience. Keep the underlying facts and your contribution consistent across applications."
+    },
+    {
+      "question": "How do I describe confidential deals without naming the company?",
+      "answer": "Use a non-identifying descriptor such as the sector, business model, geography or transaction type, then explain your own work in detail. State only figures you are permitted to disclose; when size or returns cannot be shared, quantify team scope, analysis coverage or deliverables instead."
+    },
+    {
+      "question": "Does private equity recruiting value the same bullets as investment banking recruiting?",
+      "answer": "There is overlap because both value transaction exposure, modeling and precise execution, but PE applications often benefit from clearer evidence of investment judgment, diligence ownership and post-investment work. Banking bullets can still be relevant: rewrite them to show what you evaluated, recommended or owned rather than merely removing banking terminology."
+    }
+  ]
+}

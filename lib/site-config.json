@@ -284,6 +284,17 @@
       "navLabel": "Financial Analyst Resume Example",
       "lastModified": "2026-12-25",
       "canonical": "/financial-analyst-resume-example/"
+    },
+    {
+      "path": "/private-equity-resume-checker/",
+      "contentKey": "private-equity-resume-checker",
+      "role": "tool_variant",
+      "title": "Private Equity Resume Checker – Free ATS & Keyword Score",
+      "description": "Check your private equity resume free for ATS formatting, deal experience, quantified bullets and finance keywords. Get a score and fixes without uploading your file.",
+      "index": true,
+      "navLabel": "PE Resume Checker",
+      "lastModified": "2026-12-27",
+      "canonical": "/private-equity-resume-checker/"
     }
   ],
   "nav": [
@@ -298,6 +309,10 @@
     {
       "label": "Investment Banking",
       "href": "/investment-banking-resume-checker/"
+    },
+    {
+      "href": "/private-equity-resume-checker/",
+      "label": "PE Resume Checker"
     },
     {
       "label": "Resume template",
@@ -1608,6 +1623,10 @@
         {
           "label": "Investment Banking Checker",
           "href": "/investment-banking-resume-checker/"
+        },
+        {
+          "href": "/private-equity-resume-checker/",
+          "label": "PE Resume Checker"
         },
         {
           "label": "Pricing",

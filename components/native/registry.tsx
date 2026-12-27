@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import IBResumeCheckerPage from "./IBResumeCheckerPage";
+import PEResumeCheckerPage from "./PEResumeCheckerPage";
 import FinanceResumeTemplatePage from "./FinanceResumeTemplatePage";
 import IBResumeExamplePage from "./IBResumeExamplePage";
 import ContactPage from "./ContactPage";
@@ -30,6 +31,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/investment-banking-resume-checker/": IBResumeCheckerPage,
+  "/private-equity-resume-checker/": PEResumeCheckerPage,
   "/finance-resume-template/": FinanceResumeTemplatePage,
   "/investment-banking-resume-example/": IBResumeExamplePage,
   "/contact/": ContactPage,

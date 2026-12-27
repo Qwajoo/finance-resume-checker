@@ -43,6 +43,12 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
   return (
     <Section key={section.id} id={section.id} title={section.title}>
       {paragraphs(section.body)}
+      {section.id === "verify" ? (
+        <p className="related-pages">
+          Applying to private equity? Pair this template with the{" "}
+          <a href="/private-equity-resume-checker/">private equity resume checker</a>.
+        </p>
+      ) : null}
       {section.id === "verify" ? <ResumeScanTool t={t} /> : null}
       {section.items?.length ? (        section.id === "template" ? (
           <div className="ss-points">

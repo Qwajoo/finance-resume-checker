@@ -66,6 +66,12 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
           items={section.items.map((item) => ({ title: item.title, text: item.body, key: item.title }))}
         />
       ) : null}
+      {section.id === "industry-lexicon" ? (
+        <p className="related-pages">
+          Applying to private equity roles too? Run the same scan with the{" "}
+          <a href="/private-equity-resume-checker/">private equity resume checker</a>.
+        </p>
+      ) : null}
     </Section>
   );
 }

@@ -41,6 +41,12 @@ function renderSection(section: PageSection, t: UiStrings): ReactNode {
   return (
     <Section key={section.id} id={section.id} title={section.title}>
       {paragraphNodes(section.body)}
+      {section.id === "checker" ? (
+        <p className="related-pages">
+          Targeting private equity instead? Check your resume with the{" "}
+          <a href="/private-equity-resume-checker/">private equity resume checker</a>.
+        </p>
+      ) : null}
       {section.id === "checker" ? <ResumeScanTool t={t} /> : null}
       {section.items?.length ? (
         <Points
