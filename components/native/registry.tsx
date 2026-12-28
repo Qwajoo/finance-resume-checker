@@ -16,6 +16,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import FinanceResumeKeywordsPage from "./FinanceResumeKeywordsPage";
+import IBCoverLetterPage from "./IBCoverLetterPage";
 import FinancialAnalystResumeExamplePage from "./FinancialAnalystResumeExamplePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -41,6 +42,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/finance-resume-keywords/": FinanceResumeKeywordsPage,
+  "/investment-banking-cover-letter/": IBCoverLetterPage,
   "/financial-analyst-resume-example/": FinancialAnalystResumeExamplePage,
 };
 

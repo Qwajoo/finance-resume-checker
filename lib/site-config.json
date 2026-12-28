@@ -295,6 +295,17 @@
       "navLabel": "PE Resume Checker",
       "lastModified": "2026-12-27",
       "canonical": "/private-equity-resume-checker/"
+    },
+    {
+      "path": "/investment-banking-cover-letter/",
+      "contentKey": "investment-banking-cover-letter",
+      "role": "guide",
+      "title": "Investment Banking Cover Letter: Structure & Examples",
+      "description": "Learn how an investment banking cover letter pairs with your resume, structure why bank, why group and why you, and run a free ATS resume check.",
+      "index": true,
+      "navLabel": "IB cover letter",
+      "lastModified": "2026-12-28",
+      "canonical": "/investment-banking-cover-letter/"
     }
   ],
   "nav": [
@@ -329,6 +340,10 @@
     {
       "label": "Analyst Resume Example",
       "href": "/financial-analyst-resume-example/"
+    },
+    {
+      "label": "IB cover letter",
+      "href": "/investment-banking-cover-letter/"
     }
   ],
   "navGroups": [],
@@ -1631,6 +1646,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "IB Cover Letter Guide",
+          "href": "/investment-banking-cover-letter/"
         }
       ]
     },

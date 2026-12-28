@@ -42,10 +42,16 @@ function renderSection(section: PageSection, t: UiStrings): ReactNode {
     <Section key={section.id} id={section.id} title={section.title}>
       {paragraphNodes(section.body)}
       {section.id === "checker" ? (
-        <p className="related-pages">
-          Targeting private equity instead? Check your resume with the{" "}
-          <a href="/private-equity-resume-checker/">private equity resume checker</a>.
-        </p>
+        <>
+          <p className="related-pages">
+            Targeting private equity instead? Check your resume with the{" "}
+            <a href="/private-equity-resume-checker/">private equity resume checker</a>.
+          </p>
+          <p className="related-pages">
+            Also writing the letter? Read{" "}
+            <a href="/investment-banking-cover-letter/">how an investment banking cover letter pairs with your resume</a>.
+          </p>
+        </>
       ) : null}
       {section.id === "checker" ? <ResumeScanTool t={t} /> : null}
       {section.items?.length ? (

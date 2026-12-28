@@ -101,6 +101,10 @@ export default function IBResumeExamplePage({ content, config }: NativeRouteProp
           ) : null}
         </header>
         {content.sections.map((section) => renderSection(section, t))}
+        <p className="related-pages">
+          Pair your resume with a letter: read{" "}
+          <a href="/investment-banking-cover-letter/">how an investment banking cover letter pairs with your resume</a>.
+        </p>
         {content.faq?.length ? (
           <Section id="faq" title="Questions about this example">
             <Faq
