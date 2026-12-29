@@ -293,6 +293,51 @@ async function apiContact(env, request) {
 
 // Aggregate analytics: the kit posts {name, path, props, sid}; aggregate
 // rows (empty sid) keep no identifier of any kind.
+const SERVER_ONLY_EVENTS = new Set(["trial_task", "checkout_started", "checkout_error", "checkout_completed", "purchase", "refund", "paid_task"]);
+
+async function sha256Base64Url(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(value)));
+  const bytes = new Uint8Array(digest);
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function eventVersionProp(env, request) {
+  const version = env.SHIPSITE_EVENT_VERSION || "";
+  const props = {};
+  if (version) props.site_version_id = String(version).slice(0, 64);
+  if (request?.headers?.get("x-shipsite-probe")) props.probe = 1;
+  return props;
+}
+
+async function writeServerEvent(env, request, name, props, eventId) {
+  if (!db(env)) return;
+  const id = eventId || `evs_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  try {
+    await db(env)
+      .prepare("INSERT INTO shipsite_events (name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(name, "/", JSON.stringify({ ...props, id }), null, Date.now())
+      .run();
+  } catch (error) {
+    console.warn(`server_event_write_failed ${name}`, String(error?.message ?? error).slice(0, 120));
+  }
+}
+
+function attributionProps(url) {
+  const props = {};
+  const pattern = /^[a-z0-9][a-z0-9_.-]{0,39}$/;
+  for (const key of ["variant", "offer"]) {
+    const value = url.searchParams.get(key) || "";
+    if (pattern.test(value)) props[key] = value;
+  }
+  const sfr = url.searchParams.get("sfr") || "";
+  if (/^[0-9a-f]{16}$/.test(sfr)) props.ref = sfr;
+  const moment = url.searchParams.get("moment") || "";
+  if (["result", "limit", "export", "paywall", "pricing"].includes(moment)) props.moment = moment;
+  return props;
+}
+
 async function apiEvent(env, request) {
   if (!db(env)) return json({ ok: true });
   let body;
@@ -302,17 +347,19 @@ async function apiEvent(env, request) {
     return json({ ok: false }, 400);
   }
   const name = String(body?.name ?? "").slice(0, 80);
-  if (!name) return json({ ok: false }, 400);
-  // trial_task is a server-only settlement record, never accepted from a browser.
-  if (name === "trial_task") return json({ error: "event_not_allowed" }, 403);
+  if (!name || !/^[a-z][a-z0-9_]{1,47}$/.test(name)) return json({ ok: false }, 400);
+  // Server-written funnel and settlement events are never accepted from a browser.
+  if (SERVER_ONLY_EVENTS.has(name)) return json({ ok: false, error: "server_only_event" }, 400);
   const sid = typeof body?.sid === "string" && body.sid ? body.sid.slice(0, 64) : "";
   let props = body?.props;
   if (props && typeof props === "object" && !sid) {
     props = Object.fromEntries(Object.entries(props).filter(([key]) => !AGGREGATE_STRIP.includes(key)));
   }
+  let encoded = props ? JSON.stringify(props) : null;
+  if (encoded && encoded.length > 4096) return json({ ok: false }, 400);
   await db(env)
     .prepare("INSERT INTO shipsite_events (name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(name, String(body?.path ?? "").slice(0, 300), props ? JSON.stringify(props) : null, sid || null, Date.now())
+    .bind(name, String(body?.path ?? "").slice(0, 300), encoded, sid || null, Date.now())
     .run();
   return json({ ok: true });
 }
@@ -648,11 +695,16 @@ function apiPayStatus(env) {
 // the approved amount matches exactly; refunded orders are marked refunded
 // and never granted.
 async function grantOrder(env, order, decision) {
+  const isTestMode = payKeys(env)?.mode === "test";
   if (decision.status === "refunded") {
-    await db(env)
+    const refundResult = await db(env)
       .prepare("UPDATE orders SET status = 'refunded', updated_at = ? WHERE id = ? AND status != 'refunded'")
       .bind(Date.now(), order.id)
       .run();
+    if (refundResult.meta.changes > 0) {
+      const digest = await sha256Base64Url(order.id);
+      await writeServerEvent(env, null, "refund", { plan_id: order.plan_id, order_id: digest, amount_usd: order.amount_cents / 100, provider: "waffo", ...(isTestMode ? { test: true } : {}) });
+    }
     return { granted: false, refunded: true };
   }
   if (decision.amountCents != null && decision.amountCents !== order.amount_cents) {
@@ -668,7 +720,14 @@ async function grantOrder(env, order, decision) {
     )
     .bind(decision.accountId ?? null, decision.buyerEmail ?? null, decision.currency ?? null, expiresAt, Date.now(), order.id)
     .run();
-  return { granted: result.meta.changes > 0, mismatch: false };
+  const granted = result.meta.changes > 0;
+  if (granted) {
+    const digest = await sha256Base64Url(order.id);
+    const props = { plan: order.plan_id, plan_id: order.plan_id, order_id: digest, amount_usd: order.amount_cents / 100, currency: order.currency || "USD", provider: "waffo", ...(isTestMode ? { test: true } : {}), ...(env.SHIPSITE_EVENT_VERSION ? { site_version_id: String(env.SHIPSITE_EVENT_VERSION).slice(0, 64) } : {}) };
+    await writeServerEvent(env, null, "checkout_completed", { ...props });
+    await writeServerEvent(env, null, "purchase", props);
+  }
+  return { granted, mismatch: false };
 }
 
 function providerOrderDecision(provider, order) {
@@ -684,19 +743,30 @@ function providerOrderDecision(provider, order) {
 async function apiCheckout(env, request, url) {
   // The pricing contract's tier ids are hyphenated ("single-polish"); the
   // catalog keys stay canonical ("single_polish"). Accept both spellings.
-  const planId = (url.searchParams.get("plan") ?? "").replace(/-/g, "_");
+  const rawPlan = url.searchParams.get("plan") ?? "";
+  const planId = rawPlan.replace(/-/g, "_");
   const tierSpec = TIER_CATALOG[planId];
   const keys = payKeys(env);
   const productId = tierSpec ? env[tierSpec.productVar] : null;
-  if (!tierSpec) return notForSale(url, "Checkout");
+  const isTestCheckout = (keys?.mode ?? (env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test")) === "test";
+  const eventBase = { ...eventVersionProp(env, request), ...(isTestCheckout ? { test: true } : {}), ...attributionProps(url) };
+  const errorReason = (code) => (/timeout|timed.?out|abort|network|fetch failed/i.test(String(code)) ? "timeout_or_network" : "other");
+  if (!tierSpec || !/^[a-z0-9][a-z0-9_-]{0,39}$/.test(planId)) {
+    await writeServerEvent(env, request, "checkout_error", { ...eventBase, reason: "invalid_plan" });
+    return notForSale(url, "Checkout");
+  }
   if (!keys || !productId) {
     const missingVar = !keys
       ? (env.SHIPSITE_ENVIRONMENT === "production" ? "PAYMENT_MERCHANT_ID/PAYMENT_PRIVATE_KEY" : "PAYMENT_TEST_MERCHANT_ID/PAYMENT_TEST_PRIVATE_KEY")
       : tierSpec.productVar;
     console.error(`checkout_skipped_keys_unbound: ${missingVar}`);
+    await writeServerEvent(env, request, "checkout_error", { ...eventBase, reason: "other" });
     return notForSale(url, "Checkout");
   }
-  if (!db(env)) return json({ error: "storage_unavailable" }, 503);
+  if (!db(env)) {
+    await writeServerEvent(env, request, "checkout_error", { ...eventBase, reason: "other" });
+    return json({ error: "storage_unavailable" }, 503);
+  }
   const session = await sessionFor(request, env);
   const orderId = `ord_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
   await db(env)
@@ -707,17 +777,31 @@ async function apiCheckout(env, request, url) {
     .bind(orderId, orderId, session?.account_id ?? null, planId, tierSpec.amountCents, Date.now(), Date.now())
     .run();
   let checkoutUrl;
+  let sessionId;
   try {
-    ({ checkoutUrl } = await createCheckoutSession({
+    ({ checkoutUrl, sessionId } = await createCheckoutSession({
       env, keys, productId, tierId: planId, origin: url.origin, orderId,
     }));
+    if (!checkoutUrl) throw new Error("waffo_no_checkout_url");
   } catch (error) {
     console.error(`checkout_provider_failed code=${error?.message ?? error}`);
+    await writeServerEvent(env, request, "checkout_error", { ...eventBase, plan_id: planId, reason: errorReason(error?.message ?? error) });
     return page(
       "Checkout is not answering",
       `<h1>Checkout is not answering</h1><p>The payment provider did not open a checkout for this order. Nothing was charged. Please try again in a moment, or <a href="/contact/">tell us</a>.</p>`,
+      502,
     );
   }
+  const checkoutDigest = await sha256Base64Url(sessionId || checkoutUrl);
+  const orderDigest = await sha256Base64Url(orderId);
+  await writeServerEvent(env, request, "checkout_started", {
+    ...eventBase,
+    plan_id: planId,
+    offer_id: planId,
+    order_id: checkoutDigest || orderDigest,
+    provider: "waffo",
+    ...(keys.mode === "test" ? { test: true } : {}),
+  });
   return new Response(null, { status: 302, headers: { Location: checkoutUrl } });
 }
 

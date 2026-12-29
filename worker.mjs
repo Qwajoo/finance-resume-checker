@@ -257,16 +257,17 @@ export default {
       "/investment-banking": "/investment-banking-resume-checker/",
       "/investment-banking-resume": "/investment-banking-resume-example/",
       "/finance-resume": "/finance-resume-template/",
-      "/finance-resume-keywords": "/finance-resume-keywords/",
       "/financial-analyst-resume": "/financial-analyst-resume-example/",
       "/private-equity-resume": "/private-equity-resume-checker/",
-      "/investment-banking-cover-letter": "/investment-banking-cover-letter/",
     };
     const target = legacyRedirects[rawPath.toLowerCase()];
     if (target) {
       const dest = new URL(target, request.url);
-      dest.search = new URL(request.url).search;
-      return Response.redirect(dest.toString(), 301);
+      const targetPath = dest.pathname.replace(/\/+$/, "") || "/";
+      if (targetPath.toLowerCase() !== rawPath.toLowerCase()) {
+        dest.search = new URL(request.url).search;
+        return Response.redirect(dest.toString(), 301);
+      }
     }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
