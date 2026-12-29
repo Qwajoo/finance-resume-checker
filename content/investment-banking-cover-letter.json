@@ -1,8 +1,8 @@
 {
-  "title": "Investment Banking Cover Letter: Structure & Examples",
-  "description": "Learn how an investment banking cover letter pairs with your resume, structure why bank, why group and why you, and run a free ATS resume check.",
-  "h1": "Investment Banking Cover Letter: How It Pairs With Your Resume",
-  "heroText": "An investment banking cover letter does the job your resume cannot: it explains why you want this bank, this group and this role, and connects your experience into a short, credible argument. It should complement your resume rather than repeat it. Before you tailor the letter, run your resume through the investment banking resume checker so the evidence you both draw on is accurate, consistent and ready to submit.",
+  "title": "Investment Banking Cover Letter: Motivation & Judgment Guide",
+  "description": "Write an investment banking cover letter that supplies motivation and judgment while your resume delivers quantified evidence, with a 4-paragraph structure and M&A example.",
+  "h1": "Investment Banking Cover Letter: Show Motivation and Judgment",
+  "heroText": "An investment banking cover letter and a resume do different jobs: the letter supplies motivation and judgment — why this bank, why this group, and why you — while the resume supplies quantified evidence of what you have already delivered. Build the argument in four paragraphs, learn from an M&A before-and-after example, then verify your companion investment banking resume with a browser-local check before you submit.",
   "ctas": [
     {
       "label": "Check my IB resume free",
@@ -16,88 +16,117 @@
   ],
   "sections": [
     {
-      "id": "what-the-letter-adds",
-      "title": "What an investment banking cover letter adds beyond the resume",
-      "body": "Your resume shows what you did; the letter explains why that experience leads to the job you are applying for. It gives you room for three things a bullet list handles poorly: motivation, bank- and group-specific context, and a concise narrative connecting your background to the work. That matters when you are moving from a general finance internship into a specific coverage or product group, or when your most relevant experience is scattered across several roles. Treat the letter as part of the application, though, not as a guaranteed audience. Banks and application portals differ on whether a letter is required, optional or read at all. Follow the posting and portal instructions first. If the field is optional and you have a genuinely specific letter to send, submit it; if you are only repeating your resume or filling space with praise, the letter adds little."
+      "id": "cover-letter-vs-resume",
+      "title": "Cover Letter vs. Resume: Motivation and Judgment vs. Quantified Evidence",
+      "body": "An investment banking cover letter complements the resume by explaining motivation (why bank, why group, why you) and judgment, while the resume delivers quantified evidence.\n\nIn a screening stack the two documents work as a pair, never as copies of each other. A resume bullet proves output — a valuation range, a model built, a pitchbook section delivered — but it cannot explain a trade-off or why a generalist desk fits your sector thesis. The letter supplies that context in a few short paragraphs, giving a recruiter a reason to read your bullets more closely.\n\nKnow where our own tooling stops: our checker checks the resume only, not the cover letter. Run your companion CV through the investment banking resume checker at /investment-banking-resume-checker/ to grade its score, ATS rules and bullet evidence before sending; the letter's argument itself remains yours to write and verify. You can also compare your resume's layout against an investment banking resume example so the pair reads as one coherent application."
     },
     {
-      "id": "paragraph-structure",
-      "title": "A five-paragraph structure for why bank, why group and why you",
-      "body": "Use five short paragraphs in a fixed order: opening, why this bank, why this group, why you, and a brief close. Keeping the sequence stable makes tailoring easier because each paragraph has one job. Every bracketed detail in the samples below is a placeholder, not a fact about a real applicant, bank or transaction. Replace placeholders only with details you can verify from your own experience and the bank's public materials or the job posting.",
+      "id": "four-paragraph-structure",
+      "title": "The 4-Paragraph IB Cover Letter Structure",
+      "body": "The four-paragraph model is a clean alternative to five-paragraph templates that split bank and group motivation into separate blocks. Merge bank and group reasons in paragraph two, or fold group reasons into why-you in paragraph three — either way, keep all three motivations clear. Keep an ib cover letter under one page — roughly 250 to 350 words, three to four compact paragraphs and no subheadings.\n\nReplace every bracketed placeholder below with facts verified from bank materials, deal announcements or your own work — never send brackets or invented specifics.",
       "items": [
         {
-          "title": "1. Opening: name the exact role and location",
-          "body": "Open with the position, office and posting context where relevant. Do not spend the first paragraph introducing yourself in general terms or declaring your passion for finance. Sample: “I am applying for the [Role] position in [Group] at [Bank]'s [Location] office, as listed in [Posting or recruitment channel].” If you have a legitimate connection to the role, such as a campus event you attended, you can mention it here or in the next paragraph with its exact name and date."
+          "title": "1. Opening: name the exact role, office and posting",
+          "body": "State the exact programme or role, division, office and posting source in two or three sentences, plus one line on your current role or degree. Sample: “I am applying for the [2027 Summer Analyst position] in [Mergers & Acquisitions] at [Bank name]’s [New York] office, listed under [posting reference / campus portal]. As a [third-year economics student at University X], I am drawn to advisory work where sector judgement meets valuation discipline.”"
         },
         {
-          "title": "2. Why this bank: give a reason that cannot be moved",
-          "body": "Connect a specific, checkable feature of the bank to how you want to develop. A useful reason might concern the kinds of clients the team serves, the work described in the posting, or a training and deal-exposure opportunity stated in official materials. Avoid unsupported rankings and vague claims about prestige. Sample: “I am interested in [Bank] because [specific platform or client focus verified from an official source] aligns with the work I described during [relevant event, conversation or experience].” The test is simple: if you could swap in another bank's name and leave every other word unchanged, the paragraph is not specific enough."
+          "title": "2. Why this bank and group: pass the swap test",
+          "body": "Use verifiable specifics — a coverage focus, a cross-border franchise strength, an announced deal or a stated staffing model — and run the swap test: if you replace [Bank] and [Group] with a competitor’s name and the paragraph still reads true, rewrite it. Sample: “I am applying to [Bank]’s [Financial Sponsors / Technology M&A] group because [specific franchise fact or announced deal] points to a pipeline built around [client or sector type], which matches how you staff junior analysts directly with [industry coverage teams].”"
         },
         {
-          "title": "3. Why this group: show that you understand the work",
-          "body": "Name a coverage or product group and explain the work that attracts you, without pretending to insider knowledge. Coverage examples should stay about clients and sector context; product examples can refer to execution, financing or transaction work as appropriate. Sample for a coverage group: “Within [Group], I am drawn to advising [client or sector type] on [relevant strategic questions], because [reason grounded in your coursework, research or prior work].” Sample for a product group: “I am interested in [Group] because the posting emphasizes [transaction or financing work], which matches my interest in [specific modelling, valuation or market-analysis work].” Keep deal references factual and sourced. Do not imply you advised on a transaction simply because you read its announcement."
+          "title": "3. Why you: connect one relevant achievement to the group’s work",
+          "body": "Pick one concrete academic, internship or project achievement, name what you personally did, and tie the skill directly to junior banker tasks in this group. Sample: “At [previous internship or project], I [built a DCF and comparable-company valuation for a regional manufacturer], which taught me how quickly working-capital assumptions shift an implied range — the same valuation discipline your analysts apply when preparing [board materials / buyer screening lists] for [Group] clients.”"
         },
         {
-          "title": "4. Why you: prove fit with selected evidence",
-          "body": "Choose the two or three pieces of evidence that best support the preceding paragraphs, and interpret them rather than reciting them. Modelling, coursework and internships work well when each one is tied to a task the group performs. Sample: “In my [internship or role] at [Organization], I [specific contribution] using [modelling or valuation skill], which taught me [relevant lesson]. My coursework in [Course] also gave me a foundation in [relevant concept].” Add a placeholder deal claim only if it is yours and documented: “I supported [realistic scope of your contribution] on [verified transaction or type of work], responsible for [your actual task].” Never turn team involvement into sole ownership or infer deal economics you did not handle."
-        },
-        {
-          "title": "5. Brief close: point back to the application",
-          "body": "End cleanly, without a sales pitch or a demand for an interview. Sample: “Thank you for considering my application for the [Role] position in [Group] at [Location]. I have attached my resume and welcome the opportunity to discuss how my experience in [relevant skill or area] fits the team's work.” Use a standard business-letter salutation and sign-off, and make sure the recipient, bank, group and location are correct in every one of them."
+          "title": "4. Short close: confirm fit and point to the resume",
+          "body": "Close in two or three sentences: reaffirm the specific role and office, point the reader to the resume for full detail, and thank them without demanding an interview. Sample: “My resume details the modelling and transaction-support work behind this interest in [Bank]’s [Group] team in [City]. Thank you for considering my application; I would welcome the chance to discuss how I could contribute to your coverage effort. Kind regards, [Full name], [phone number] | [email address].”"
         }
       ]
     },
     {
-      "id": "length-tone-formatting",
-      "title": "Length, tone and formatting that keep the argument readable",
-      "body": "Keep the letter concise: one page at most, and often shorter. A short letter built around evidence is easier for a banker to scan than a page filled with ambition statements. Use plain professional business-letter formatting consistent with your resume: the same name treatment, contact details, font family and overall visual restraint. Write as a capable candidate addressing a professional reader. Use specific evidence over superlatives such as “unparalleled,” “world-class” or “passionate” about every task. “Built and checked valuation schedules during an internship” says more than “possess exceptional analytical abilities,” and it gives the reader something you can discuss in an interview. Do not claim that a cover letter passes or fails a particular applicant tracking system. Portal handling varies, and the ATS score on this site is calculated from your resume, not from a judgment about your letter."
-    },
-    {
-      "id": "common-mistakes",
-      "title": "Common mistakes and the fix for each",
-      "body": "Most weak letters fail in a way that is visible before anyone evaluates your motivation. Edit for the following faults after the structure is complete, then read the bank and group names one final time in a fresh draft.",
+      "id": "ma-example-before-after",
+      "title": "The Same M&A Experience on Your Resume vs. in Your Cover Letter (Before / After)",
+      "body": "This investment banking cover letter example traces one piece of experience from a weak input to a coordinated resume-and-letter pair. All sample figures — the 12 precedent transactions, 5 scenarios, $180M deal size and sample employers — are fictional placeholders to adapt to your real facts, never numbers to copy into a genuine application.",
       "items": [
         {
-          "title": "Generic flattery that could fit any bank",
-          "body": "Mistake: “Your firm is a global leader with an unmatched culture and a strong reputation for excellence.” Fix: replace the praise with one verified feature and one reason it matters to the work you want. If you cannot explain why that feature attracts you, remove the sentence rather than polishing it."
+          "title": "Weak before — resume input: a vague duty bullet",
+          "body": "Input bullet: “Assisted with M&A execution and prepared valuation materials for senior bankers.” It names a duty with no method, scope, output or result, leaving a recruiter unable to tell what the candidate actually built."
         },
         {
-          "title": "Repeating resume bullets line by line",
-          "body": "Mistake: pasting three internship bullets into the “why you” paragraph with “I” placed in front. Fix: cite only the experience needed for your argument and add the interpretation a bullet cannot carry—what you learned, why it prepared you for this group, or why it changed your interests. Leave the full metric detail on the resume unless one figure is essential to the point."
+          "title": "Weak before — generic letter paragraph repeating the duty",
+          "body": "Before letter paragraph: “During my M&A internship I assisted with M&A execution and prepared valuation materials for senior bankers. This valuable experience confirmed my passion for investment banking and gave me strong exposure to deals.” The paragraph repeats the bullet in prose and substitutes generic enthusiasm for evidence of how the writer thinks."
         },
         {
-          "title": "The wrong bank or group name in a recycled draft",
-          "body": "Mistake: changing the first paragraph but leaving the old recipient, group, office or sign-off elsewhere. Fix: search the entire draft for the previous bank's name, group abbreviations, office cities and recipient surname. Then read the letter once as if you were that group's recruiter; anything that only makes sense for another team needs rewriting, not just renaming."
+          "title": "After — resume bullet with quantified deal support",
+          "body": "After resume bullet: “Analyzed 12 precedent transactions to benchmark implied multiples, built an accretion/dilution model across 5 financing and synergy scenarios, and supported a $180M sell-side pitch by drafting the valuation and strategic-alternatives slides.” Every metric states a verifiable output (figures remain fictional placeholders)."
         },
         {
-          "title": "Unverified deal claims",
-          "body": "Mistake: writing that the bank “led” a transaction, stating a deal value from memory, or implying personal involvement in a public deal. Fix: verify transaction role and facts against the bank's announcement, the posting or another authoritative source you can name. Separate knowledge about a deal from experience on it: “I followed the announced transaction because…” is honest; “My deal experience includes…” is only appropriate for work you actually performed."
+          "title": "After — investment banking cover letter example paragraph",
+          "body": "After letter paragraph: “On a sell-side project modelled on a mid-cap industrial sale, I tested how financing structure and buyer synergies changed what an acquirer could credibly pay. The analysis showed why synergies that looked persuasive on a slide failed to justify a higher bid once integration costs and phasing were stressed. Walking a mock client committee through those trade-offs taught me to frame valuation as a decision about risk allocation between buyer and seller, not a single multiple. That discipline is why I want to train with [Bank]’s [M&A Group], whose coverage approach pairs sector bankers with dedicated execution teams to pressure-test strategic options early.”"
         },
         {
-          "title": "Inconsistent dates or role titles",
-          "body": "Mistake: the letter describes you as an “Investment Banking Summer Analyst” from one period while the resume gives a different title or month range. Fix: make the resume the source of truth for titles, employers, locations and dates, then match the letter exactly. Use descriptive prose such as “during my internship” when an exact title is unnecessary."
+          "title": "Explanation: how the pair divides the work",
+          "body": "The resume carries proof density for a six-second scan, while the letter explains causality: what a finding meant for a client’s decision and how that lesson applies to the target team. Notice that the after-letter paragraph repeats none of the sample figures verbatim — it interprets client trade-offs, why buyer synergies failed and why the group’s coverage approach fits. Adapt the logic only to work you genuinely did, and never claim credit for deals you only studied."
         }
       ]
     },
     {
-      "id": "pre-submission-check",
-      "title": "Check the resume before the letter points back to it",
-      "body": "The free pre-submission check on this site is an in-browser ATS resume checker. It gives your resume a 0–100 ATS score against the 12 published rules, with rule-level findings and suggested fixes. It requires no sign-up, and scanning happens locally in your browser with no file upload. State this boundary plainly when you use it: the tool checks the resume, not the cover letter. It cannot tell you whether your “why bank” paragraph is specific, whether your tone suits the team, or whether your deal claims are verified. Those remain manual editing jobs. Its role in this workflow is to make sure the evidence your letter references sits in a resume that is clean, parseable and consistent.",
+      "id": "what-not-to-copy-and-format-mistakes",
+      "title": "What Not to Copy From Your Resume & Common IB Cover Letter Mistakes",
+      "body": "The most practical investment banking cover letter tips are subtraction rules: cut anything the reader can get faster from your resume, and cut anything you could paste unchanged into an application to another bank. Apply the concrete fix beside each common mistake below.",
       "items": [
         {
-          "title": "Worked example: from weak resume input to checked output",
-          "body": "Start with an illustrative resume bullet, “Worked on M&A deals and built models,” paired with a letter sentence that relies on the same experience: “My internship prepared me for M&A execution.” Paste or upload the resume to the checker and run the scan. A vague bullet with no quantified outcome can trigger the checker's bullet-wording finding; read the rule-level finding rather than guessing at the score. Revise from facts you can support—for example, “Built comparable-company valuation schedules for three sell-side screening projects”—then scan again to see the updated rule result. Now improve the letter separately: connect that revised evidence to why the group interests you, and verify the project description against your actual work. Do not paste the letter into the resume or expect the score to evaluate it."
+          "title": "Repeating bullet lists",
+          "body": "Mistake: turning three resume bullets into three prose sentences. Fix: drop the chronology and unpack one decision or lesson from your strongest experience instead."
         },
         {
-          "title": "Why the fix is a choice, not an invented number",
-          "body": "The example revision uses a count only to show the shape of a specific line. In your own resume, insert a quantity, transaction size or percentage only when you can substantiate it. If you cannot verify a number, name the model, analysis, deliverable or workstream precisely instead. A specific truthful scope is stronger than an impressive number that collapses in an interview."
+          "title": "GPA and coursework lists",
+          "body": "Mistake: copying “GPA 3.8, coursework in corporate finance and accounting.” Fix: leave grades and class lists to the resume; cite one technical concept only when it supports a point about the group’s work."
+        },
+        {
+          "title": "Deal tombstones without insight",
+          "body": "Mistake: listing headline M&A deals you watched or touched without a takeaway. Fix: name one deal or case, state what its structure or valuation trade-off revealed, and never imply you advised on transactions you only studied."
+        },
+        {
+          "title": "Generic praise of bank prestige",
+          "body": "Mistake: writing “your world-class platform and unmatched reputation.” Fix: replace adjectives with one verifiable franchise fact — a sector coverage model, cross-border network or recent mandate — that only this bank satisfies."
+        },
+        {
+          "title": "Salary and availability filler",
+          "body": "Mistake: adding “I am flexible on salary and available to start immediately.” Fix: delete salary, notice-period and relocation negotiations from the letter; keep logistics in the portal’s own fields or recruiter calls."
+        },
+        {
+          "title": "Over one page or dense walls of text",
+          "body": "Mistake: squeezing 600 words into 10pt type or writing one 15-line paragraph. Fix: trim to 250–350 words on one page with four distinct paragraphs, short sentences and generous white space."
+        },
+        {
+          "title": "Wrong bank or group left from a template",
+          "body": "Mistake: leaving “I admire Goldman Sachs” inside an application to another firm. Fix: read every line aloud, search the draft for other bank and group names, and re-check the subject line and salutation before exporting."
+        },
+        {
+          "title": "Inconsistent formatting and generic file names",
+          "body": "Mistake: changing font, font size or margins from the resume, or uploading “cover_final_v2.pdf”. Fix: match the resume’s font family, size and margins, then save as “FirstName_LastName_Cover_Letter_[Bank].pdf” (or follow portal naming rules)."
         }
       ]
     },
     {
-      "id": "send-ready-workflow",
-      "title": "A send-ready workflow from resume check to tailored submission",
-      "body": "Work in this order so you do not polish a letter around weak or inconsistent resume evidence. First, run and fix the resume with the investment banking resume checker, working through the rule-level findings until the changes reflect your real experience. Second, cross-check role terminology against the finance resume keywords page: compare the posting's language with your resume and letter, using terms such as financial modeling, valuation or comparable-company analysis only where they accurately describe your skills. Use “modeling” and “modelling” consistently with the spelling convention of the posting or bank, rather than treating a keyword list as instructions to stuff terms into prose. Third, tailor every paragraph of the letter to the specific bank, group and posting, using the five-part sequence above. Finally, compare the pair side by side: role and office match, dates and titles match, claimed skills match, and every letter sentence adds context rather than repeating a line. For a concrete benchmark of how that evidence should look on the page, use the investment banking resume example before your final read-through. Then submit according to the portal's stated file and attachment requirements."
+      "id": "check-your-resume-before-sending",
+      "title": "Before You Send: Check Your Companion Resume's Score and Keywords",
+      "body": "Before you upload the pair, run your companion IB resume through our browser-local investment banking resume checker at /investment-banking-resume-checker/. It gives a free score from 0 to 100 against 12 ATS rules plus item-by-item fix suggestions, parsing PDF or DOCX locally so your file is never uploaded. It grades the resume only — use it to make sure the quantified evidence backing your letter holds up.",
+      "items": [
+        {
+          "title": "Step 1 — input a draft IB CV and run the scan",
+          "body": "Take a realistic fictional draft: a Summer Analyst CV whose Experience section reads “Responsible for valuation models and pitchbook preparation,” whose bullet lacks deal scope, and which buries technical skills inside a paragraph instead of a dedicated Skills section. Upload that PDF or DOCX to the checker and run the free local scan."
+        },
+        {
+          "title": "Step 2 — read the 0–100 score and apply item-by-item fixes",
+          "body": "In an illustrative run, that draft might score 64 out of 100, with findings against bullet impact and role-keyword rules (say DCF valuation, comparable company analysis or accretion/dilution). Apply the item-by-item fix suggestions using only true facts — for example, replacing “Responsible for valuation models” with a specific model, scope and output you actually produced — then re-scan to confirm the findings clear."
+        },
+        {
+          "title": "Step 3 — cross-check keywords, layout and consistency",
+          "body": "Compare section order and terminology against an [investment banking resume example](/investment-banking-resume-example/) and make sure the skills named in your letter’s “why you” paragraph actually appear on the resume. Finally, check that job title, office, employer names and dates match character-for-character across both files, and that each exports cleanly as a one-page PDF with a clear file name."
+        }
+      ]
     }
   ]
 }
