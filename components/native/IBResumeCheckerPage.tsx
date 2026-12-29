@@ -53,13 +53,22 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
         </>
       ) : null}
       {section.id === "faq" && content.faq?.length ? (
-        <Faq
-          items={content.faq.map((entry) => ({
-            question: entry.question,
-            answer: inline(entry.answer),
-            key: entry.question,
-          }))}
-        />
+        <>
+          <Faq
+            items={content.faq.map((entry) => ({
+              question: entry.question,
+              answer: inline(entry.answer),
+              key: entry.question,
+            }))}
+          />
+          <p className="related-pages">
+            Writing a cover letter too? See{" "}
+            <a href="/investment-banking-cover-letter/">
+              how an investment banking cover letter pairs with your resume
+            </a>
+            .
+          </p>
+        </>
       ) : null}
       {section.items?.length ? (
         <Points
@@ -90,16 +99,6 @@ export default function IBResumeCheckerPage({ content, config }: NativeRouteProp
           <p className="page-lead">{inline(content.heroText)}</p>
         </header>
         {content.sections.map((section) => renderSection(section, content, t))}
-        <p className="related-pages">
-          Reading is not scoring: run the investment banking resume checker on your own resume, and see{" "}
-          <a href="/investment-banking-resume-example/">the full investment banking resume example</a> for every section built to pass, and{" "}
-          <a href="/finance-resume-keywords/">where finance resume keywords belong</a> so the screen reads them, and{" "}
-          <a href="/financial-analyst-resume-example/">the financial analyst resume example</a> for FP&amp;A targets.
-        </p>
-        <p className="related-pages">
-          Writing a cover letter too? See{" "}
-          <a href="/investment-banking-cover-letter/">how an investment banking cover letter pairs with your resume</a>.
-        </p>
       </main>
       <SiteFooter config={config} />
     </>

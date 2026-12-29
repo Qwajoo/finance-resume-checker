@@ -58,6 +58,11 @@
       "id": "faq",
       "title": "Questions banking candidates ask",
       "body": "Short answers to the four things candidates most often ask before they scan a file here."
+    },
+    {
+      "id": "rescan",
+      "title": "Scan your banking resume",
+      "body": "Choose a PDF or DOCX first, then scan: 12 investment banking ATS rules, scored free in your browser."
     }
   ],
   "faq": [
