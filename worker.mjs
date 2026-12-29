@@ -225,6 +225,50 @@ export default {
     if (new URL(request.url).pathname.startsWith("/api/")) {
       return secureApi(await handleApiRequest(request, env, ctx), env, request);
     }
+    // Legacy or mistyped top-level paths seen in analytics (404s): send visitors
+    // to the closest real page with a permanent redirect instead of a 404.
+    const rawPath = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
+    const legacyRedirects = {
+      "/login": "/",
+      "/signin": "/",
+      "/sign-in": "/",
+      "/sign-up": "/pricing/",
+      "/signup": "/pricing/",
+      "/account": "/pricing/",
+      "/restore": "/pricing/",
+      "/restore-purchase": "/pricing/",
+      "/guides": "/finance-resume-keywords/",
+      "/guide": "/finance-resume-keywords/",
+      "/tools": "/",
+      "/tool": "/",
+      "/resume-checker": "/",
+      "/ats-resume-checker": "/",
+      "/ats-checker": "/",
+      "/checker": "/",
+      "/pricing/plans": "/pricing/",
+      "/refunds": "/refund/",
+      "/refund-policy": "/refund/",
+      "/cookie-policy": "/cookies/",
+      "/privacy-policy": "/privacy/",
+      "/terms-of-service": "/terms/",
+      "/terms-of-use": "/terms/",
+      "/contact-us": "/contact/",
+      "/ib-resume-checker": "/investment-banking-resume-checker/",
+      "/investment-banking": "/investment-banking-resume-checker/",
+      "/investment-banking-resume": "/investment-banking-resume-example/",
+      "/finance-resume": "/finance-resume-template/",
+      "/financial-analyst-resume": "/financial-analyst-resume-example/",
+      "/private-equity-resume": "/private-equity-resume-checker/",
+    };
+    const target = legacyRedirects[rawPath.toLowerCase()];
+    if (target) {
+      const dest = new URL(target, request.url);
+      const targetPath = dest.pathname.replace(/\/+$/, "") || "/";
+      if (targetPath.toLowerCase() !== rawPath.toLowerCase()) {
+        dest.search = new URL(request.url).search;
+        return Response.redirect(dest.toString(), 301);
+      }
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

@@ -74,14 +74,14 @@ function signedOutOptions(): Promise<Account> {
 
 async function readAccount(): Promise<void> {
   const readiness = signedOutOptions();
-  if (hasSessionHint()) {
-    try {
-      const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
-      const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
-      if (response.status === 401) clearSessionHint();
-    } catch { /* read as signed out */ }
-  }
+  // Always ask /api/auth/me on load so a session cookie (or a browser sign-in
+  // stub) is reflected immediately, even when the hint cookie is absent.
+  try {
+    const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
+    const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
+    if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+    if (response.status === 401) clearSessionHint();
+  } catch { /* read as signed out */ }
   publish(await readiness);
 }
 
@@ -113,8 +113,10 @@ export function useAccount(): Account {
   useEffect(() => {
     if (current.status === "loading") void refreshAccount();
     const restored = (event: PageTransitionEvent) => { if (event.persisted) void refreshAccount(); };
+    const refocus = () => { void refreshAccount(); };
     window.addEventListener("pageshow", restored);
-    return () => window.removeEventListener("pageshow", restored);
+    window.addEventListener("focus", refocus);
+    return () => { window.removeEventListener("pageshow", restored); window.removeEventListener("focus", refocus); };
   }, []);
   return account;
 }
@@ -179,7 +181,18 @@ function Avatar({ user }: { user: AccountUser }) {
   );
 }
 
-function loginStarted() { window.dispatchEvent(new Event("shipsite:login-start")); }
+function loginStarted() {
+  window.dispatchEvent(new Event("shipsite:login-start"));
+  try {
+    void fetch("/api/_site/events", {
+      method: "POST",
+      credentials: "same-origin",
+      keepalive: true,
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: "sign_in_requested", path: window.location.pathname, props: { surface: "header" } }),
+    }).catch(() => undefined);
+  } catch { /* ignore offline */ }
+}
 
 type Options = { email?: boolean; google?: string };
 type Identity = {
@@ -188,7 +201,8 @@ type Identity = {
   cancel(): void;
 };
 
-function ContinueHere({ here, options, googleReady, words }: {
+/** Email/one-tap sign-in dialog, kept for pages that offer both ways; the header uses the direct link only. */
+export function ContinueHere({ here, options, googleReady, words }: {
   here: string; options: Options; googleReady: boolean; words: AccountAreaLabels;
 }) {
   const modal = useRef<HTMLDialogElement>(null);
@@ -303,13 +317,10 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     const ready = account.status === "signed-out" && account.signInReady;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
-        {account.status === "signed-out" && ready
-          ? <>
-            {/* Direct Google sign-in in the header: plain visible link, no modal in the way. */}
-            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.google}</a>
-            <ContinueHere here={here} options={account.options ?? {}} googleReady={false} words={words}/>
-          </>
-          : <button type="button" disabled data-shipsite-google-login="true" onClick={loginStarted} style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+        {account.status === "loading" || ready
+          ? /* The owner (2026): one Sign in control, straight to the Google account chooser — no modal, no second button, clickable from first paint. */
+            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
+          : <button type="button" disabled data-shipsite-google-login="true" onClick={loginStarted} style={{ ...look.signIn, ...look.disabled }}>{words.comingSoon}</button>}
       </div>
     );
   }
@@ -321,6 +332,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
       {/* One-time plans only: no subscription, so no billing-portal item. */}
       {plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+      {/* Restore purchase lives in the account menu: a fresh entitlement read; nothing found, pricing shows the way back. */}
+      <button type="button" data-shipsite-restore-purchase="true" onClick={() => { setOpen(false); void refreshAccount().then(() => { const now = accountNow(); if (now.status !== "signed-in" || now.plan === "free") window.location.href = pricingHref; }); }} style={look.item}>{words.restore}</button>
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );
