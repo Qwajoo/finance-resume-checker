@@ -1,6 +1,6 @@
 {
   "title": "Investment Banking Resume Checker — Free ATS Check",
-  "description": "Run a free, no-account ATS-style check built for investment banking resumes: the 12 published rules and a fix for every finding.",
+  "description": "Run a free, no-account ATS-style check built for investment banking resumes: the 12 published rules, an ib resume checker preset to the banking lexicon, and a fix for every finding.",
   "h1": "Investment Banking Resume Checker",
   "heroText": "Investment banking resumes are screened by software before a recruiter ever reads one. This page runs that screen for you: the checker below is preset to the investment banking lexicon, scores your resume against the site's published rules, and returns a fix for every finding — free, with no account, entirely on your own device.",
   "ctas": [
@@ -13,7 +13,7 @@
     {
       "id": "scan",
       "title": "Run the check",
-      "body": "The scanner below is the same engine as the [homepage checker](/), preset to the investment banking lexicon the moment the page loads. Choose your PDF or DOCX and it parses the text right in your browser — your file is never uploaded anywhere. No sign-up, no card, nothing to install. Pick your file and the score comes back with a fix for every finding."
+      "body": "The scanner below is the same engine as the [homepage checker](/), preset to the investment banking lexicon the moment the page loads. Choose your PDF or DOCX and it parses the text right in your browser — your file is never uploaded anywhere. No sign-up, no card, nothing to install. Pick your file and the score comes back with a fix for every finding.\n\nOne-sentence tip: pick your PDF or DOCX first and leave the Target role select on \"Investment banking analyst\" — the check grades the same 12 published rules either way, but the preset scores the deal, valuation and modeling vocabulary a banking screen matches on."
     },
     {
       "id": "what-ats-screens",
@@ -89,6 +89,76 @@
       ]
     },
     {
+      "id": "detail-types",
+      "title": "The 5 detail types IB analyst resumes most often lose points on",
+      "body": "Reading investment banking resumes against the same 12 rules, the same five detail types keep failing — not because the experience is missing, but because the detail is written in a form the parser cannot score and a recruiter cannot compare. Check your draft against each before your first scan.",
+      "items": [
+        {
+          "title": "Named deals with size",
+          "body": "A bullet that says 'worked on several transactions' scores nothing; 'modeled a $450M sell-side mandate' scores on the quantified rule and matches the banking lexicon. Deal type plus dollar size is the single highest-value detail an IB resume can carry."
+        },
+        {
+          "title": "Valuation method by name",
+          "body": "Screens match the exact phrases: DCF, comparable companies, precedent transactions, LBO. Write the method into the bullet ('Ran precedent-transaction analysis across 14 targets'), not just 'performed valuation work'."
+        },
+        {
+          "title": "Your specific responsibility",
+          "body": "'Supported the deal team' is invisible. 'Built the sensitivity tables the client's board saw' names what you alone produced — that is what both a keyword screen and a staffing VP are matching for."
+        },
+        {
+          "title": "Client-ready artifacts",
+          "body": "Pitch books, board decks, IC memos, data rooms: name the deliverable and, where true, the count ('produced 11 pitch books'). Artifacts are the evidence an analyst actually did execution work."
+        },
+        {
+          "title": "Time and turnaround numbers",
+          "body": "Banking work is measured in deadlines. 'Cut per-deal research time from 8 hours to 3' or 'delivered under a 48-hour turnaround' is a quantified bullet the quantified-achievements rule credits directly."
+        }
+      ]
+    },
+    {
+      "id": "deal-bullets",
+      "title": "Writing deal size, valuation methods and responsibilities into bullets",
+      "body": "Each bullet should survive three readers at once: the parser matching keywords, the recruiter scanning for scale, and the interviewer who will ask you to defend every figure. These three patterns cover nearly every analyst bullet on a banking resume.",
+      "items": [
+        {
+          "title": "Deal size",
+          "body": "Attach the transaction value to the verb that produced it: 'Built the merger model for a $600M acquisition', 'Screened 90 targets for a $1.2B platform buyout'. If the figure is confidential, use a scale you can defend in an interview — 'mid-eight-figure sell-side mandate' still parses and still communicates."
+        },
+        {
+          "title": "Valuation methods",
+          "body": "Name the method and its output: 'Ran DCF and comparable-company analyses supporting a $250M sponsor bid, identifying 2 upside drivers'. One method per bullet keeps the line readable; across three or four bullets you can cover DCF, comps, precedent transactions and LBO without repeating yourself."
+        },
+        {
+          "title": "Deal responsibilities",
+          "body": "State what you owned end to end: 'Owned diligence data aggregation for 2 live processes, automating the tracker and cutting research time from 8 hours to 3'. Ownership plus a process plus a measured improvement is the strongest three-part shape an experience bullet can take."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "Investment banking resume before and after: quantified rewrites",
+      "body": "The same two years of experience can read as a duty list or as an execution record. Here are three rewrites of the kind this investment banking resume check flags most; each 'after' version passes the bullet-wording and quantified rules and matches the banking lexicon.",
+      "items": [
+        {
+          "title": "Modeling bullet",
+          "body": "Before: 'Helped with financial modeling for client projects.' After: 'Built three-statement, DCF and accretion/dilution models for a $480M sell-side mandate in industrial services.' The after version names the model types, the deal and the size."
+        },
+        {
+          "title": "Analysis bullet",
+          "body": "Before: 'Did company research and comparable analysis.' After: 'Ran comparable-company and precedent-transaction analyses across 14 targets, shortlisting 5 for management review.' The after version names both methods and closes with a count."
+        },
+        {
+          "title": "Production bullet",
+          "body": "Before: 'Responsible for preparing presentations for clients.' After: 'Produced 11 client-ready pitch books and board decks under 48-hour turnaround for live M&A processes.' The after version counts the artifacts and states the constraint."
+        }
+      ]
+    },
+    {
+      "id": "local-privacy",
+      "title": "Why the check runs in your browser and your file is never uploaded",
+      "body": "The scan is a fixed set of published rules applied to your document by code running on your own device — there is no server round trip, no account, and no copy of your resume anywhere but your machine. That matters for banking candidates in particular: a draft that names live deals, confidential figures or a mandate nobody outside your bank should see can be checked freely, because the file never leaves the browser. The 12 rules and their weights are published on the [scoring rules](/#twelve-rules) section of the home page, so what the scan measures is never a black box. A full worked example of every section built to pass sits on the [investment banking resume example](/investment-banking-resume-example/) page, preloaded for a first scan."
+    },
+    {
       "id": "scope",
       "title": "What the score does and doesn't tell you",
       "body": "An honest boundary: the score measures what parsing software can read and match — nothing more. It cannot judge whether your experience is strong, your target list is sensible, or you will interview well. Use it to make sure the machine never deletes you before a human decides. The free scan gives you the score and the rule-based fixes; the upgrade, for when you want the wording rewritten for you, is the paid plan with AI rewrites and a one-page Wall Street-format DOCX export. Paid plans are purchases like any other — if one doesn't fit, our [refund policy](/refund/) explains how to request your money back."
@@ -120,6 +190,18 @@
     {
       "question": "What do the score bands mean?",
       "answer": "The score is a direct reflection of how many of the published rules your resume passes: a high band means few failed rules, a low band means the parser is tripping on several. The rules and their weights are listed in the site's [scoring rules](/#twelve-rules). Chase the failed rules, not a rounder number — a score built on rules that pass is what gets you through the filter."
+    },
+    {
+      "question": "Is this ib resume checker really free, and is there a limit on scans?",
+      "answer": "The check is free with no account and no scan limit: every scan runs locally in your browser, so a rescan costs nothing and there is nothing to sign up for. The paid plan on this site covers AI rewrites and the one-page Wall Street-format DOCX export — the scoring itself stays free."
+    },
+    {
+      "question": "What does an investment banking resume check actually compare my resume against?",
+      "answer": "Twelve published rules covering parsing and layout (single column, no tables, text-based file, contacts in the body, one date style, one page, standard fonts, no images) plus wording rules (strong bullet verbs, quantified achievements) and a keyword pass against the investment banking lexicon — the deal, valuation and modeling vocabulary banking screens match on. Every finding quotes the exact line that failed."
+    },
+    {
+      "question": "Can I check a resume that names confidential deals?",
+      "answer": "Yes. The scan never uploads your file — parsing and scoring happen entirely on your own device — so a draft with live deal names or confidential figures can be checked as freely as a finished one. If you plan to send the resume externally, replace confidential figures with defensible scales ('mid-eight-figure mandate') before you export."
     }
   ]
 }

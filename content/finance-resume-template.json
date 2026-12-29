@@ -69,6 +69,59 @@
       ]
     },
     {
+      "id": "full-template",
+      "title": "A complete finance resume template, ready to copy",
+      "body": "The template above is the compact skeleton. The block below is the same single-column finance resume template written out in full, with every section filled in the way a hiring manager and an applicant tracking system both expect: plain text, standard headings, reverse-chronological experience and quantified bullets. Copy it, replace the placeholders with your own details, and keep the headings and line breaks exactly where they are — the structure is what the parser reads first.\n\nBecause the whole thing is one column of ordinary text, it works unchanged as a financial resume template for corporate finance, valuation and treasury targets as well as for banking and FP&A screens. If you need a shorter version, delete bullets from the bottom of each experience block; never delete a section heading, because each heading the parser recognises is worth points under the checker's heading rule.",
+      "items": [
+        {
+          "title": "Finance resume template text — copy everything",
+          "body": "ALEX MORGAN\nNew York, NY | (555) 010-3348 | alex.morgan@email.com | linkedin.com/in/alexmorgan\n\nSUMMARY\nFinance analyst with three years of experience in financial planning, valuation and reporting; built annual budgets and quarterly forecasts for a $180M revenue portfolio; advanced Excel and SQL skills with a record of automating recurring reports.\n\nEDUCATION\nB.S. Finance, Minor in Accounting, State University — May 2021\nGPA 3.6 | Coursework: Corporate Finance, Financial Statement Analysis, Managerial Accounting, Statistics\n\nEXPERIENCE\nSenior Finance Analyst, Brightpath Industries — New York, NY | June 2023 – Present\n• Own the quarterly forecasting cycle for a $180M revenue portfolio, cutting forecast variance from 9% to 4% over four quarters\n• Built a driver-based annual budget model in Excel used by 6 department heads, replacing 14 scattered spreadsheets\n• Automated the monthly close reporting pack with SQL and Excel macros, reducing preparation time from 12 hours to 4\n• Presented variance analysis to the CFO monthly, surfacing 3 cost-saving actions that saved $620K annually\n• Partnered with FP&A and operations on a pricing review that lifted gross margin by 1.8 points\n\nFinance Analyst, Meridian Services Group — Hartford, CT | July 2021 – May 2023\n• Prepared monthly financial statements and KPI dashboards for 3 business units totaling $95M in revenue\n• Ran comparable-company valuations on 8 acquisition targets, supporting 2 completed deals worth $140M combined\n• Reconciled $40M in intercompany balances quarterly with zero late filings across two years\n• Streamlined the accounts-receivable aging process, cutting average collection days from 52 to 41\n\nSKILLS\nFinancial modeling | Budgeting and forecasting | Variance analysis | Valuation (DCF, comparables) | Excel (pivot tables, INDEX/MATCH, macros) | SQL | PowerPoint | NetSuite"
+        }
+      ]
+    },
+    {
+      "id": "ats-formatting-rules",
+      "title": "Hard ATS formatting rules for each block of the template",
+      "body": "Structure alone is not enough: each block of an ats friendly finance resume has its own formatting rules, and parsers fail resumes block by block, not page by page. These are the hard rules the checker's parsing rules enforce on the header, education, experience and skills sections. Follow them as you fill the template in, and most structural findings on a scan will pass on the first run.",
+      "items": [
+        {
+          "title": "Header",
+          "body": "Put your name on its own line, then one line with city, phone, email and LinkedIn, separated by plain vertical bars or middle spacing — never tabs. All four details must be in the body of the document: an email or phone number placed only in a Word header or footer is invisible to most parsers, which is why the contact rule on the checker fails so many otherwise clean resumes. No icons, no headshot, no columns."
+        },
+        {
+          "title": "Education",
+          "body": "One institution per block: degree first, then the school, then the graduation date written as Month YYYY (for example, May 2023). Keep that same Month YYYY style for every date on the page — mixing May 2023 with 05/2023 breaks the one-consistent-date-style rule. Coursework, GPA and honors sit on a single line under the degree, separated by vertical bars."
+        },
+        {
+          "title": "Experience",
+          "body": "Role title, employer, city, then the date range on the same line, again in Month YYYY – Month YYYY form. Three to five bullets per role, each starting with a strong action verb (built, owned, automated, modeled) and carrying at least one number. Use plain bullet characters like • or hyphens; avoid custom symbol fonts, because the glyph may not survive the PDF export."
+        },
+        {
+          "title": "Skills",
+          "body": "A single plain list, comma- or bar-separated, of tools and technical terms the desk uses. No star ratings, no percentage bars, no two-column or table layout — a skills table is the single most common way a strong finance resume loses its skills content, because the parser reads the table cells out of order or skips them entirely."
+        }
+      ]
+    },
+    {
+      "id": "bullet-swaps",
+      "title": "Bullet rewrites for investment banking, equity research and FP&A",
+      "body": "The template's bullets carry the score. A duty bullet ('responsible for preparing analyses') gives a parser nothing to match and a recruiter nothing to believe; an achievement bullet names a deliverable, a number and a result. These before/after pairs show the rewrite for the three desks finance candidates target most. The pattern is the same in each: lead with the verb, name the artifact, attach the figure.",
+      "items": [
+        {
+          "title": "Investment banking",
+          "body": "Before: 'Worked on M&A transactions and prepared client materials.' After: 'Built three-statement and accretion/dilution models for a $340M sell-side mandate, producing 9 client-ready pitch books under 48-hour turnaround.' The rewrite adds the deal type, the size, the artifact and the constraint a banking screen matches on."
+        },
+        {
+          "title": "Equity research",
+          "body": "Before: 'Covered companies in the software sector and wrote reports.' After: 'Maintained trading comps and quarterly models for 12 covered software names, publishing 4 earnings-recap notes per quarter with price-target updates.' The rewrite names the coverage universe, the recurring artifact and the frequency a research desk screens for."
+        },
+        {
+          "title": "FP&A",
+          "body": "Before: 'Assisted with budgeting and forecasting for the business.' After: 'Owned the quarterly forecast for a $120M revenue portfolio, cutting variance from 8% to 3% across four quarters and presenting the bridge to the CFO monthly.' The rewrite names the portfolio size, the improvement and the audience — the three facts an FP&A hiring manager scans for."
+        }
+      ]
+    },
+    {
       "id": "parsing-breakers",
       "title": "Template choices that break parsing",
       "body": "These are the design flourishes that make a template look polished and fail a parser. Each one maps to a named rule in the checker, so every fault here comes back as a finding you can fix.",
@@ -96,15 +149,43 @@
       ]
     },
     {
+      "id": "word-export-pitfalls",
+      "title": "Moving the template into Word and exporting to PDF without breaking it",
+      "body": "Most parsing failures are introduced after the content is finished, in the last ten minutes between Word and the PDF export. These are the pitfalls the checker sees most often, in the order they hurt. Fix them once in your own template file and every future resume inherits the fix.",
+      "items": [
+        {
+          "title": "Export a text-based PDF",
+          "body": "Use Word's own Save As PDF or File → Export → PDF, never a print-to-PDF of a scanned page and never a screenshot. A text-based PDF keeps selectable text that parsers extract; an image-based one returns zero words and fails the machine-readable rule outright. After exporting, open the PDF and try to select your summary line with the cursor: if you cannot select it, a parser cannot read it."
+        },
+        {
+          "title": "Use styles, not manual spacing",
+          "body": "Make each section heading with a Word heading style (or at least a line of its own with nothing else on it), not a manually enlarged run of text inside a paragraph. Parsers identify sections by lines that contain only the heading; a heading glued to body text by manual line breaks gets skipped, and the heading-count rule fails."
+        },
+        {
+          "title": "Keep headers and footers empty",
+          "body": "Word's header and footer regions are skipped or read out of order by many parsers. Your name, contact details and page numbers all belong in the body — if the email lives only in the document header, the contact rule fails even though a human can see it clearly."
+        },
+        {
+          "title": "No tables and no text boxes",
+          "body": "Two-column layouts built with a table, and dates or contact lines placed in text boxes, are the two changes that most often turn a passing template into a failing one. Keep everything in the single main text flow; if you want visual separation, use spacing and a horizontal line, not a table row or a text box."
+        }
+      ]
+    },
+    {
       "id": "verify",
       "title": "Verify your filled-in template",
-      "body": "The checker runs on this page. Paste your completed template as text or upload the file, and the scan runs entirely in your browser on your own device — the file stays local and nothing is uploaded, so you can check a draft you would not yet send to anyone. Your score and every finding appear below the tool, each naming the rule it failed and the fix.",
+      "body": "The checker runs on this page. Paste your completed template as text or upload the file, and the scan runs entirely in your browser on your own device — the file stays local and nothing is uploaded, so you can check a draft you would not yet send to anyone. Your score and every finding appear below the tool, each naming the rule it failed and the fix. For deal-facing roles, hand the file to the investment banking resume checker, which scores the same 12 rules against the banking lexicon.",
       "items": [
         {
           "title": "How to read the results",
           "body": "Work top to bottom through the findings. Each one names the rule, quotes the offending line and suggests the correction; the bullet-wording and keyword findings matter most for finance roles, because they are the ones a recruiter's keyword screen also acts on."
         }
       ]
+    },
+    {
+      "id": "hand-to-checker",
+      "title": "Hand the filled template to the local checker and score it item by item",
+      "body": "Once your details are in and the file is exported, the last step is measurement, not opinion. The site's local checker — the free investment banking resume checker for banking and deal-facing roles, or the general finance check on the home page — parses the actual file the way an applicant tracking system does and returns a finding for each of the 12 rules it grades, quoting the offending line and suggesting the fix. Run it on the exported PDF or DOCX, not on the text in your editor, so the export itself is what gets graded.\n\nThen work the findings top to bottom: clear the structural ones first (layout, headings, dates, contacts), rewrite the flagged bullets with the patterns above, and rescan after each round. Each scan runs entirely in your browser — the file never leaves your device — so there is no cost and no reason not to rescan until every rule passes. An ats optimized resume for finance is not a style you choose once; it is the version that has actually passed a parse."
     },
     {
       "id": "checklist",
@@ -130,6 +211,10 @@
     {
       "question": "Can I add sections the template does not include?",
       "answer": "Yes — certifications, languages or relevant coursework all parse fine as ordinary headed sections in the same single-column flow. Keep the heading wording plain and put any new section after Skills so the core order the checker grades stays intact."
+    },
+    {
+      "question": "Is this financial resume template usable for roles outside banking?",
+      "answer": "Yes. The structure — header, summary, education, experience, skills, one column, one page — is the shape every finance parser reads best. Swap the summary line and bullet vocabulary for the desk you are targeting: deal and valuation terms for banking, coverage and modeling for equity research, budget and variance language for FP&A."
     }
   ]
 }

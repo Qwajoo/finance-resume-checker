@@ -20,7 +20,7 @@ const paragraphs = (text: string): ReactNode[] =>
   text
     .split(/\n{2,}/)
     .filter((part) => part.trim().length > 0)
-    .map((part, index) => <p key={index}>{inline(part)}</p>);
+    .map((part, index) => <p key={index}>{linkifyChecker(part)}</p>);
 
 // The checklist's plain mention of the investment banking resume checker
 // becomes the page's link back to that page — same words, anchored.
@@ -50,10 +50,10 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
         </p>
       ) : null}
       {section.id === "verify" ? <ResumeScanTool t={t} /> : null}
-      {section.items?.length ? (        section.id === "template" ? (
+      {section.items?.length ? (        section.id === "template" || section.id === "full-template" ? (
           <div className="ss-points">
             {section.items.map((item) =>
-              item.title === "Template text" ? (
+              item.title === "Template text" || item.title.endsWith("— copy everything") ? (
                 <div key={item.title} className="ss-point">
                   <h3>{item.title}</h3>
                   <TemplateCopyBlock text={item.body} copyLabel="Copy the template" />
@@ -61,7 +61,7 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
               ) : (
                 <div key={item.title} className="ss-point">
                   <h3>{item.title}</h3>
-                  <p>{inline(item.body)}</p>
+                  <p>{linkifyChecker(item.body)}</p>
                 </div>
               ),
             )}
