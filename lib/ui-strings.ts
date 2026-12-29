@@ -144,6 +144,7 @@ const primary = {
   offerCompare: "Targeting applications all season? The Season Pass gives 30 rewrites across 90 days for $29 once. The free check stays free either way.",
   // The header's account area (components/AccountArea.tsx renders these as props).
   accountLabel: "Account",
+  accountGroupLabel: "Guides",
   accountSignIn: "Sign in",
   accountSignOut: "Sign out",
   accountUpgrade: "Upgrade",

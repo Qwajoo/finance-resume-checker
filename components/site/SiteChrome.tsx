@@ -67,12 +67,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       actions={
         <AccountArea labels={accountLabels(t)} planName={planNameFor(t)} pricingHref="/pricing/" />
       }
-      group={{
-        label: t.accountLabel,
-        links: (
-          <AccountArea layout="list" labels={accountLabels(t)} planName={planNameFor(t)} pricingHref="/pricing/" />
-        ),
-      }}
+      // The second-level menu holds the guide pages that do not fit the row.
+      // The owner (2026): its label is "Guides" and it carries no sign-in
+      // controls — the account area lives at the row's right end only.
+      group={{ label: t.accountGroupLabel, links: [] }}
       menuLabel={t.menuLabel}
     />
   );

@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-29 · Backlink anchors: stop exact-match anchors for homepage links; only brand and keyword_variant from now on. Also never publish a tool description claiming features the site lacks (e.g. "job-description keywords" pasting;  — owner's words: "首页外链精确匹配锚文本已达 80%（28/35，brand=0），后续所有首页外链强制切向品牌词（brand）和长尾变体词（keyword_variant），停止继续追加 exact 锚文本。" — why: Owner's W53 growth correction: anchor profile must diversify and external descriptions must match real functionality. (from dijiang:turn_cadc179a22334728a1ef)
 
 ## Never do
 _(none yet)_

@@ -188,7 +188,8 @@ type Identity = {
   cancel(): void;
 };
 
-function ContinueHere({ here, options, googleReady, words }: {
+/** Email/one-tap sign-in dialog, kept for pages that offer both ways; the header uses the direct link only. */
+export function ContinueHere({ here, options, googleReady, words }: {
   here: string; options: Options; googleReady: boolean; words: AccountAreaLabels;
 }) {
   const modal = useRef<HTMLDialogElement>(null);
@@ -304,11 +305,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {account.status === "signed-out" && ready
-          ? <>
-            {/* Direct Google sign-in in the header: plain visible link, no modal in the way. */}
-            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.google}</a>
-            <ContinueHere here={here} options={account.options ?? {}} googleReady={false} words={words}/>
-          </>
+          ? /* The owner (2026): one Sign in control, straight to the Google account chooser — no modal, no second button. */
+            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" onClick={loginStarted} style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
       </div>
     );
@@ -321,6 +319,8 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       <p style={look.meta}>{user.email}<br />{words.plan(shownPlan)}</p>
       {/* One-time plans only: no subscription, so no billing-portal item. */}
       {plan === "free" ? <a href={pricingHref} style={look.item}>{words.upgrade}</a> : null}
+      {/* Restore purchase lives in the account menu: a fresh entitlement read; nothing found, pricing shows the way back. */}
+      <button type="button" data-shipsite-restore-purchase="true" onClick={() => { setOpen(false); void refreshAccount().then(() => { const now = accountNow(); if (now.status !== "signed-in" || now.plan === "free") window.location.href = pricingHref; }); }} style={look.item}>{words.restore}</button>
       <button type="button" data-shipsite-sign-out="true" onClick={leave} style={look.item}>{words.signOut}</button>
     </>
   );
