@@ -89,3 +89,26 @@
 
 /* Paused-sales note under the plan grid. */
 .plan-note { margin: 4px 0 0; color: var(--text-quiet); font-size: 0.95rem; max-inline-size: 80ch; }
+
+/* ---- Plain-text finance resume template blocks ---- */
+.ss-template-item { margin-block: var(--space-s, 16px) var(--space-m, 24px); }
+.ss-template-item > h3 { margin-block-end: 10px; }
+.ss-template-copy { margin-block: 8px 12px; }
+.ss-template-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.ss-template-bar .ss-secondary { min-block-size: 40px; font-size: 0.9rem; }
+.ss-template-note { color: var(--text-quiet); font-size: 0.85rem; }
+.ss-template-text {
+  margin: 0;
+  padding: 20px 22px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 8px);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-inline-size: 100%;
+}
+.ss-template-cta { margin-top: var(--space-s, 16px); }

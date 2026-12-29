@@ -6,7 +6,15 @@
 // label, so nothing else on the page has to change.
 import { useState } from "react";
 
-export default function TemplateCopyBlock({ text, copyLabel }: { text: string; copyLabel: string }) {
+export default function TemplateCopyBlock({
+  text,
+  copyLabel,
+  headerNote,
+}: {
+  text: string;
+  copyLabel: string;
+  headerNote?: string;
+}) {
   const [state, setState] = useState<"idle" | "done" | "failed">("idle");
 
   async function copy() {
@@ -18,19 +26,27 @@ export default function TemplateCopyBlock({ text, copyLabel }: { text: string; c
     }
   }
 
+  const button = (
+    <button
+      type="button"
+      className="ss-secondary"
+      onClick={copy}
+      aria-live="polite"
+    >
+      {state === "done" ? "Copied" : state === "failed" ? "Copy failed — select the text" : copyLabel}
+    </button>
+  );
+
   return (
     <div className="ss-template-copy">
+      {headerNote ? (
+        <div className="ss-template-bar">
+          <span className="ss-template-note">{headerNote}</span>
+          {button}
+        </div>
+      ) : null}
       <pre className="ss-template-text">{text}</pre>
-      <div className="ss-action">
-        <button
-          type="button"
-          className="ss-secondary"
-          onClick={copy}
-          aria-live="polite"
-        >
-          {state === "done" ? "Copied" : state === "failed" ? "Copy failed — select the text" : copyLabel}
-        </button>
-      </div>
+      {headerNote ? null : <div className="ss-action">{button}</div>}
     </div>
   );
 }

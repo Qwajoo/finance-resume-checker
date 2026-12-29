@@ -39,42 +39,61 @@ function linkifyChecker(text: string): ReactNode {
   );
 }
 
+const SECTION_CTAS: Record<string, string> = {
+  template: "Check my finance resume free",
+  "full-template": "Score my filled template on the homepage",
+  "role-investment-banking": "Check my investment banking resume free",
+  "role-private-equity": "Check my private equity resume free",
+  "role-corporate-finance": "Check my corporate finance resume free",
+  "hand-to-checker": "Run the free finance resume check",
+  checklist: "Check my finance resume free",
+};
+
+function isTemplateItem(item: NonNullable<PageSection["items"]>[number]): boolean {
+  return Boolean(item.template) || item.title === "Template text" || item.title.endsWith("— copy everything");
+}
+
 function renderSection(section: PageSection, content: PageContent, t: UiStrings): ReactNode {
+  const items = section.items ?? [];
+  const templateItems = items.filter(isTemplateItem);
+  const noteItems = items.filter((item) => !isTemplateItem(item));
+  const ctaLabel = SECTION_CTAS[section.id];
   return (
     <Section key={section.id} id={section.id} title={section.title}>
       {paragraphs(section.body)}
-      {section.id === "verify" ? (
-        <p className="related-pages">
-          Applying to private equity? Pair this template with the{" "}
-          <a href="/private-equity-resume-checker/">private equity resume checker</a>.
-        </p>
-      ) : null}
-      {section.id === "verify" ? <ResumeScanTool t={t} /> : null}
-      {section.items?.length ? (        section.id === "template" || section.id === "full-template" ? (
-          <div className="ss-points">
-            {section.items.map((item) =>
-              item.title === "Template text" || item.title.endsWith("— copy everything") ? (
-                <div key={item.title} className="ss-point">
-                  <h3>{item.title}</h3>
-                  <TemplateCopyBlock text={item.body} copyLabel="Copy the template" />
-                </div>
-              ) : (
-                <div key={item.title} className="ss-point">
-                  <h3>{item.title}</h3>
-                  <p>{linkifyChecker(item.body)}</p>
-                </div>
-              ),
-            )}
-          </div>
-        ) : (
-          <Points
-            items={section.items.map((item) => ({
-              title: item.title,
-              text: item.body,
-              key: item.title,
-            }))}
+      {templateItems.map((item) => (
+        <div key={item.title} className="ss-template-item">
+          <h3>{item.title}</h3>
+          <TemplateCopyBlock
+            text={item.template ?? item.body}
+            copyLabel={item.copyLabel ?? "Copy the template"}
+            headerNote="Plain text · no tables, text boxes or graphics"
           />
-        )
+        </div>
+      ))}
+      {noteItems.length ? (
+        <Points
+          items={noteItems.map((item) => ({
+            title: item.title,
+            text: item.body,
+            key: item.title,
+          }))}
+        />
+      ) : null}
+      {section.id === "verify" ? (
+        <>
+          <p className="related-pages">
+            Applying to private equity? Pair this template with the{" "}
+            <a href="/private-equity-resume-checker/">private equity resume checker</a>, or run the{" "}
+            <a href="/#tool">free finance resume check on the homepage</a>.
+          </p>
+          <ResumeScanTool t={t} />
+        </>
+      ) : null}
+      {ctaLabel ? (
+        <div className="ss-action-row ss-template-cta">
+          <a className="ss-primary" href="/#tool">{ctaLabel}</a>
+        </div>
       ) : null}
     </Section>
   );
