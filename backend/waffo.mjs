@@ -11,9 +11,11 @@ export function payKeys(env) {
     ? { merchantId: env.PAYMENT_MERCHANT_ID, privateKey: env.PAYMENT_PRIVATE_KEY, mode: "live", storeId: env.WAFFO_STORE_ID ?? null } : null;
   const test = env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY
     ? { merchantId: env.PAYMENT_TEST_MERCHANT_ID, privateKey: env.PAYMENT_TEST_PRIVATE_KEY, mode: "test", storeId: env.WAFFO_STORE_ID ?? null } : null;
-  // Production always charges with the live keys; the preview takes test payments.
+  // Production always charges with the live keys; every other environment
+  // (the preview, local dev) takes test payments only and never falls back to
+  // live merchant credentials.
   if (env.SHIPSITE_ENVIRONMENT === "production") return live;
-  return test ?? live;
+  return test;
 }
 
 function derFromPem(pem) {
@@ -133,7 +135,7 @@ export async function findOrderByRef(keys, ref) {
 export async function listProducts(keys) {
   const data = await graphql(keys,
     `query($storeId: String!) {
-       onetimeProducts(storeId: $storeId) { id name status metadata prices }
+       onetimeProducts(storeId: $storeId) { id name status hasProdVersion metadata prices { currency priceInfo { amount } } }
      }`,
     { storeId: keys.storeId });
   return data?.onetimeProducts ?? [];
