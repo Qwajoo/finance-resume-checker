@@ -89,7 +89,8 @@
 
 /* The hero already closes with a full section-space; the first content section
    doesn't add its own on top of it, so every section boundary is one token. */
-main > .ss-section:first-of-type { padding-block-start: 0; }
+main > .ss-section:first-of-type,
+main > .ss-hero + .ss-section { padding-block-start: 0; margin-block-start: 0; }
 
 /* The drop zone reads as an edge on the panel's own fill, not as a second card.
    Its hover and drag-over tints from the recipe still apply on top. */

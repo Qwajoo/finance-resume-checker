@@ -221,7 +221,7 @@ table caption { caption-side: bottom; text-align: start; color: var(--text-quiet
    page's shared left edge (the kit's content line or centred column moved
    them off it). Prose measures are set together at the foot of this file. */
 main .ss-section[data-reading] > .ss-container { grid-column: feature; }
-main .ss-section[data-reading] > .ss-container > .ss-head { max-inline-size: min(var(--ss-lead, 880px), 50ch); }
+main .ss-section[data-reading] > .ss-container > .ss-head { max-inline-size: var(--ss-measure); }
 /* Four- and five-column tables get real widths and scroll in their frame on a phone. */
 .ss-scroll > table { inline-size: 100%; min-inline-size: 740px; }
 
@@ -287,27 +287,44 @@ body .ss-hero-tool .ss-drop { min-block-size: clamp(8.5rem, 18svh, 12rem); }
   }
 }
 
-/* Reading rhythm and legal measures: 45–90 characters a line, balanced titles. */
+/* Reading rhythm: one heading measure and one reading measure across sections,
+   so stacked headings and paragraphs share one left and one right edge. */
 h1, h2, h3, .ss-title { text-wrap: balance; }
 p, li { text-wrap: pretty; }
-.page-head { max-inline-size: 880px; }
+.page-head { max-inline-size: var(--ss-measure); }
 .page-head .page-lead {
-  max-inline-size: 880px;
+  max-inline-size: var(--ss-measure);
   text-wrap: balance;
 }
-main .ss-section[data-reading] > .ss-container > .ss-flow,
-.ss-flow {
-  max-inline-size: min(100%, 50ch);
-}
-/* Reading sections without an aside or index keep one 50ch prose column on
-   the page edge; LegalDoc never leaves the kit's empty index track beside it. */
-main .ss-section[data-reading]:not([data-brief]) > .ss-container,
-main .legal-doc > section.ss-section[data-reading] > .ss-container {
-  display: block;
-  inline-size: min(100%, 50ch);
+main > .ss-section > .ss-container {
+  inline-size: min(100%, var(--ss-measure));
   margin-inline: 0;
 }
-main .ss-section[data-reading]:not([data-brief]) > .ss-container > .ss-flow,
-main .legal-doc > section.ss-section[data-reading] > .ss-container > .ss-flow {
+main > .ss-section > .ss-container > .ss-head,
+main > .ss-section > .ss-container > .ss-body,
+main > .ss-section > .ss-container > .ss-body > .ss-flow,
+main > .ss-section > .ss-container > .ss-flow,
+main .ss-section > .ss-container > .ss-head,
+main .ss-section > .ss-container > .ss-flow,
+.ss-flow {
+  inline-size: 100%;
   max-inline-size: 100%;
+}
+main > .ss-section > .ss-container > .ss-head > :where(h2, h3, .ss-lead),
+main > .ss-section .ss-body > .ss-flow > p,
+main > .ss-section > .ss-container > .ss-flow > p,
+.ss-flow > p {
+  max-inline-size: 100%;
+}
+main > .ss-section[data-brief] > .ss-container,
+main .ss-section[data-reading]:not([data-brief]) > .ss-container,
+main .legal-doc > section.ss-section[data-reading] > .ss-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ss-group);
+  inline-size: min(100%, var(--ss-measure));
+  margin-inline: 0;
+}
+main .legal-doc > section.ss-section[data-reading] > .ss-container {
+  inline-size: min(100%, 46rem);
 }
