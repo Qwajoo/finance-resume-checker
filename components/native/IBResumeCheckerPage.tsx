@@ -77,7 +77,7 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
               {section.items.map((item) => (
                 <tr key={item.title}>
                   <th scope="row">{item.title}</th>
-                  <td>{item.body}</td>
+                  <td>{inline(item.body)}</td>
                 </tr>
               ))}
             </tbody>
