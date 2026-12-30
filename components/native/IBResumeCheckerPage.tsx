@@ -70,7 +70,20 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
           </p>
         </>
       ) : null}
-      {section.items?.length ? (
+      {section.items?.length && (section.id === "tool" || section.id === "industry-lexicon") ? (
+        <div className="ss-scroll">
+          <table>
+            <tbody>
+              {section.items.map((item) => (
+                <tr key={item.title}>
+                  <th scope="row">{item.title}</th>
+                  <td>{item.body}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : section.items?.length ? (
         <Points
           items={section.items.map((item) => ({ title: item.title, text: item.body, key: item.title }))}
         />

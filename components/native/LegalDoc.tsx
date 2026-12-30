@@ -15,9 +15,20 @@ function paragraphs(text: string): ReactNode[] {
 }
 
 function renderSection(section: PageSection): ReactNode {
+  const body =
+    section.id === "how-to-request"
+      ? (() => {
+          const sentences = section.body.split(/(?<=\.)\s+/).filter((part) => part.trim().length > 0);
+          const chunks: string[] = [];
+          for (let i = 0; i < sentences.length; i += 2) {
+            chunks.push(sentences.slice(i, i + 2).join(" "));
+          }
+          return chunks.map((part, index) => <p key={index}>{inline(part)}</p>);
+        })()
+      : paragraphs(section.body);
   return (
     <Section key={section.id} id={section.id} title={section.title}>
-      {paragraphs(section.body)}
+      {body}
       {section.steps?.length ? (
         <Points
           ordered

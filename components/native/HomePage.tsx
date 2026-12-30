@@ -6,7 +6,7 @@
 // itself is the shared ResumeScanTool (the IB tool_variant page runs the same
 // engine preset to its role); the copy below the tool renders from
 // content/home.json in its approved order.
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import {
   Closing,
   Faq,
@@ -49,7 +49,27 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
     <Section key={section.id} id={section.id === "tool" ? "tool-section" : section.id} title={section.title}>
       {paragraphs(section.body)}
       {section.id === "paid" ? <RewriteTool t={t} /> : null}
-      {section.steps?.length ? (
+      {section.steps?.length && section.id === "worked-example" ? (
+        <div className="ss-scroll">
+          <table>
+            <tbody>
+              {section.steps.map((step) => (
+                <tr key={step.title}>
+                  <th scope="row">{step.title}</th>
+                  <td>
+                    {step.body.split("\n").map((line, lineIndex, all) => (
+                      <Fragment key={lineIndex}>
+                        {line}
+                        {lineIndex < all.length - 1 ? <br /> : null}
+                      </Fragment>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : section.steps?.length ? (
         <Points
           ordered
           items={section.steps.map((step) => ({ title: step.title, text: step.body, key: step.title }))}
