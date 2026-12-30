@@ -43,6 +43,9 @@ const paragraphNodes = (text: string): ReactNode[] =>
 function renderSection(section: PageSection, isLast: boolean): ReactNode {
   return (
     <Section key={section.id} id={section.id} title={section.title}>
+      {(section.anchors ?? []).map((anchor) => (
+        <span key={anchor} id={anchor} />
+      ))}
       {paragraphNodes(section.body)}
       {section.items?.length ? (
         <Points

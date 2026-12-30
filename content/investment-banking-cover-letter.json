@@ -16,12 +16,12 @@
   ],
   "sections": [
     {
-      "id": "cover-letter-vs-resume",
+      "id": "what-the-letter-adds",
       "title": "Cover Letter vs. Resume: Motivation and Judgment vs. Quantified Evidence",
       "body": "An investment banking cover letter complements the resume by explaining motivation (why bank, why group, why you) and judgment, while the resume delivers quantified evidence.\n\nIn a screening stack the two documents work as a pair, never as copies of each other. A resume bullet proves output — a valuation range, a model built, a pitchbook section delivered — but it cannot explain a trade-off or why a generalist desk fits your sector thesis. The letter supplies that context in a few short paragraphs, giving a recruiter a reason to read your bullets more closely.\n\nKnow where our own tooling stops: our checker checks the resume only, not the cover letter. Run your companion CV through the investment banking resume checker at /investment-banking-resume-checker/ to grade its score, ATS rules and bullet evidence before sending; the letter's argument itself remains yours to write and verify. You can also compare your resume's layout against an investment banking resume example so the pair reads as one coherent application."
     },
     {
-      "id": "four-paragraph-structure",
+      "id": "paragraph-structure",
       "title": "The 4-Paragraph IB Cover Letter Structure",
       "body": "The four-paragraph model is a clean alternative to five-paragraph templates that split bank and group motivation into separate blocks. Merge bank and group reasons in paragraph two, or fold group reasons into why-you in paragraph three — either way, keep all three motivations clear. Keep an ib cover letter under one page — roughly 250 to 350 words, three to four compact paragraphs and no subheadings.\n\nReplace every bracketed placeholder below with facts verified from bank materials, deal announcements or your own work — never send brackets or invented specifics.",
       "items": [
@@ -71,7 +71,8 @@
       ]
     },
     {
-      "id": "what-not-to-copy-and-format-mistakes",
+      "id": "common-mistakes",
+      "anchors": ["length-tone-formatting"],
       "title": "What Not to Copy From Your Resume & Common IB Cover Letter Mistakes",
       "body": "The most practical investment banking cover letter tips are subtraction rules: cut anything the reader can get faster from your resume, and cut anything you could paste unchanged into an application to another bank. Apply the concrete fix beside each common mistake below.",
       "items": [
@@ -110,7 +111,8 @@
       ]
     },
     {
-      "id": "check-your-resume-before-sending",
+      "id": "pre-submission-check",
+      "anchors": ["send-ready-workflow"],
       "title": "Before You Send: Check Your Companion Resume's Score and Keywords",
       "body": "Before you upload the pair, run your companion IB resume through our browser-local investment banking resume checker at /investment-banking-resume-checker/. It gives a free score from 0 to 100 against 12 ATS rules plus item-by-item fix suggestions, parsing PDF or DOCX locally so your file is never uploaded. It grades the resume only — use it to make sure the quantified evidence backing your letter holds up.",
       "items": [

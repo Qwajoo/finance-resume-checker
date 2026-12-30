@@ -80,15 +80,23 @@
 }
 
 /* ---- Reading measure everywhere (the kit caps prose only inside reading sections) ---- */
-.ss-flow > p { max-inline-size: 80ch; }
-.ss-faq-item > :not(summary) { max-inline-size: 80ch; }
+/* The font's ch unit is ~13px here, so 80ch would be 1040px (~98 chars a line).
+   The measure token is a fixed width instead: 46rem ≈ 68 chars at the reading size. */
+:root { --ss-measure: 46rem; }
+.ss-flow > p { max-inline-size: var(--ss-measure); }
+.ss-faq-item > :not(summary) { max-inline-size: var(--ss-measure); }
+.ss-field-hint { max-inline-size: var(--ss-measure); }
+
+/* The hero already closes with a full section-space; the first content section
+   doesn't add its own on top of it, so every section boundary is one token. */
+main > .ss-section:first-of-type { padding-block-start: 0; }
 
 /* The drop zone reads as an edge on the panel's own fill, not as a second card.
    Its hover and drag-over tints from the recipe still apply on top. */
 .ss-tool .ss-drop { background: transparent; }
 
 /* Paused-sales note under the plan grid. */
-.plan-note { margin: 4px 0 0; color: var(--text-quiet); font-size: 0.95rem; max-inline-size: 80ch; }
+.plan-note { margin: 4px 0 0; color: var(--text-quiet); font-size: 0.95rem; max-inline-size: var(--ss-measure); }
 
 /* ---- Plain-text finance resume template blocks ---- */
 .ss-template-item { margin-block: var(--space-s, 16px) var(--space-m, 24px); }
