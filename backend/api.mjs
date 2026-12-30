@@ -444,8 +444,32 @@ async function apiPlan(env, request) {
   });
 }
 
+function safeReturnTo(raw) {
+  if (typeof raw !== "string" || !raw || raw.length > 2048) return "/";
+  if (!raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/\\")) return "/";
+  if (/[\\\x00-\x1f\x7f]/.test(raw)) return "/";
+  return raw;
+}
+
+function oauthClearCookie(name) {
+  return `${name}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+}
+
+function googleFailureRedirect(url, returnTo, clearHint = true) {
+  const target = new URL(safeReturnTo(returnTo), url.origin);
+  target.searchParams.set("signin", "error");
+  const headers = new Headers({ Location: target.toString(), "Cache-Control": "no-store" });
+  headers.append("Set-Cookie", oauthClearCookie("frc_oauth_state"));
+  headers.append("Set-Cookie", oauthClearCookie("frc_oauth_return"));
+  if (clearHint) {
+    headers.append("Set-Cookie", `shipsite_session_hint=; Path=/; Secure; SameSite=Lax; Max-Age=0`);
+  }
+  return new Response(null, { status: 302, headers });
+}
+
 function googleStart(env, url, request) {
   if (!signInReady(env)) return signInUnavailable(request, url);
+  const returnTo = safeReturnTo(url.searchParams.get("returnTo"));
   const state = crypto.randomUUID().replace(/-/g, "");
   const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   redirect.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -453,13 +477,11 @@ function googleStart(env, url, request) {
   redirect.searchParams.set("response_type", "code");
   redirect.searchParams.set("scope", "openid email");
   redirect.searchParams.set("state", state);
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: redirect.href,
-      "Set-Cookie": `frc_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
-    },
-  });
+  redirect.searchParams.set("prompt", "select_account");
+  const headers = new Headers({ Location: redirect.href, "Cache-Control": "no-store" });
+  headers.append("Set-Cookie", `frc_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  headers.append("Set-Cookie", `frc_oauth_return=${encodeURIComponent(returnTo)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`);
+  return new Response(null, { status: 302, headers });
 }
 
 function decodeJwtPayload(token) {
@@ -471,41 +493,54 @@ function decodeJwtPayload(token) {
 
 async function googleCallback(env, request, url) {
   if (!signInReady(env)) return signInUnavailable(request, url);
-  if (!db(env)) return json({ error: "storage_unavailable" }, 503);
-  const code = url.searchParams.get("code") ?? "";
-  const state = url.searchParams.get("state") ?? "";
-  const cookieState = request.headers.get("Cookie")?.match(/(?:^|;\s*)frc_oauth_state=([a-f0-9]+)/i)?.[1] ?? "";
-  if (!code || !state || state !== cookieState) return json({ error: "bad_request", detail: "state" }, 400);
-  const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      code,
-      client_id: env.GOOGLE_CLIENT_ID,
-      client_secret: env.GOOGLE_CLIENT_SECRET,
-      redirect_uri: `${url.origin}/api/auth/google/callback`,
-      grant_type: "authorization_code",
-    }),
-  });
-  if (!tokenResponse.ok) throw new Error(`google_token_${tokenResponse.status}`);
-  const token = await tokenResponse.json();
-  const payload = decodeJwtPayload(token.id_token ?? "");
-  const accountId = String(payload.sub ?? "");
-  const email = String(payload.email ?? "");
-  if (!accountId || !email) return json({ error: "bad_request", detail: "id_token" }, 400);
-  const sessionId = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
-  const expiresAt = Date.now() + SESSION_TTL_SECONDS * 1000;
-  await db(env)
-    .prepare("INSERT INTO sessions (id, account_id, email, expires_at) VALUES (?, ?, ?, ?)")
-    .bind(sessionId, accountId, email, expiresAt)
-    .run();
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: `${url.origin}/`,
-      "Set-Cookie": sessionCookie(sessionId, SESSION_TTL_SECONDS),
-    },
-  });
+  const returnTo = safeReturnTo(readCookieValue(request, "frc_oauth_return"));
+  try {
+    if (!db(env)) return googleFailureRedirect(url, returnTo);
+    const code = url.searchParams.get("code") ?? "";
+    const state = url.searchParams.get("state") ?? "";
+    const cookieState = readCookieValue(request, "frc_oauth_state") ?? "";
+    if (!code || !state || !cookieState || state !== cookieState) {
+      return googleFailureRedirect(url, returnTo);
+    }
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${url.origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+    if (!tokenResponse.ok) return googleFailureRedirect(url, returnTo);
+    const token = await tokenResponse.json();
+    if (!token || typeof token.id_token !== "string" || !token.id_token) {
+      return googleFailureRedirect(url, returnTo);
+    }
+    const payload = decodeJwtPayload(token.id_token);
+    const accountId = String(payload?.sub ?? "");
+    const email = String(payload?.email ?? "");
+    if (!accountId || !email) return googleFailureRedirect(url, returnTo);
+    const sessionId = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+    const expiresAt = Date.now() + SESSION_TTL_SECONDS * 1000;
+    const inserted = await db(env)
+      .prepare("INSERT INTO sessions (id, account_id, email, expires_at) VALUES (?, ?, ?, ?)")
+      .bind(sessionId, accountId, email, expiresAt)
+      .run();
+    if (inserted && inserted.success === false) return googleFailureRedirect(url, returnTo);
+    const headers = new Headers({
+      Location: new URL(returnTo, url.origin).toString(),
+      "Cache-Control": "no-store",
+    });
+    headers.append("Set-Cookie", sessionCookie(sessionId, SESSION_TTL_SECONDS));
+    headers.append("Set-Cookie", oauthClearCookie("frc_oauth_state"));
+    headers.append("Set-Cookie", oauthClearCookie("frc_oauth_return"));
+    headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=${SESSION_TTL_SECONDS}`);
+    return new Response(null, { status: 302, headers });
+  } catch {
+    return googleFailureRedirect(url, returnTo);
+  }
 }
 
 async function apiRewrite(env, request) {

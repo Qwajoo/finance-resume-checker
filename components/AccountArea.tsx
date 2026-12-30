@@ -22,7 +22,7 @@
 // home page when the request is a browser navigation (a form post or link, an Accept for text/html, no fetch
 // marker), so signing out never leaves a raw {"ok":true} page on screen; a fetch keeps the JSON answer.
 
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
@@ -194,6 +194,130 @@ function loginStarted() {
   } catch { /* ignore offline */ }
 }
 
+type AuthNotice = { message: string; showRetry: boolean } | null;
+
+/** Shared Google-link feedback: immediate "Signing in…" state, duplicate-click guard, 15s timeout recovery, and ?signin= notices. */
+function useGoogleSignIn(here: string) {
+  const [busy, setBusy] = useState(false);
+  const [timeoutMessage, setTimeoutMessage] = useState(false);
+  const [authError, setAuthError] = useState<"unavailable" | "error" | null>(null);
+  const busyRef = useRef(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearTimer = useCallback(() => {
+    if (timerRef.current !== null) { clearTimeout(timerRef.current); timerRef.current = null; }
+  }, []);
+
+  const resetBusy = useCallback(() => {
+    busyRef.current = false;
+    clearTimer();
+    setBusy(false);
+  }, [clearTimer]);
+
+  const readSigninParam = useCallback(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const value = params.get("signin");
+      if (value !== "unavailable" && value !== "error") return;
+      setAuthError(value);
+      params.delete("signin");
+      const query = params.toString();
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+    } catch { /* ignore history errors */ }
+  }, []);
+
+  useEffect(() => {
+    readSigninParam();
+    const onPageShow = () => { resetBusy(); setTimeoutMessage(false); readSigninParam(); };
+    window.addEventListener("pageshow", onPageShow);
+    return () => { window.removeEventListener("pageshow", onPageShow); clearTimer(); };
+  }, [readSigninParam, resetBusy, clearTimer]);
+
+  const onGoogleClick = useCallback((event: ReactMouseEvent<HTMLAnchorElement>) => {
+    // Never preventDefault the first click: the browser navigates straight to OAuth.
+    // Only swallow extra rapid clicks after navigation has already started.
+    if (busyRef.current) { event.preventDefault(); return; }
+    busyRef.current = true;
+    setBusy(true);
+    setTimeoutMessage(false);
+    setAuthError(null);
+    loginStarted();
+    clearTimer();
+    timerRef.current = setTimeout(() => {
+      busyRef.current = false;
+      timerRef.current = null;
+      setBusy(false);
+      setTimeoutMessage(true);
+    }, 15000);
+  }, [clearTimer]);
+
+  const cleanPath = (() => {
+    const raw = here && here.startsWith("/") && here.charCodeAt(1) !== 47 ? here : "/";
+    const qIndex = raw.indexOf("?");
+    if (qIndex < 0) return raw.split("#")[0] || "/";
+    const pathname = raw.slice(0, qIndex).split("#")[0] || "/";
+    const hashIndex = raw.indexOf("#", qIndex);
+    const params = new URLSearchParams(raw.slice(qIndex + 1, hashIndex > qIndex ? hashIndex : undefined));
+    params.delete("signin");
+    const query = params.toString();
+    return `${pathname}${query ? `?${query}` : ""}`;
+  })();
+  const retryHref = `/api/auth/google/start?returnTo=${encodeURIComponent(cleanPath)}`;
+  const notice: AuthNotice = timeoutMessage
+    ? { message: "Google sign-in didn't open. Click Sign in to try again.", showRetry: true }
+    : authError === "unavailable"
+      ? { message: "Google sign-in isn't available right now. Please try again in a moment.", showRetry: true }
+      : authError === "error"
+        ? { message: "Google sign-in couldn't be completed. Please try again.", showRetry: true }
+        : null;
+  const dismissNotice = useCallback(() => { setTimeoutMessage(false); setAuthError(null); }, []);
+
+  return { busy, notice, dismissNotice, onGoogleClick, retryHref };
+}
+
+const signInFeedbackStyle: CSSProperties = {
+  position: "absolute",
+  insetInlineEnd: 0,
+  top: "calc(100% + 8px)",
+  zIndex: 60,
+  display: "flex",
+  flexWrap: "wrap",
+  alignItems: "center",
+  gap: "8px",
+  maxWidth: "min(340px, 90vw)",
+  padding: "10px 12px",
+  border: "1px solid var(--line, rgba(127, 127, 127, 0.35))",
+  borderRadius: "var(--radius-control, 10px)",
+  background: "var(--surface, Canvas)",
+  color: "var(--text, CanvasText)",
+  boxShadow: "0 10px 28px rgba(0, 0, 0, 0.14)",
+  fontSize: "0.875rem",
+  lineHeight: 1.4,
+};
+
+function GoogleSignInFeedback({ busy, notice, dismissNotice, onGoogleClick, retryHref, inline = false }: {
+  busy: boolean;
+  notice: AuthNotice;
+  dismissNotice: () => void;
+  onGoogleClick: (event: ReactMouseEvent<HTMLAnchorElement>) => void;
+  retryHref: string;
+  inline?: boolean;
+}) {
+  const message = busy ? "Signing in…" : notice?.message ?? "";
+  if (!message) return null;
+  return (
+    <div role="status" aria-live="polite" style={inline ? { ...signInFeedbackStyle, position: "static", insetInlineEnd: "auto", top: "auto", boxShadow: "none" } : signInFeedbackStyle}>
+      <span>{message}</span>
+      {!busy && notice?.showRetry ? (
+        <>
+          <a href={retryHref} onClick={onGoogleClick} style={{ fontWeight: 600, color: "var(--accent, inherit)", textDecoration: "underline", whiteSpace: "nowrap" }}>Try again</a>
+          <button type="button" onClick={dismissNotice} aria-label="Dismiss sign-in notice" style={{ border: 0, background: "transparent", color: "inherit", cursor: "pointer", font: "inherit", padding: "0 2px" }}>&times;</button>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
 type Options = { email?: boolean; google?: string };
 type Identity = {
   initialize(config: { client_id: string; nonce: string; auto_select: false; callback: (data: {credential?:string}) => void }): void;
@@ -209,6 +333,7 @@ export function ContinueHere({ here, options, googleReady, words }: {
   const [visible, show] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const googleLogin = useGoogleSignIn(here);
   const emailRequest = useRef<AbortController | null>(null);
   useEffect(() => () => emailRequest.current?.abort(), []);
   const title = useId();
@@ -259,8 +384,13 @@ export function ContinueHere({ here, options, googleReady, words }: {
           <strong id={title}>{words.signIn}</strong>
           <button type="button" aria-label={words.close} style={{border:0,borderRadius:"50%",width:36,height:36,background:"#f1f4f6",color:"#223344",fontSize:22,cursor:"pointer"}} onClick={() => modal.current?.close()}>&times;</button>
         </div>
-        {googleReady && <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted}
-          style={{...look.signIn,justifyContent:"center"}}>{words.google}</a>}
+        {googleReady && (
+          <>
+            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={googleLogin.onGoogleClick} aria-busy={googleLogin.busy}
+              style={{...look.signIn,justifyContent:"center"}}>{googleLogin.busy ? "Signing in…" : words.google}</a>
+            <GoogleSignInFeedback {...googleLogin} inline />
+          </>
+        )}
         {options.email && <form style={{display:"grid",gap:10}} onSubmit={async e=>{
           e.preventDefault();
           if (busy) return;
@@ -312,6 +442,7 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", escape); };
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
+  const googleLogin = useGoogleSignIn(here);
 
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
@@ -319,8 +450,9 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {account.status === "loading" || ready
           ? /* The owner (2026): one Sign in control, straight to the Google account chooser — no modal, no second button, clickable from first paint. */
-            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
+            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={googleLogin.onGoogleClick} aria-busy={googleLogin.busy} style={{ ...look.signIn, gap: "8px" }}>{googleLogin.busy ? "Signing in…" : words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" onClick={loginStarted} style={{ ...look.signIn, ...look.disabled }}>{words.comingSoon}</button>}
+        <GoogleSignInFeedback {...googleLogin} inline={layout === "list"} />
       </div>
     );
   }
