@@ -28,6 +28,7 @@
     },
     {
       "id": "how-to-use",
+      "anchors": ["section-order"],
       "title": "How to use this finance resume template",
       "body": "The template is deliberately plain: a single column of text an applicant tracking system reads in one pass.",
       "items": [
@@ -47,6 +48,7 @@
     },
     {
       "id": "full-template",
+      "anchors": ["template"],
       "title": "A complete finance resume template with certifications, ready to copy",
       "body": "The block below is a complete finance resume template with certifications: one page, single column, standard headings, reverse-chronological experience and quantified bullets. Copy everything, replace the placeholders with your own verified detail, and keep the headings and line breaks exactly where they are, because the parser assigns every line to a section by its position in the file. If you need a shorter version, delete bullets from the bottom of each experience block; never delete a heading, since every recognised heading scores under the checker's heading rule.",
       "items": [
@@ -116,6 +118,7 @@
     },
     {
       "id": "ats-formatting-rules",
+      "anchors": ["parsing-breakers"],
       "title": "Hard ATS formatting rules for each block of the template",
       "body": "Structure alone is not enough: each block of an ats friendly finance resume has its own formatting rules, and parsers fail resumes block by block, not page by page. These are the hard rules the checker's parsing rules enforce on the header, education, experience and skills sections. Follow them as you fill the template in, and most structural findings on a scan will pass on the first run.",
       "items": [
@@ -205,6 +208,7 @@
     },
     {
       "id": "checklist",
+      "anchors": ["verify"],
       "title": "Final checklist before you send it",
       "body": "Run down this list after your last edit and before you submit the application.",
       "items": [
