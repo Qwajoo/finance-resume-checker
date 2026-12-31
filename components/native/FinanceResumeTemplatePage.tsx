@@ -60,6 +60,9 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
   const ctaLabel = SECTION_CTAS[section.id];
   return (
     <Section key={section.id} id={section.id} title={section.title}>
+      {(section.anchors ?? []).map((anchor) => (
+        <span key={anchor} id={anchor} />
+      ))}
       {paragraphs(section.body)}
       {templateItems.map((item) => (
         <div key={item.title} className="ss-template-item">

@@ -303,7 +303,66 @@
           "title": "Season Pass — $29 once",
           "body": "30 targeted AI rewrites valid for 90 days, plus re-flow exports of your resume as a local DOCX throughout the 90-day pass. Nothing renews and the rewrites do not expire at month end. Exports run on your own device, so your file never leaves it."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Free scan, Single Polish and Season Pass compared",
+        "columns": [
+          "What you get",
+          "Free",
+          "Single Polish",
+          "Season Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$9.90 once",
+              "$29 for 90 days"
+            ]
+          },
+          {
+            "cells": [
+              "Rule-based scan and findings",
+              "12 rules",
+              "12 rules",
+              "12 rules"
+            ]
+          },
+          {
+            "cells": [
+              "Cloud AI rewrites of flagged bullets",
+              "—",
+              "1 full deep diagnosis, all flagged bullets",
+              "30 targeted rewrites in 90 days"
+            ]
+          },
+          {
+            "cells": [
+              "Strict one-page .docx export",
+              "—",
+              "Yes, native, Wall Street standard",
+              "Yes, plus free local re-exports while active"
+            ]
+          },
+          {
+            "cells": [
+              "Full PDF diagnostic report",
+              "—",
+              "Yes",
+              "Yes"
+            ]
+          },
+          {
+            "cells": [
+              "Valid for",
+              "Always",
+              "One-time, rewrites never expire",
+              "90 days"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "faq",
