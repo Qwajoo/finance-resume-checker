@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Built for banking applications",
-      "body": "Banking recruiters reject a resume in seconds, usually for a formatting or wording fault a human never names. This page runs the finance resume checker with that screening in mind: it flags what an investment banking resume most often loses points for, then returns the finding in plain words with a rule-based fix. The general [free finance resume score](/) explains each of the 12 rules in detail.",
+      "body": "Banking recruiters reject a resume in seconds, usually for a formatting or wording fault a human never names. This page runs the finance resume checker with that screening in mind: it flags what an investment banking resume most often loses points for, then returns the finding in plain words with a rule-based fix. The general [free finance resume score](/) explains each of the 12 rules in detail. Every scan runs locally, so an investment banking resume can be revised and rescaned until every rule passes.",
       "items": [
         {
           "title": "What the scan flags first",
@@ -60,9 +60,102 @@
       "body": "Short answers to the four things candidates most often ask before they scan a file here."
     },
     {
+      "id": "checker-lens",
+      "title": "How this investment banking resume checker reads your file",
+      "body": "An investment banking resume checker does two jobs at once. First it reads the file the way an applicant tracking system does: a single column of text, standard headings, consistent dates, so nothing in your banking resume is lost between the PDF and the recruiter's screen. Second it grades the wording itself: whether deal work is specific, whether numbers carry scale, and whether verbs describe what you owned rather than what you stood beside. The checker on this page runs 12 published rules in your browser, scores the resume from 0 to 100 and returns a suggested fix for every finding.",
+      "items": [
+        {
+          "title": "What the checker flags first",
+          "body": "Format faults come first, because a banking resume a parser cannot read never reaches a human. The checker then turns to substance: generic verbs such as supported or assisted, bullets that name a deal without your contribution, and numbers without scale. Each finding names the rule, quotes the problem line and proposes a rewrite a reviewer can compare against the original."
+        },
+        {
+          "title": "What a banking resume checker cannot judge",
+          "body": "No automated tool verifies that a transaction figure is accurate or that your role was as senior as it sounds. The checker tests wording, structure and internal consistency; the interview tests the rest. Treat a high score as proof the file is readable and specific, not as an endorsement of every claim in it."
+        },
+        {
+          "title": "Investment banking context beats keyword stuffing",
+          "body": "The same bullet reads differently across desks: quantified process volume impresses in coverage, valuation depth impresses in product groups, creditor negotiations impress in restructuring. This checker interprets wording in that context instead of matching a generic keyword list, which is where most free resume checkers stop."
+        }
+      ]
+    },
+    {
+      "id": "banking-resume-length",
+      "title": "Investment banking resume length and structure, checked",
+      "body": "The one-page rule still governs investment banking recruiting for analysts and associates, and it is the first structural expectation the checker applies to a banking resume. Two pages are tolerated only for senior candidates with a decade of deal sheet behind them; a two-page analyst resume usually hides thin bullets behind volume. Order matters as much as length: contacts, summary, experience, education, skills, then certifications, each under the standard heading a parser expects. The investment banking resume checker grades every one of those structural decisions.",
+      "items": [
+        {
+          "title": "One page or two?",
+          "body": "Analyst and associate candidates: one page, no exceptions. Recruiters read hundreds of banking resumes a week and expect discipline in the file to mirror discipline on the desk. If your draft spills onto a second page, cut the weakest bullet, not the margins."
+        },
+        {
+          "title": "The order banking recruiters expect",
+          "body": "Contacts at the top as plain text, a summary of two or three lines, EXPERIENCE above EDUCATION once you hold a full-time role, then SKILLS and CERTIFICATIONS. Education leads only for students and summer analyst applicants."
+        },
+        {
+          "title": "Coursework and GPA on a campus banking resume",
+          "body": "If you are applying from campus, lead with education: degree, institution, expected graduation, GPA above roughly 3.5, and finance-relevant coursework. Move experience up as soon as you have internships to describe, and describe each one with deal type and your own contribution."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Six mistakes the investment banking resume checker catches most",
+      "body": "Most banking resumes fail for the same handful of reasons, and every one of them comes back as a named finding with a suggested fix rather than a vague warning.",
+      "items": [
+        {
+          "title": "Decorative layouts",
+          "body": "Two-column templates, text boxes and skill-rating bars survive design school and die at the parser. A banking resume rebuilt on a single column keeps every line, and the layout finding clears on the next scan."
+        },
+        {
+          "title": "Process without contribution",
+          "body": "“Worked on a $2 billion sale” names a deal but not you. Name the workstream you owned — model, diligence, data room, buyer outreach — and the investment banking resume checker stops flagging the line."
+        },
+        {
+          "title": "Numbers without scale",
+          "body": "A number proves nothing until its unit and base are clear: $2 billion is a mandate, 15% is a margin, 40 is a buyer count. The checker asks for the figure that makes the claim checkable."
+        },
+        {
+          "title": "Buzzword summaries",
+          "body": "“Results-driven finance professional” describes nobody in particular. A banking summary should name the desk, the years, the aggregate transaction exposure and the modeling toolkit in under 45 words."
+        },
+        {
+          "title": "Inconsistent dates",
+          "body": "Mixing “May 2023” with “05/2023” fails the date-style rule and makes recruiters re-derive your timeline. One Month YYYY format on every role of your banking resume clears it."
+        },
+        {
+          "title": "Acronyms with no expansion",
+          "body": "LBO, DCF, CIM and IRR belong on a banking resume, but spell each out on first use — leveraged buyout (LBO) — so both the parser and the human screen match the term."
+        }
+      ]
+    },
+    {
+      "id": "banking-keywords",
+      "title": "Banking resume keywords the checker looks for",
+      "body": "A banking resume is read twice: once by software matching the posting's terms, once by an investment banking recruiter who knows which terms are cheap talk. The checker's keyword rule grades whether the truthful language of your resume aligns with the vocabulary an investment banking posting repeats — not whether you repeated it most. Terms belong inside specific bullets, next to the work they describe.",
+      "items": [
+        {
+          "title": "Transaction vocabulary",
+          "body": "Sell-side, buy-side, mandate, CIM, data room, buyer outreach, accretion/dilution, precedent transactions. Each term earns its place only when the banking resume bullet names what you did with it: drafted the CIM section, ran the data room, built the accretion/dilution case."
+        },
+        {
+          "title": "Modeling vocabulary",
+          "body": "Three-statement model, DCF, comparable companies, sensitivity tables, scenario analysis. The checker flags the claim “strong financial modeling skills” precisely because a modeling verb plus a model type plus a deal is checkable and the claim is not."
+        },
+        {
+          "title": "Placement beats repetition",
+          "body": "Repeating a term across bullets does not raise a real screen's opinion of you; a banker reading the tenth repetition of “dynamic” stops reading. Put each term where the work is, spell out acronyms once, and let the checker confirm the balance."
+        }
+      ]
+    },
+    {
+      "id": "from-banking-to-finance",
+      "title": "From the banking check to the wider finance resume checker",
+      "body": "The checker on this page presets the same engine with banking wording, but the engine itself is the site's finance resume checker, free and account-free on the homepage. If your target list stretches beyond banking — private equity, asset management, corporate finance or quant — check the same file with the general finance resume check, then with the private equity resume checker for buy-side applications. The 12 rules never change; only the vocabulary the fix suggestions push toward does. And because every scan runs locally, you can move between the banking lens and the finance lens without uploading your resume anywhere."
+    },
+    {
       "id": "rescan",
       "title": "Scan your banking resume",
-      "body": "Choose a PDF or DOCX first, then scan: 12 investment banking ATS rules, scored free in your browser."
+      "body": "Choose a PDF or DOCX first, then scan: 12 investment banking ATS rules, scored free in your browser.\n\nAn investment banking application rarely fails on one rule alone — the findings compound. A summary without deal vocabulary, bullets without transaction sizes and a skills line without the model names the investment desk expects read together as a candidate who has never sat on a live mandate, whatever the headline title says. Fix the findings in the order the investment banking checker lists them, re-export and rescan: most candidates reach a clean score in two passes. Confirm each transaction name follows the desk convention — target first, acquirer second, size with a unit — because that convention is one of the twelve investment rules the scan grades. If the same finding returns after a fix, the cause is usually the file itself: a rebuilt layout that reintroduced a table or moved education above experience. Re-export from the corrected source file, not the previously graded PDF."
     }
   ],
   "faq": [
@@ -81,6 +174,22 @@
     {
       "question": "What if a finding looks wrong for my situation?",
       "answer": "The 12 rules are general finance conventions and cannot know your desk's own preferences. If a finding contradicts a standard you know, write to us through the form on the contact page with the sentence it flagged and what you expected, and it will be reviewed."
+    },
+    {
+      "question": "How long should an investment banking resume be?",
+      "answer": "One page for analysts and associates, with the section order recruiters expect: contacts, summary, experience, education, skills, certifications. The investment banking resume checker on this page applies the same one-page and heading rules to your banking resume, so a length problem comes back as a finding with the exact lines to cut."
+    },
+    {
+      "question": "Can a finance resume checker help a consulting or accounting candidate move into banking?",
+      "answer": "Yes, as a first filter. The checker cannot give you deal experience, but it makes sure the banking resume you do send parses cleanly and states transaction-adjacent work specifically — valuations you built, diligence you supported, models you owned. Translating consulting and audit bullets into that evidence is exactly what the fix suggestions push toward."
+    },
+    {
+      "question": "Does the checker upload or store my investment banking resume?",
+      "answer": "No. Parsing and scoring run entirely in your browser; the file never leaves your device and no account is needed. That holds for the banking preset on this page and for the general finance resume check on the homepage."
+    },
+    {
+      "question": "Does the investment banking checker penalize a file longer than one page?",
+      "answer": "Length alone does not fail a candidate: the twelve investment rules grade structure, not page count, and a dense but single-column file with every heading recognisable scores the same whether it stops at one page or spills onto a second. What the scan catches is what extra length usually causes — education pushed above experience, bullets that lose their action verbs, and skills wrapped into a second column to save space. Keep an investment banking file to one page by cutting the weakest bullet from each role instead of shrinking the layout, then re-run the scan; if a finding survives the re-export, it is a structure problem, not a length problem, and no amount of trimming fixes it."
     }
   ],
   "schema": {

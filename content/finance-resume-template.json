@@ -18,74 +18,37 @@
     {
       "id": "why-structure",
       "title": "The structure an ATS can actually read",
-      "body": "An applicant tracking system reads your resume in one pass: it extracts text top to bottom, assigns each line to a section, and scores or filters you before any human opens the file. That pass only works on a single-column, one-page resume in plain, selectable text. Every rule the checker grades — layout, headings, dates, contacts, file type, bullet wording — assumes that shape.",
+      "body": "An applicant tracking system reads your resume in one pass: it extracts text top to bottom, assigns each line to a section, and scores or filters you before any human opens the file. Every rule the checker grades— layout, headings, dates, contacts, file type, bullet wording— assumes that shape.",
       "items": [
         {
           "title": "Why image-based \"free\" templates cannot prove anything",
-          "body": "Many ranking pages offer a finance resume template free download as a designed image or a heavily styled graphic file. A template like that may look right, but it cannot prove its own layout parses: nobody has run it through a parser and shown the output. If the text lives in text boxes, tables or artwork, the ATS reads fragments in the wrong order — or nothing at all. A text-based template is verifiable; you can paste it into the checker on this page and watch the findings yourself."
+          "body": "Many ranking pages offer a finance resume template free download as a designed image, and a designed image cannot prove its layout parses: text in text boxes, tables or artwork makes the ATS read fragments out of order — or nothing at all. A text-based template is verifiable: paste it into the checker on this page and watch the findings."
         }
       ]
     },
     {
-      "id": "section-order",
-      "title": "Section order and what goes in each",
-      "body": "Use these five sections, in this order, with these exact headings. They are the same headings the checker's 12 rules grade, so a resume built this way starts with every structural rule already satisfied.",
+      "id": "how-to-use",
+      "title": "How to use this finance resume template",
+      "body": "The template is deliberately plain: a single column of text an applicant tracking system reads in one pass.",
       "items": [
         {
-          "title": "Header",
-          "body": "Your name, phone, email, city and LinkedIn, as ordinary text at the top of the page — never in a document header or footer, which many parsers skip. No icons or glyphs next to the details."
+          "title": "Copy, then replace",
+          "body": "Paste the template text into your editor and work top to bottom:"
         },
         {
-          "title": "Summary",
-          "body": "Two or three lines naming your target role, your strongest quantified result and your core technical skills. Written in the keywords the job description uses."
+          "title": "Check after each edit",
+          "body": "Run the free finance resume checker after each round of edits; the browser scan shows whether a rewrite helped the score or quietly broke the layout."
         },
         {
-          "title": "Education",
-          "body": "Degree, institution, graduation date. Lead with this if you are a student or within a few years of graduating; move it below experience later in your career."
-        },
-        {
-          "title": "Experience",
-          "body": "Reverse-chronological roles, each with consistent dates and three to five bullets. Every bullet states an achievement with a number — deal size, percentage, dollar figure — not a duty."
-        },
-        {
-          "title": "Skills",
-          "body": "A plain list of the tools and technical terms the desk uses: modeling, valuation, the specific software. No rating bars, no proficiency graphics."
-        },
-        {
-          "title": "Certifications (optional sixth block)",
-          "body": "If you hold a CFA level, FMVA, CPA or FRM, add a CERTIFICATIONS heading right after Skills. List one credential per line with the awarding body and year — for example, 'Financial Modeling & Valuation Analyst (FMVA), Corporate Finance Institute, 2025'. Never use badge images or official logo files: parsers skip embedded graphics and can scramble the lines beside them."
-        }
-      ]
-    },
-    {
-      "id": "template",
-      "title": "The copyable one-page finance resume template",
-      "body": "This is paste-ready text built from the site's real, editable finance-analyst example. Copy it into your editor, replace the placeholders, and keep the headings and line structure exactly as written. It works unchanged as a financial analyst resume template, and as a finance cv template for private equity, hedge fund or quant targets — change the summary line and the keywords in the bullets to match the desk you are applying to.",
-      "items": [
-        {
-          "title": "Template text",
-          "body": "JORDAN AVERY\nCity, State | (555) 010-0199 | jordan.avery@email.com | linkedin.com/in/jordanavery\n\nSUMMARY\nFinance analyst with two years of valuation and modeling experience across M&A engagements; built models supporting $300M+ in transaction value; proficient in Excel, PowerPoint and capital-markets analysis.\n\nEDUCATION\nB.S. Finance, State University — May 2023\nGPA 3.7 | Coursework: Corporate Finance, Econometrics, Financial Accounting\n\nEXPERIENCE\nFinancial Analyst, Meridian Advisory Group — New York, NY | June 2023 – Present\n• Built three-statement and DCF models for sell-side engagements totaling $450M in enterprise value\n• Performed comparable-company and precedent-transaction analyses across 12 targeted acquisitions\n• Drafted client-ready materials for weekly partner meetings, reducing preparation time by 30%\n• Automated data collection in Excel, cutting per-deal research time from 6 hours to 2\n\nFinancial Analyst Intern, Halden Capital — Chicago, IL | May 2022 – August 2022\n• Screened 80 companies against fund criteria, producing a shortlist of 9 targets for the investment committee\n• Updated monthly portfolio performance tracking for $200M in assets under management\n\nSKILLS\nFinancial modeling (DCF, LBO, comparables) | Excel (pivot tables, INDEX/MATCH, macros) | PowerPoint | Valuation | Capital markets analysis\n\nCERTIFICATIONS\nChartered Financial Analyst (CFA) Program Candidate — CFA Institute\nFinancial Modeling & Valuation Analyst (FMVA) — Corporate Finance Institute",
-          "template": "JORDAN AVERY\nCity, State | (555) 010-0199 | jordan.avery@email.com | linkedin.com/in/jordanavery\n\nSUMMARY\nFinance analyst with two years of valuation and modeling experience across M&A engagements; built models supporting $300M+ in transaction value; proficient in Excel, PowerPoint and capital-markets analysis.\n\nEDUCATION\nB.S. Finance, State University — May 2023\nGPA 3.7 | Coursework: Corporate Finance, Econometrics, Financial Accounting\n\nEXPERIENCE\nFinancial Analyst, Meridian Advisory Group — New York, NY | June 2023 – Present\n• Built three-statement and DCF models for sell-side engagements totaling $450M in enterprise value\n• Performed comparable-company and precedent-transaction analyses across 12 targeted acquisitions\n• Drafted client-ready materials for weekly partner meetings, reducing preparation time by 30%\n• Automated data collection in Excel, cutting per-deal research time from 6 hours to 2\n\nFinancial Analyst Intern, Halden Capital — Chicago, IL | May 2022 – August 2022\n• Screened 80 companies against fund criteria, producing a shortlist of 9 targets for the investment committee\n• Updated monthly portfolio performance tracking for $200M in assets under management\n\nSKILLS\nFinancial modeling (DCF, LBO, comparables) | Excel (pivot tables, INDEX/MATCH, macros) | PowerPoint | Valuation | Capital markets analysis\n\nCERTIFICATIONS\nChartered Financial Analyst (CFA) Program Candidate — CFA Institute\nFinancial Modeling & Valuation Analyst (FMVA) — Corporate Finance Institute",
-          "copyLabel": "Copy the one-page template"
-        },
-        {
-          "title": "Worked example: from template to checked output",
-          "body": "Take the experience bullet \"worked on M&A deals\" — the kind of line most drafts start with. Run through the checker, it returns a finding under the bullet-wording rule: no number, duty instead of outcome. Replace it with \"Built the model for a $450M acquisition\" and re-scan: the finding clears, and the score rises because the bullet now carries a transaction, a size and a result. That is the whole loop — paste, read the findings, fix each one, scan again."
-        },
-        {
-          "title": "Replace sample details before anything else",
-          "body": "Swap the name, phone, email, city and LinkedIn URL on the first two lines, then replace the employer names and dates in each experience block. Keep dates in Month YYYY form ('June 2023 – Present') on every role, and write your city and state on the same line as your phone and email so the contacts rule finds all four fields together."
-        },
-        {
-          "title": "Make each placeholder number real",
-          "body": "Numbers like $450M, 30% and 6 hours in this sample are realistic benchmarks, not values to submit unchanged. Pull your own figures from deal tombstones you worked on, budget packs you owned, or portfolio reports you updated. If a number is confidential, write a defensible range or percentage ('a $150M–$200M sell-side mandate') rather than leaving a blank or inventing precision a recruiter can poke holes in."
+          "title": "Export plainly",
+          "body": "Export a text-based PDF or DOCX so the parser reads every line."
         }
       ]
     },
     {
       "id": "full-template",
       "title": "A complete finance resume template with certifications, ready to copy",
-      "body": "The template above is the compact skeleton. The block below is the same single-column finance resume template written out in full, with every section filled in the way a hiring manager and an applicant tracking system both expect: plain text, standard headings, reverse-chronological experience and quantified bullets. Copy it, replace the placeholders with your own details, and keep the headings and line breaks exactly where they are — the structure is what the parser reads first.\n\nBecause the whole thing is one column of ordinary text, it works unchanged as a financial resume template for corporate finance, valuation and treasury targets as well as for banking and FP&A screens. If you need a shorter version, delete bullets from the bottom of each experience block; never delete a section heading, because each heading the parser recognises is worth points under the checker's heading rule.",
+      "body": "The block below is a complete finance resume template with certifications: one page, single column, standard headings, reverse-chronological experience and quantified bullets. Copy everything, replace the placeholders with your own verified detail, and keep the headings and line breaks exactly where they are,. If you need a shorter version, delete bullets from the bottom of each experience block; never delete a heading, since every recognised heading scores under the checker's heading rule.",
       "items": [
         {
           "title": "Finance resume template text — copy everything",
@@ -95,65 +58,39 @@
         },
         {
           "title": "Swap the summary for your target desk",
-          "body": "The master summary leads with corporate finance and FP&A breadth. For an investment banking screen, replace the first clause with deal execution ('Finance professional with two years of M&A execution experience across $450M in announced sell-side transactions') and move transaction vocabulary to the front. For asset management, lead with coverage universe, portfolio size or research coverage count. Keep the summary to two lines — about 45 words — so it stays above the fold of the first page."
+          "body": "The master summary leads with FP&A breadth; for banking, replace the first clause with deal execution and transaction vocabulary, and keep the summary to two lines, about 45 words."
         },
         {
           "title": "Keep certifications honest and dated",
-          "body": "List a credential as passed only after results are confirmed: 'CFA Level II Candidate' means you are registered or studying for it, not that you hold the charter. Put graduation or expected exam windows in parentheses after the awarding body. If you have no certifications yet, delete the whole CERTIFICATIONS block cleanly — an empty or padded heading looks weaker than five complete core sections."
+          "body": "List a credential as passed only after results are confirmed: “CFA Level II Candidate” means registered or studying, not holding the charter."
         }
       ]
     },
     {
       "id": "role-investment-banking",
       "title": "Investment banking finance resume template variation",
-      "body": "Use this investment banking finance resume template variation for analyst and associate roles in M&A, leveraged finance, ECM, DCM and restructuring. Deal teams screen first for transaction exposure, valuation mechanics and materials volume, in that order. Put EXPERIENCE above EDUCATION if you already have one full-time finance role; keep Education first for summer analyst or undergraduate applications. Replace generic 'helped with presentations' lines with named artifacts (CIM, pitch book, management presentation, buyer list) and pair each with deal value, company count or turnaround time. Copy the block below in place of the master template's Summary, Experience and Skills, swap in your own mandates, and then run a [free finance resume check on the homepage](/#tool) to confirm the exported file parses cleanly.",
+      "body": "Use this investment banking variation of the finance resume template for analyst and associate roles in M&A, leveraged finance, ECM, DCM and restructuring. Put EXPERIENCE above EDUCATION once you hold a full-time finance role; keep Education first for summer analyst applications. Copy the block below in place of the master template's Summary, Experience and Skills, then run a [free finance resume check on the homepage](/#tool) to confirm the exported file parses cleanly.",
       "items": [
         {
           "title": "Investment banking finance resume template block — summary, experience and skills",
-          "body": "SUMMARY\nInvestment banking analyst with 2 years of sell-side M&A execution experience across $600M+ in aggregate transaction value; built DCF, comparable-company and accretion/dilution models supporting live pitches; proficient in Excel, PowerPoint and capital-markets research.\n\nEXPERIENCE\nM&A Analyst, Northbridge Capital Partners — New York, NY | July 2024 – Present\n• Executed a $340M sell-side industrial mandate across 5 diligence workstreams, coordinating data-room uploads of 1,200+ files and managing Q&A with 14 buyers\n• Built three-statement DCF and accretion/dilution models for 6 financing scenarios, framing equity value ranges of $185M–$230M for pitch committee review\n• Produced 18 client-ready pitch books and 3 CIMs, reducing partner revision cycles from 4 rounds to 2 with standardized comps and trading-multiple exhibits\n• Screened 140 public comparables and 22 precedent transactions to update sector league tables for weekly coverage meetings\n\nInvestment Banking Summer Analyst, Northbridge Capital Partners — New York, NY | June 2023 – August 2023\n• Built a precedent-transactions database of 9 specialty-chemical deals from public filings, cutting senior analysts' comp-pull time by 35%\n• Drafted 6 pages of a confidential information memorandum and 12 pages of buyer outreach materials for a $95M carve-out mandate\n\nSKILLS\nFinancial Modeling (Three-Statement, DCF, LBO, Accretion/Dilution) | Comparable Companies | Precedent Transactions | Capital IQ | FactSet | Bloomberg | Advanced Excel (INDEX/MATCH, XLOOKUP, VBA) | PowerPoint",
           "template": "SUMMARY\nInvestment banking analyst with 2 years of sell-side M&A execution experience across $600M+ in aggregate transaction value; built DCF, comparable-company and accretion/dilution models supporting live pitches; proficient in Excel, PowerPoint and capital-markets research.\n\nEXPERIENCE\nM&A Analyst, Northbridge Capital Partners — New York, NY | July 2024 – Present\n• Executed a $340M sell-side industrial mandate across 5 diligence workstreams, coordinating data-room uploads of 1,200+ files and managing Q&A with 14 buyers\n• Built three-statement DCF and accretion/dilution models for 6 financing scenarios, framing equity value ranges of $185M–$230M for pitch committee review\n• Produced 18 client-ready pitch books and 3 CIMs, reducing partner revision cycles from 4 rounds to 2 with standardized comps and trading-multiple exhibits\n• Screened 140 public comparables and 22 precedent transactions to update sector league tables for weekly coverage meetings\n\nInvestment Banking Summer Analyst, Northbridge Capital Partners — New York, NY | June 2023 – August 2023\n• Built a precedent-transactions database of 9 specialty-chemical deals from public filings, cutting senior analysts' comp-pull time by 35%\n• Drafted 6 pages of a confidential information memorandum and 12 pages of buyer outreach materials for a $95M carve-out mandate\n\nSKILLS\nFinancial Modeling (Three-Statement, DCF, LBO, Accretion/Dilution) | Comparable Companies | Precedent Transactions | Capital IQ | FactSet | Bloomberg | Advanced Excel (INDEX/MATCH, XLOOKUP, VBA) | PowerPoint",
           "copyLabel": "Copy the investment banking block"
         },
         {
-          "title": "M&A execution bullet (quantified)",
-          "body": "Bullet to adapt: 'Executed a $340M cross-border sell-side mandate for an industrial components target, coordinating due diligence across 5 workstreams and managing Q&A with 14 strategic and financial buyers through final bids.' Notice how the line names deal value, cross-functional scope and process stage without disclosing a confidential client name."
-        },
-        {
-          "title": "Valuation and modeling bullet (quantified)",
-          "body": "Bullet to adapt: 'Built three-statement DCF and accretion/dilution models across 6 financing scenarios, testing WACC from 9.0% to 11.5% and terminal growth from 2.0% to 3.0% to frame price ranges of $185M–$230M for the pitch committee.' The model type, sensitivity range and valuation output replace a vague claim about 'financial modeling skills'."
-        },
-        {
-          "title": "Pitch books and coverage bullet (quantified)",
-          "body": "Bullet to adapt: 'Drafted 18 client-ready pitch books and 3 confidential information memoranda for industrials and logistics coverage, cutting average partner revision cycles from 4 rounds to 2 through standardized valuation exhibits.' It proves both volume and reliability — the two things a staffing director cares about on a live deal."
-        },
-        {
           "title": "Summary swap for banking",
-          "body": "Summary line to adapt: 'Investment banking analyst with 2 years of sell-side M&A execution experience across $600M+ in aggregate transaction value; proficient in three-statement modeling, DCF, comparable companies and precedent transactions; CFA Level II candidate.' Lead with desk identity, aggregate deal exposure and core valuation tools in under 45 words."
+          "body": "Summary line to adapt: 'Investment banking analyst with 2 years of sell-side M&A execution experience across $600M+ in aggregate transaction value; proficient in three-statement modeling, DCF, comparable companies and precedent transactions; CFA Level II candidate.'"
         }
       ]
     },
     {
       "id": "role-private-equity",
       "title": "Private equity and asset management finance resume template variation",
-      "body": "Use this private equity and asset management finance resume template variation for buy-side associate roles, growth equity, private credit and public-markets asset management. Investment committees look for sourcing volume, underwriting discipline, portfolio value creation and an explicit return metric such as MOIC or IRR. Corporate development candidates can use the same block with 'business unit' substituted for 'portfolio company'. For asset management roles specifically, swap one transaction bullet for a coverage or attribution bullet tied to assets under management and benchmark performance. Keep every fund or holding name anonymous unless the firm publicly announces deals. Copy the replacement block below and verify the finished PDF with the [free finance resume check on the homepage](/#tool).",
+      "body": "Use this private equity and asset management variation of the finance resume template for buy-side associate roles, growth equity, private credit and public-markets asset management. Investment committees screen for sourcing volume, underwriting discipline, portfolio value creation and an explicit return metric such as MOIC or IRR. Copy the replacement block below and verify the finished PDF with the [free finance resume check on the homepage](/#tool).",
       "items": [
         {
           "title": "Private equity and asset management finance resume template block — summary, experience and skills",
-          "body": "SUMMARY\nPrivate equity associate with 3 years of buy-side underwriting and portfolio-monitoring experience across $520M in evaluated transactions and 8 portfolio companies; skilled in LBO modeling, commercial due diligence and investment committee memos; CFA Level II passed.\n\nEXPERIENCE\nPrivate Equity Associate, Harborview Capital — Boston, MA | August 2024 – Present\n• Underwrote 4 buyout targets across industrial and healthcare services, building LBO models at 4.5x–5.5x entry leverage and testing downside cases that supported 2.4x base-case MOIC and 21% IRR\n• Led 6 commercial and financial diligence workstreams with external advisors, identifying a $9M normalization adjustment to reported EBITDA before final IC sign-off\n• Monitored quarterly reporting and covenant compliance for 8 portfolio companies ($1.1B aggregate EV), flagging a receivables build that freed $6.5M in working capital after restructuring\n• Drafted 5 investment committee memos of 25+ pages covering market sizing, unit economics, management assessment and exit pathways\n\nInvestment Analyst, Lakeview Asset Management — Chicago, IL | July 2023 – July 2024\n• Maintained valuation models and earnings estimates for 24 industrial and logistics holdings within a $2.4B AUM flagship equity strategy\n• Screened 90 earnings releases and updated consensus deltas within 2 hours of release, contributing to 5 position increases that outperformed the Russell Midcap benchmark by 4.8%\n\nSKILLS\nLBO and DCF Modeling | Return Attribution (MOIC, IRR) | Commercial Due Diligence | Investment Committee Memos | Capital IQ | FactSet | Bloomberg | Argus | Advanced Excel | PowerPoint",
           "template": "SUMMARY\nPrivate equity associate with 3 years of buy-side underwriting and portfolio-monitoring experience across $520M in evaluated transactions and 8 portfolio companies; skilled in LBO modeling, commercial due diligence and investment committee memos; CFA Level II passed.\n\nEXPERIENCE\nPrivate Equity Associate, Harborview Capital — Boston, MA | August 2024 – Present\n• Underwrote 4 buyout targets across industrial and healthcare services, building LBO models at 4.5x–5.5x entry leverage and testing downside cases that supported 2.4x base-case MOIC and 21% IRR\n• Led 6 commercial and financial diligence workstreams with external advisors, identifying a $9M normalization adjustment to reported EBITDA before final IC sign-off\n• Monitored quarterly reporting and covenant compliance for 8 portfolio companies ($1.1B aggregate EV), flagging a receivables build that freed $6.5M in working capital after restructuring\n• Drafted 5 investment committee memos of 25+ pages covering market sizing, unit economics, management assessment and exit pathways\n\nInvestment Analyst, Lakeview Asset Management — Chicago, IL | July 2023 – July 2024\n• Maintained valuation models and earnings estimates for 24 industrial and logistics holdings within a $2.4B AUM flagship equity strategy\n• Screened 90 earnings releases and updated consensus deltas within 2 hours of release, contributing to 5 position increases that outperformed the Russell Midcap benchmark by 4.8%\n\nSKILLS\nLBO and DCF Modeling | Return Attribution (MOIC, IRR) | Commercial Due Diligence | Investment Committee Memos | Capital IQ | FactSet | Bloomberg | Argus | Advanced Excel | PowerPoint",
           "copyLabel": "Copy the private equity / asset management block"
-        },
-        {
-          "title": "Sourcing and screening bullet (quantified)",
-          "body": "Bullet to adapt: 'Screened 135 proprietary and broker-led targets across industrial services, narrowing the funnel to 12 management meetings and 3 non-binding indications of interest totaling $480M in enterprise value.' Sourcing numbers prove you can fill the top of the funnel, not only model deals someone else brought in."
-        },
-        {
-          "title": "LBO underwriting bullet (quantified)",
-          "body": "Bullet to adapt: 'Modeled leveraged buyout returns for 4 acquisition targets at 4.5x–5.5x entry leverage, stress-testing EBITDA downside of 15% and exit multiples of 8x–10x to support base-case underwriting of 2.4x MOIC and 21% IRR.' Stating assumptions makes the return figure credible to a deal partner."
-        },
-        {
-          "title": "Portfolio value creation bullet (quantified)",
-          "body": "Bullet to adapt: 'Partnered with management at 3 portfolio companies ($310M combined revenue) on pricing and working-capital initiatives, lifting EBITDA margin by 180 basis points and releasing $14M in cash over 12 months.' For public asset management, use: 'Produced earnings previews and variant-perception notes on 16 semiconductor names, driving 6 overweight calls that beat the benchmark by 7.4% over four quarters.'"
         },
         {
           "title": "Summary swap for private equity and asset management",
@@ -164,25 +101,12 @@
     {
       "id": "role-corporate-finance",
       "title": "Financial analyst and corporate finance resume template variation",
-      "body": "Use this financial analyst and corporate finance resume template variation for FP&A, corporate finance, treasury, commercial finance and divisional business-partnering roles. Hiring managers here look less at deal count and more at forecast accuracy, close efficiency, working-capital discipline and decisions influenced at business-unit level. Quantify the size of the budget or revenue pool you touch, the size of the variance you eliminated and the hours or days you saved. Mention ERP and BI tools by exact name (SAP, Oracle, NetSuite, Power BI, SQL) because corporate ATS filters match software strings literally. Copy the replacement block below into the master template and run a [free finance resume check on the homepage](/#tool) once you export to DOCX or PDF.",
+      "body": "Use this financial analyst and corporate finance variation of the finance resume template for FP&A, treasury, commercial finance and business-partnering roles. Hiring managers screen for forecast accuracy, close efficiency, working-capital discipline and decisions influenced at business-unit level. Name ERP and BI tools exactly (SAP, Oracle, NetSuite, Power BI, SQL) because corporate ATS filters match software strings literally. Copy the block below into the master template and run a [free finance resume check on the homepage](/#tool) once you export.",
       "items": [
         {
           "title": "Financial analyst and corporate finance resume template block — summary, experience and skills",
-          "body": "SUMMARY\nFinancial analyst with 3 years of FP&A and corporate finance experience supporting $240M in annual revenue across 5 business units; owns rolling forecasts, variance bridges and capital budgeting models in Excel, SQL and Power BI; FPAC-certified.\n\nEXPERIENCE\nSenior Financial Analyst, Alder Manufacturing Group — Chicago, IL | June 2024 – Present\n• Own the rolling 12-month forecast for a $240M revenue portfolio across 5 business units, reducing quarterly revenue variance from 8.2% to 2.9% over four cycles\n• Built a driver-based budget model linking volume, price and headcount assumptions in Excel, consolidating 14 departmental inputs into one monthly plan\n• Automated the monthly close pack with SQL queries and a Power BI dashboard, cutting preparation time from 16 hours to 3 and removing manual overrides\n• Evaluated $32M in capex proposals with NPV and payback models, recommending 4 projects with $6.4M combined NPV to the capital committee\n\nFinancial Analyst, Briar Healthcare Services — Minneapolis, MN | July 2023 – May 2024\n• Produced monthly P&L variance bridges for 3 service lines totaling $95M in revenue, surfacing $1.4M in annualized overhead savings\n• Analyzed receivables aging and payer mix weekly, helping reduce days sales outstanding from 49 to 41 days and release $8.2M in cash\n\nSKILLS\nBudgeting and Forecasting | Variance Analysis | Financial Modeling (Three-Statement, NPV, DCF) | Advanced Excel (Power Query, PivotTables, VBA) | SQL | Power BI | NetSuite | SAP | PowerPoint",
           "template": "SUMMARY\nFinancial analyst with 3 years of FP&A and corporate finance experience supporting $240M in annual revenue across 5 business units; owns rolling forecasts, variance bridges and capital budgeting models in Excel, SQL and Power BI; FPAC-certified.\n\nEXPERIENCE\nSenior Financial Analyst, Alder Manufacturing Group — Chicago, IL | June 2024 – Present\n• Own the rolling 12-month forecast for a $240M revenue portfolio across 5 business units, reducing quarterly revenue variance from 8.2% to 2.9% over four cycles\n• Built a driver-based budget model linking volume, price and headcount assumptions in Excel, consolidating 14 departmental inputs into one monthly plan\n• Automated the monthly close pack with SQL queries and a Power BI dashboard, cutting preparation time from 16 hours to 3 and removing manual overrides\n• Evaluated $32M in capex proposals with NPV and payback models, recommending 4 projects with $6.4M combined NPV to the capital committee\n\nFinancial Analyst, Briar Healthcare Services — Minneapolis, MN | July 2023 – May 2024\n• Produced monthly P&L variance bridges for 3 service lines totaling $95M in revenue, surfacing $1.4M in annualized overhead savings\n• Analyzed receivables aging and payer mix weekly, helping reduce days sales outstanding from 49 to 41 days and release $8.2M in cash\n\nSKILLS\nBudgeting and Forecasting | Variance Analysis | Financial Modeling (Three-Statement, NPV, DCF) | Advanced Excel (Power Query, PivotTables, VBA) | SQL | Power BI | NetSuite | SAP | PowerPoint",
           "copyLabel": "Copy the corporate finance / FP&A block"
-        },
-        {
-          "title": "Forecasting and budgeting bullet (quantified)",
-          "body": "Bullet to adapt: 'Owned the rolling 12-month forecast for a $240M revenue portfolio across 5 regional business units, cutting average revenue variance from 8.2% to 2.9% over four consecutive quarters.' A named forecast horizon plus starting and ending variance tells the CFO exactly how precise your work is."
-        },
-        {
-          "title": "Automation and close efficiency bullet (quantified)",
-          "body": "Bullet to adapt: 'Rebuilt the monthly management reporting pack in SQL and Power BI with automated reconciliations against SAP, cutting preparation time from 16 hours to 3 and eliminating manual formula overrides across 11 tabs.' This beats listing 'Power BI' alone in Skills because it proves applied output."
-        },
-        {
-          "title": "Commercial decision support bullet (quantified)",
-          "body": "Bullet to adapt: 'Evaluated $32M in manufacturing capex requests using NPV, IRR and sensitivity models, recommending 4 projects with a combined projected NPV of $6.4M and 3.1-year average payback to the capital committee.' Pairing capital size with investment criteria signals business judgment, not bookkeeping."
         },
         {
           "title": "Summary swap for corporate finance and FP&A",
@@ -197,123 +121,61 @@
       "items": [
         {
           "title": "Header",
-          "body": "Put your name on its own line, then one line with city, phone, email and LinkedIn, separated by plain vertical bars or middle spacing — never tabs. All four details must be in the body of the document: an email or phone number placed only in a Word header or footer is invisible to most parsers, which is why the contact rule on the checker fails so many otherwise clean resumes. No icons, no headshot, no columns."
+          "body": "Put your name on its own line, then one line with city, phone, email and LinkedIn, separated by plain vertical bars— never tabs. No icons, no headshot, no columns."
         },
         {
           "title": "Education",
-          "body": "One institution per block: degree first, then the school, then the graduation date written as Month YYYY (for example, May 2023). Keep that same Month YYYY style for every date on the page — mixing May 2023 with 05/2023 breaks the one-consistent-date-style rule. Coursework, GPA and honors sit on a single line under the degree, separated by vertical bars."
+          "body": "Degree first, then school, then the graduation date as Month YYYY; mixing May 2023 with 05/2023 breaks the consistent-date-style rule."
         },
         {
           "title": "Experience",
-          "body": "Role title, employer, city, then the date range on the same line, again in Month YYYY – Month YYYY form. Three to five bullets per role, each starting with a strong action verb (built, owned, automated, modeled) and carrying at least one number. Use plain bullet characters like • or hyphens; avoid custom symbol fonts, because the glyph may not survive the PDF export."
+          "body": "Role title, employer, city and the date range on one line, again in Month YYYY – Month YYYY form. Three to five bullets per role, each starting with an action verb and carrying at least one number."
         },
         {
           "title": "Skills",
-          "body": "A single plain list, comma- or bar-separated, of tools and technical terms the desk uses. No star ratings, no percentage bars, no two-column or table layout — a skills table is the single most common way a strong finance resume loses its skills content, because the parser reads the table cells out of order or skips them entirely."
-        }
-      ]
-    },
-    {
-      "id": "bullet-swaps",
-      "title": "Finance resume template bullet rewrites for banking, equity research and FP&A",
-      "body": "The template's bullets carry the score. A duty bullet ('responsible for preparing analyses') gives a parser nothing to match and a recruiter nothing to believe; an achievement bullet names a deliverable, a number and a result. These before/after pairs show the rewrite for the three desks finance candidates target most. The pattern is the same in each: lead with the verb, name the artifact, attach the figure.",
-      "items": [
-        {
-          "title": "Investment banking",
-          "body": "Before: 'Worked on M&A transactions and prepared client materials.' After: 'Built three-statement and accretion/dilution models for a $340M sell-side mandate, producing 9 client-ready pitch books under 48-hour turnaround.' The rewrite adds the deal type, the size, the artifact and the constraint a banking screen matches on."
-        },
-        {
-          "title": "Equity research",
-          "body": "Before: 'Covered companies in the software sector and wrote reports.' After: 'Maintained trading comps and quarterly models for 12 covered software names, publishing 4 earnings-recap notes per quarter with price-target updates.' The rewrite names the coverage universe, the recurring artifact and the frequency a research desk screens for."
-        },
-        {
-          "title": "FP&A",
-          "body": "Before: 'Assisted with budgeting and forecasting for the business.' After: 'Owned the quarterly forecast for a $120M revenue portfolio, cutting variance from 8% to 3% across four quarters and presenting the bridge to the CFO monthly.' The rewrite names the portfolio size, the improvement and the audience — the three facts an FP&A hiring manager scans for."
-        }
-      ]
-    },
-    {
-      "id": "parsing-breakers",
-      "title": "Template choices that break parsing",
-      "body": "These are the design flourishes that make a template look polished and fail a parser. Each one maps to a named rule in the checker, so every fault here comes back as a finding you can fix.",
-      "items": [
-        {
-          "title": "Two-column layouts",
-          "body": "Parsers read left column then right, splitting sections and dates apart. Fails the layout rule."
-        },
-        {
-          "title": "Text boxes and tables",
-          "body": "Text inside a text box or table cell is often extracted out of order or skipped entirely. Fails the layout rule."
-        },
-        {
-          "title": "Graphics, icons and glyphs",
-          "body": "Skill bars, rating stars and decorative symbols either vanish or come through as junk characters. Fails the bullet-wording rule where they replace real content."
-        },
-        {
-          "title": "Contact details in a header or footer",
-          "body": "Many applicant tracking systems ignore document headers and footers, so your phone and email never reach the recruiter's system. Fails the contacts rule."
-        },
-        {
-          "title": "Scanned-image exports",
-          "body": "A PDF saved as an image has no selectable text, so the parser reads nothing. Fails the file-type rule — always export text-based PDF or DOCX."
+          "body": "A single plain list of tools and technical terms, comma- or bar-separated — no star ratings, no percentage bars, no table."
         }
       ]
     },
     {
       "id": "word-export-pitfalls",
       "title": "Moving the template into Word and exporting to PDF without breaking it",
-      "body": "Most parsing failures are introduced after the content is finished, in the last ten minutes between Word and the PDF export. These are the pitfalls the checker sees most often, in the order they hurt. Fix them once in your own template file and every future resume inherits the fix.",
+      "body": "Most parsing failures are introduced in the last ten minutes between Word and the PDF export. the checker sees these most often.",
       "items": [
         {
           "title": "Export a text-based PDF",
-          "body": "Use Word's own Save As PDF or File → Export → PDF, never a print-to-PDF of a scanned page and never a screenshot. A text-based PDF keeps selectable text that parsers extract; an image-based one returns zero words and fails the machine-readable rule outright. After exporting, open the PDF and try to select your summary line with the cursor: if you cannot select it, a parser cannot read it."
+          "body": "Use Word's Save As PDF or Export, never a print-to-PDF. After exporting, try to select your summary line: if you cannot select it, a parser cannot read it either."
         },
         {
           "title": "Use styles, not manual spacing",
-          "body": "Make each section heading with a Word heading style (or at least a line of its own with nothing else on it), not a manually enlarged run of text inside a paragraph. Parsers identify sections by lines that contain only the heading; a heading glued to body text by manual line breaks gets skipped, and the heading-count rule fails."
+          "body": "Make each section heading with a Word heading style or a line of its own; a heading glued to body text by manual line breaks gets skipped and the heading-count rule fails."
         },
         {
           "title": "Keep headers and footers empty",
-          "body": "Word's header and footer regions are skipped or read out of order by many parsers. Your name, contact details and page numbers all belong in the body — if the email lives only in the document header, the contact rule fails even though a human can see it clearly."
+          "body": "Many parsers skip Word's header and footer regions, so an email that lives only in the document header fails the contact rule; your name and contact details belong in the body."
         },
         {
           "title": "No tables and no text boxes",
-          "body": "Two-column layouts built with a table, and dates or contact lines placed in text boxes, are the two changes that most often turn a passing template into a failing one. Keep everything in the single main text flow; if you want visual separation, use spacing and a horizontal line, not a table row or a text box."
+          "body": "Table-built two-column layouts and contact lines in text boxes most often turn a passing template into a failing one; keep everything in the single main text flow and use spacing, not tables, for separation."
         }
       ]
-    },
-    {
-      "id": "verify",
-      "title": "Verify your filled-in template",
-      "body": "The checker runs on this page. Paste your completed template as text or upload the file, and the scan runs entirely in your browser on your own device — the file stays local and nothing is uploaded, so you can check a draft you would not yet send to anyone. Your score and every finding appear below the tool, each naming the rule it failed and the fix. For deal-facing roles, hand the file to the investment banking resume checker, which scores the same 12 rules against the banking lexicon.",
-      "items": [
-        {
-          "title": "How to read the results",
-          "body": "Work top to bottom through the findings. Each one names the rule, quotes the offending line and suggests the correction; the bullet-wording and keyword findings matter most for finance roles, because they are the ones a recruiter's keyword screen also acts on."
-        }
-      ]
-    },
-    {
-      "id": "hand-to-checker",
-      "title": "Hand the filled template to the local checker and score it item by item",
-      "body": "Once your details are in and the file is exported, the last step is measurement, not opinion. The site's local checker — the free investment banking resume checker for banking and deal-facing roles, or the [general finance check on the home page](/#tool) — parses the actual file the way an applicant tracking system does and returns a finding for each of the 12 rules it grades, quoting the offending line and suggesting the fix. Run it on the exported PDF or DOCX, not on the text in your editor, so the export itself is what gets graded.\n\nThen work the findings top to bottom: clear the structural ones first (layout, headings, dates, contacts), rewrite the flagged bullets with the patterns above, and rescan after each round. Each scan runs entirely in your browser — the file never leaves your device — so there is no cost and no reason not to rescan until every rule passes. An ats optimized resume for finance is not a style you choose once; it is the version that has actually passed a parse."
     },
     {
       "id": "checklist",
       "title": "Final checklist before you send it",
-      "body": "Run down this list after your last edit and before you submit the application. If every line holds, the mechanical faults that get a resume filtered before a human reads it are gone.",
+      "body": "Run down this list after your last edit and before you submit the application.",
       "items": [
         {
           "title": "The seven checks",
-          "body": "One page. Single column. Standard section headings exactly as in the template. Dates in one consistent format, attached to the right employer. Acronyms spelled out on first use. Keywords matched to the job description in the summary, bullets and skills. Then one last scan in the checker — a score with no structural findings — before you upload."
+          "body": "One page. Single column. Standard section headings exactly as in the template. Dates in one consistent format,. Acronyms spelled out on first use. Keywords matched to the job description in the summary, bullets and skills. Then one last scan in the checker before you upload."
         },
         {
           "title": "Desk-specific wording",
-          "body": "The same skeleton serves every finance target; only the vocabulary changes. If you are applying to banking desks specifically, run your finished resume through the [investment banking resume checker](/investment-banking-resume-checker/), which reads your bullets against banking conventions such as transaction naming and deal-size figures."
+          "body": "[investment banking resume checker](/investment-banking-resume-checker/), which reads your bullets against conventions such as transaction naming and deal-size figures."
         },
         {
           "title": "Certifications and skills match the posting",
-          "body": "Check that every certification named on the posting (for example CFA, FMVA or Excel/SQL proficiency) appears in plain text in the CERTIFICATIONS or SKILLS block — not only inside a badge image. Confirm there are no leftover sample employer names like Meridian or Brightpath from the finance resume template, and no bracketed placeholders left unfilled."
+          "body": "Check that every certification named on the posting (CFA, FMVA, Excel/SQL) appears in plain text in the CERTIFICATIONS or SKILLS block— not only inside a badge image. Confirm there are no leftover sample employer names , and no bracketed placeholders left unfilled."
         }
       ]
     }
@@ -337,7 +199,11 @@
     },
     {
       "question": "How do I choose between the three role-specific variations?",
-      "answer": "Match the variation to the job posting's core deliverable: pitch books, CIMs and M&A execution point to the Investment Banking variation; deal underwriting, MOIC/IRR and portfolio monitoring point to Private Equity / Asset Management; budgets, rolling forecasts and variance bridges point to Financial Analyst / Corporate Finance. Keep the same five core headings whichever variation you pick."
+      "answer": "Match the variation to the posting's core deliverable: deal underwriting, MOIC/IRR and portfolio monitoring point to Private Equity / Asset Management; budgets, rolling forecasts and variance bridges point to Financial Analyst / Corporate Finance. pitch books, CIMs and M&A execution point to the Investment Banking variation;"
+    },
+    {
+      "question": "Can I use this finance resume template for desks outside the three variations?",
+      "answer": "Yes. The finance resume checker on the homepage grades any finance resume against the same 12 rules."
     }
   ]
 }

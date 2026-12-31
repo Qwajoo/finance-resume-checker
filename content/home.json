@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Your free ATS resume check",
-      "body": "Upload a PDF or DOCX above. The check runs on your device, the file stays there, and the score appears in seconds."
+      "body": "Upload a PDF or DOCX above. The check runs on your device, the file stays there, and the score appears in seconds. The finance resume checker runs the same 12 rules for every desk, so the score you see here is what any finance screening stack would approximate."
     },
     {
       "id": "how-it-works",
@@ -174,14 +174,14 @@
         },
         {
           "title": "Verify it on your own resume, right now",
-          "body": "Upload your own PDF or DOCX above and get a 0–100 score with per-finding fixes — nothing uploaded, no sign-up — then re-check after each edit."
+          "body": "Upload your own PDF or DOCX above and get a 0–100 score with per-finding fixes — nothing uploaded, no sign-up — then re-check after each edit. The finance resume checker re-scores in seconds, so the loop — edit, scan, fix — takes minutes."
         }
       ]
     },
     {
       "id": "score-bands",
       "title": "What your resume score means",
-      "body": "The 0–100 grade is a machine-screening score: it measures how cleanly an applicant tracking system can read your resume, not how strong your experience is. A high score tells you nothing will be lost in parsing; it does not promise an interview. Use the bands below to decide what to do next.",
+      "body": "The 0–100 grade is a machine-screening score: it measures how cleanly an applicant tracking system can read your resume, not how strong your experience is. A high score tells you nothing will be lost in parsing; it does not promise an interview. Use the bands below to decide what to do next. Run the finance resume checker once more after each fix; the bands move as the findings clear.",
       "table": {
         "caption": "Score bands and what to do in each",
         "columns": [
@@ -232,7 +232,7 @@
     {
       "id": "finance-language",
       "title": "Built for finance wording",
-      "body": "A generic ats resume checker grades formatting. Finance screening also turns on vocabulary: whether your bullets carry the terms a banking or fund posting actually uses. The checker's fix suggestions push bullets toward finance-role wording — deal work, valuation output and quantified achievements — so a private equity resume reads like one and a risk or quant resume carries its own vocabulary.",
+      "body": "A generic ats resume checker grades formatting. Finance screening also turns on vocabulary: whether your bullets carry the terms a banking or fund posting actually uses. The checker's fix suggestions push bullets toward finance-role wording — deal work, valuation output and quantified achievements — so a private equity resume reads like one and a risk or quant resume carries its own vocabulary. Because the finance resume checker grades wording rule by rule, a bullet either carries the term a desk matches on or it does not — and the fix says which.",
       "items": [
         {
           "title": "Investment banking",
@@ -253,6 +253,44 @@
       ]
     },
     {
+      "id": "who-for",
+      "title": "Who the finance resume checker is built for",
+      "body": "The checker reads the file, not the job title, so the same 12 rules serve every finance application. What changes by desk is the vocabulary — which is why the fix suggestions are tuned to finance wording rather than generic career advice. These are the visitors the finance resume checker helps most.",
+      "items": [
+        {
+          "title": "Students and new graduates",
+          "body": "A campus finance resume usually fails on structure before anyone reads the internships: a template with two columns, dates in three styles, a skills table. The checker names each failing rule and the fix, so a first finance resume is clean before the first application goes out."
+        },
+        {
+          "title": "Career changers moving into finance",
+          "body": "If you are moving from consulting, accounting or engineering, the checker makes sure the finance resume you actually send parses cleanly and translates adjacent work — models built, analyses owned, budgets defended — into the quantified evidence finance screeners look for."
+        },
+        {
+          "title": "Analysts and associates refining a live application",
+          "body": "For candidates already in finance, the value is speed: rescan the finance resume after every rewrite, watch each finding clear, and send only the version with no structural findings left. The finance resume checker is free and local, so the last check costs nothing."
+        }
+      ]
+    },
+    {
+      "id": "how-scoring",
+      "title": "How the finance resume checker scores a resume",
+      "body": "The score is a machine-screening grade, not a judgment of your career. The checker parses the file, applies the 12 rules one by one and reports exactly what an applicant tracking system would lose. That is the whole promise: a finance resume checker that shows its work, rule by rule, on your own device.",
+      "items": [
+        {
+          "title": "Rule by rule, in the open",
+          "body": "Every finding names the rule it failed, quotes the offending line and suggests a rewrite. Nothing hides behind a waitlist or a signup: the finance resume checker publishes all 12 rules above, and the score is the sum of what passes."
+        },
+        {
+          "title": "Local by design",
+          "body": "Parsing runs in your browser. The resume checker never uploads your file, never asks for an account, and never gates the free check behind a daily cap — you can rescan a draft finance resume as often as you edit it."
+        },
+        {
+          "title": "Where the paid step begins",
+          "body": "Only the cloud rewrite of flagged bullets is sold, as a one-time payment. The checker itself, the findings and the score stay free on every finance resume, at every desk."
+        }
+      ]
+    },
+    {
       "id": "paid",
       "title": "When you want the bullets rewritten",
       "body": "The free check never sends your file anywhere. When you want flagged bullets rewritten into finance-role wording, the paid plans will run that step on a stronger cloud model, and your input will be sent to the site's server for it.\n\nTwo one-time purchases, no subscription. Both paid plans are available now as one-time payments on the secure Waffo checkout — buy on the [pricing page](/pricing/).\n\nFor comparison, ATS Resume AI sells a one-time $9.95 week of full access [on its pricing page](https://atsresumeai.com/pricing) (as of 22 Dec 2026), and Finance CV Check offers a free first-pass score with an optional paid PDF report ([financecvcheck.com](https://www.financecvcheck.com), as of 22 Dec 2026).\n\nFull plan details and the refund terms live on [pricing](/pricing/) and [refunds](/refund/).",
@@ -263,14 +301,14 @@
         },
         {
           "title": "Season Pass — $29 once",
-          "body": "30 targeted AI rewrites valid for 90 days, plus unlimited re-flow exports of your resume as a local DOCX. Nothing renews and the rewrites do not expire at month end. Exports run on your own device, so your file never leaves it."
+          "body": "30 targeted AI rewrites valid for 90 days, plus re-flow exports of your resume as a local DOCX throughout the 90-day pass. Nothing renews and the rewrites do not expire at month end. Exports run on your own device, so your file never leaves it."
         }
       ]
     },
     {
       "id": "faq",
       "title": "Questions before you check",
-      "body": "Most questions the checker raises are answered below. If yours is not, the contact page and the linked policies cover the rest."
+      "body": "Most questions the finance resume checker raises are answered below. If yours is not, the contact page and the linked policies cover the rest."
     }
   ],
   "faq": [
@@ -305,6 +343,14 @@
     {
       "question": "Something looks wrong with my result. What do I include when I write in?",
       "answer": "Use the form on the [contact page](/contact/) and include the resume sections the checker flagged, the rule it failed them on, and what you expected instead. That is enough to reproduce and correct a parsing or scoring error."
+    },
+    {
+      "question": "Can the finance resume checker replace a human review?",
+      "answer": "No — and it does not try to. The finance resume checker proves the file is machine-readable and the wording is specific; a mentor or recruiter still judges whether the experience fits the desk. Use the checker to clear the mechanical faults a human should not have to find."
+    },
+    {
+      "question": "How many times can I check my resume?",
+      "answer": "As often as you edit it. The finance resume checker runs in your browser with no account, so a finance resume can be scanned after every rewrite until the score is clean and the findings are gone."
     }
   ],
   "schema": {

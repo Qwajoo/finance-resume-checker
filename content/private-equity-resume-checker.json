@@ -82,6 +82,76 @@
       ]
     },
     {
+      "id": "checker-lens",
+      "title": "How this private equity resume checker reads your file",
+      "body": "A private equity resume checker does two jobs at once. First it reads the file the way an applicant tracking system does — a single column, standard headings, consistent dates — so nothing in your equity resume disappears between the PDF and the recruiter's screen. Second it grades the wording: whether diligence is owned, whether underwriting is specific, whether portfolio work produced a measurable result. The checker on this page applies 12 published rules in your browser, scores the resume from 0 to 100 and returns a suggested fix for every finding.\n\nTreat every finding as a question a screening associate would ask in the first thirty seconds. A missing number in a bullet is a missing outcome; an unexplained gap between roles is a question that sends the file to the reject pile before a partner ever sees it; a wall of adjectives where a deal list should be reads as padding. The private equity resume checker exists to surface those questions while you can still fix them, in your browser, before any application leaves your machine. Score, fix, re-export and rescan — the loop takes minutes and removes the mechanical reasons a strong private equity profile gets filtered.",
+      "items": [
+        {
+          "title": "What the checker flags first",
+          "body": "Layout faults come first, because a private equity resume a parser cannot read never reaches the associate doing the screen. Substance follows: vague verbs, deals named without your contribution, and numbers presented without scale or base."
+        },
+        {
+          "title": "What an equity resume checker cannot judge",
+          "body": "No automated tool confirms that a MOIC is real or that your fund's mandate was what you imply. The checker tests structure, wording and internal consistency; the interview tests conviction. Read a high score as proof the file is readable and specific, nothing more."
+        },
+        {
+          "title": "Judgment over keyword volume",
+          "body": "Private equity screens reward evidence of investment judgment — what you evaluated, recommended and defended — not a longer list of terms. The checker grades that evidence instead of counting keywords, which is where most free resume checkers stop."
+        }
+      ]
+    },
+    {
+      "id": "pe-resume-length",
+      "title": "Private equity resume length and structure, checked",
+      "body": "The one-page rule holds in private equity recruiting for pre-MBA associates, and it is the first structural expectation the checker applies to an equity resume. Buy-side readers prize compression: a page that proves you can prioritize is itself evidence for the job. Standard order applies — contacts, summary, experience, education, skills, certifications — with standard headings a parser maps cleanly. The checker grades each structural choice against the same 12 rules the homepage engine uses.",
+      "items": [
+        {
+          "title": "One page, tightly argued",
+          "body": "Cut ruthlessly: if a bullet neither names a transaction, quantifies a contribution nor evidences judgment, it is length, not content. Pre-MBA candidates keep education first only when the degree is the strongest credential on the equity resume."
+        },
+        {
+          "title": "What each block must prove",
+          "body": "The summary names the desk, years and underwriting toolkit; experience bullets prove sourcing, diligence, execution or portfolio work with figures; skills list the modeling stack plainly. The checker confirms each block sits under a heading a parser recognizes."
+        },
+        {
+          "title": "MBA hires and laterals",
+          "body": "Post-MBA associates lead with experience and compress education to one line. The same equity resume rules apply: one date style, plain bullets, no graphics anywhere in the file."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Five mistakes the private equity resume checker catches most",
+      "body": "Buy-side resumes fail for a short list of reasons, and each one returns as a named finding with a fix, not a warning.",
+      "items": [
+        {
+          "title": "Banking bullets left unconverted",
+          "body": "A pitch-book bullet signals process volume, not judgment. Convert it: what you evaluated, what you recommended, what the investment committee decided. The private equity resume checker flags generic deal phrasing for exactly this rewrite."
+        },
+        {
+          "title": "Confidentiality creep",
+          "body": "Naming a non-public target or return breaks trust faster than weak formatting. Use sector, business model and geography instead, and state figures only when disclosure is permitted."
+        },
+        {
+          "title": "Numbers without base",
+          "body": "A 2.4x MOIC means little without entry leverage, hold period or fund size beside it. The checker asks for the figure that makes the return checkable rather than decorative."
+        },
+        {
+          "title": "Vague diligence claims",
+          "body": "“Supported diligence” names no workstream. Commercial, financial, legal or operational — own one, quantify its scope, and the finding on your equity resume clears."
+        },
+        {
+          "title": "Keyword lists instead of evidence",
+          "body": "A block of LBO, IRR, MOIC and sourcing terms with no work attached reads as filler to a partner and a parser alike. Place each term inside the bullet where you used it."
+        }
+      ]
+    },
+    {
+      "id": "from-pe-to-finance",
+      "title": "From the PE check to the wider finance resume checker",
+      "body": "This page presets the site's finance resume checker with private equity guidance; the engine is free and account-free on the homepage. If your search spans asset classes, run the same file through the general finance resume check, the investment banking resume checker for sell-side or coverage applications, and the template page when the layout itself is the problem. The 12 rules never change; only the vocabulary the fix suggestions push toward does. Every scan runs locally, so you can move between the private equity lens and the finance lens without uploading your resume anywhere."
+    },
+    {
       "id": "next-step",
       "title": "Check your revised PE resume",
       "body": "After replacing generic duties with truthful deal-specific evidence and checking your layout, run the revised file through the checker on this page and work through its findings."
@@ -99,6 +169,22 @@
     {
       "question": "Does private equity recruiting value the same bullets as investment banking recruiting?",
       "answer": "There is overlap because both value transaction exposure, modeling and precise execution, but PE applications often benefit from clearer evidence of investment judgment, diligence ownership and post-investment work. Banking bullets can still be relevant: rewrite them to show what you evaluated, recommended or owned rather than merely removing banking terminology."
+    },
+    {
+      "question": "How long should a private equity resume be?",
+      "answer": "One page for pre-MBA associates; two pages only for senior candidates with a decade of deals behind them. The private equity resume checker on this page applies the same one-page and heading rules to your equity resume, so a length problem comes back as a finding naming the lines to cut."
+    },
+    {
+      "question": "Can a finance resume checker help a banking analyst move into private equity?",
+      "answer": "As a first filter, yes. The checker cannot create investment judgment, but it makes sure the equity resume you send parses cleanly and reframes banking process work as evaluation, recommendation and ownership — the evidence private equity screens read first."
+    },
+    {
+      "question": "Does the checker store my private equity resume?",
+      "answer": "No. Parsing and scoring run entirely in your browser, the file never leaves your device, and no account is needed — on this buy-side preset and on the general finance resume check alike."
+    },
+    {
+      "question": "Can the private equity checker score a file for growth equity or private credit?",
+      "answer": "Yes. The twelve rules are desk-agnostic: screening, portfolio and credit-focused files all parse through the same single-column structure. What changes is the evidence each bullet carries — deal screening counts for growth equity, underwriting and covenant work for private credit, value-creation plans and MOIC/IRR for buyout holdings. A private equity candidate moving between those desks should swap the summary line and the metric vocabulary, keep the structure fixed, and rescan once after the swap; the checker confirms the export still parses and that no layout debt was introduced along the way."
     }
   ]
 }
