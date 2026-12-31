@@ -257,8 +257,20 @@ function gradeDocument(doc: ParsedDocument, role?: string): ScanReport {
   // 9 — No photos or icons.
   add("no-images", doc.images === 0, [], [], { images: doc.images });
 
+  rules.push(...gradeWording(text, doc.lines, role));
+  const score = rules.reduce((sum, rule) => sum + (rule.passed ? rule.points : 0), 0);
+  const band: Band = score >= 80 ? "ready" : score >= 60 ? "close" : score >= 40 ? "fixable" : "rebuild";
+  return { score, band, words: doc.words, pages: doc.pages, rules };
+}
+
+/** Text-only practice uses the same three findings, without assuming file layout. */
+export function gradeWording(text: string, lines: string[], role?: string): RuleFinding[] {
+  const rules: RuleFinding[] = [];
+  const add = (id: RuleId, passed: boolean, found: string[], missing: string[], counts: Record<string, number>) =>
+    rules.push({ id, passed, points: POINTS[id], found, missing, counts });
+
   // 10 — Strong action verbs open the bullets.
-  const bulletLines = doc.lines.filter((line) => BULLET_MARK.test(line) && line.replace(BULLET_PREFIX, "").trim().length > 0);
+  const bulletLines = lines.filter((line) => BULLET_MARK.test(line) && line.replace(BULLET_PREFIX, "").trim().length > 0);
   let strongVerbs = 0;
   for (const bullet of bulletLines) {
     const first = bullet.replace(BULLET_PREFIX, "").split(/\s+/)[0]?.toLowerCase().replace(/[^a-z]/g, "") ?? "";
@@ -276,9 +288,6 @@ function gradeDocument(doc: ParsedDocument, role?: string): ScanReport {
     ? ROLE_KEYWORDS.find((entry) => entry.name === role)!.list
     : ALL_KEYWORDS;
   const hits = keywordHits(text, list);
-  add("keywords", hits.length >= 5, hits.slice(0, 6), [], { keywords: hits.length, pool: list.length });
-
-  const score = rules.reduce((sum, rule) => sum + (rule.passed ? rule.points : 0), 0);
-  const band: Band = score >= 80 ? "ready" : score >= 60 ? "close" : score >= 40 ? "fixable" : "rebuild";
-  return { score, band, words: doc.words, pages: doc.pages, rules };
+  add("keywords", hits.length >= 5, hits.slice(0, 6), list.filter(term => !hits.includes(term)), { keywords: hits.length, pool: list.length });
+  return rules;
 }
