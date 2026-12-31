@@ -107,14 +107,14 @@
         },
         {
           "title": "Step five: the verification difference",
-          "body": "Scan the 'before' version: the keyword-match findings show no hits for credit analysis, cash flow analysis or covenant compliance, and the bullet-wording rule flags the input line for having no number. After the rewrite and a second scan: all three keyword findings clear, the wording finding clears because the bullet now carries a count and a result, and the score reflects both. That before-and-after delta is what you are looking for every time you tailor — visible, rule-by-rule change, not a feeling that the resume 'reads better now'."
+          "body": "Scan the 'before' version: the keyword-match findings show no hits for credit analysis, cash flow analysis or covenant compliance, and the bullet-wording rule flags the input line for having no number. After the rewrite and a second scan: all three keyword findings clear, the wording finding clears because the bullet now carries a count and a result, and the score reflects both. That before-and-after delta is what you are looking for every time you tailor — visible, rule-by-rule change, not a feeling that the resume 'reads better now'. Run the loop end to end and the resume job description match is finished, with a scan on each side as proof."
         }
       ]
     },
     {
       "id": "verify",
       "title": "Verify the rewrite with the free on-device check",
-      "body": "Verification closes the loop. The free checker runs entirely in your browser — the resume never leaves your device — takes about 30 seconds with no registration, and grades your rewrite against the same 12 public rules every scan uses: layout, headings, dates, contacts, file type, bullet wording and the rest of the published methodology. Read the findings in two passes: first the keyword-match findings against the posting's vocabulary, then the rule findings, because a rewrite can introduce a formatting break the keyword work hid.",
+      "body": "Verification closes the loop. The free checker runs entirely in your browser — the resume never leaves your device — takes about 30 seconds with no registration, and grades your rewrite against the same 12 public rules every scan uses: layout, headings, dates, contacts, file type, bullet wording and the rest of the published methodology. Read the findings in two passes: first the keyword-match findings against the posting's vocabulary, then the rule findings, because a rewrite can introduce a formatting break the keyword work hid. Treat that readout as the definition of the resume job description match — keyword coverage plus parse-safe formatting, measured rather than guessed.",
       "items": [
         {
           "title": "Reading the keyword-match findings",
@@ -133,7 +133,7 @@
     {
       "id": "mistakes",
       "title": "Three keyword-matching mistakes that get finance resumes flagged",
-      "body": "Most failed tailoring fails in one of three ways. Each has a cheap fix you can apply before the final scan.",
+      "body": "A failed resume job description match almost always traces back to one of three mistakes, and each leaves the rewrite weaker on paper than the effort behind it. Each has a cheap fix you can apply before the final scan.",
       "items": [
         {
           "title": "Mistake 1 — Dumping keywords into a block instead of bullets",
