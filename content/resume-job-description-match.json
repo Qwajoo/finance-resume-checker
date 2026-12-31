@@ -1,0 +1,167 @@
+{
+  "title": "Match a Resume to a Job Description (Finance, ATS-Checked)",
+  "description": "Match your resume to a finance job description step by step, rewrite bullets with the right keywords, then verify the result still passes the free ATS check.",
+  "h1": "How to Match a Resume to a Job Description (Finance Example)",
+  "heroText": "To match a resume to a finance job description, you do two things in order: pull the keywords, tools and recurring phrases out of the target posting, then rewrite your bullets around them while keeping every quantified achievement intact — and finish by confirming the rewrite still passes automated screening. This page walks that resume job description match process end to end, with a credit-analyst posting taken from first read to checked output. When you have your own posting open, the free on-device checker on the homepage scores your rewrite in about 30 seconds, no registration, before you apply.",
+  "ctas": [
+    {
+      "label": "Check my rewrite against the posting — free",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "Practice on the full finance analyst example",
+      "href": "/financial-analyst-resume-example/"
+    },
+    {
+      "label": "Browse finance keywords by role",
+      "href": "/finance-resume-keywords/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "five-steps",
+      "title": "Match a resume to a job description in five steps",
+      "body": "A resume job description match is not a one-off edit — it is a repeatable process you run once per posting, in the same order every time. Five steps cover it. Steps one and two read the posting, step three maps it to what you have actually done, step four rewrites, and step five verifies the result mechanically rather than trusting your eye. The order matters: rewriting before you have finished reading the posting is how keywords get half-inserted, and skipping verification is how a tailored resume still gets filtered before a human sees it.",
+      "items": [
+        {
+          "title": "Step 1 — Read the posting twice, marking repeats",
+          "body": "Read the whole posting once for context, then again marking every term that repeats. Repetition is the signal: a skill named three times across responsibilities and requirements is one the screening system weights heavily and the hiring manager will look for. Note the exact wording each time — 'credit analysis', 'underwriting', 'cash flow analysis' — because variants you invent ('analyzed creditworthiness') may not register."
+        },
+        {
+          "title": "Step 2 — Sort what you marked into three buckets",
+          "body": "Every marked term falls into one of three buckets: hard skills (financial modeling, valuation, credit analysis), tools (Excel, SQL, Bloomberg), and recurring phrases (covenant compliance, deal execution, portfolio monitoring). The buckets get different treatment later — hard skills go into bullets and the skills line, tools go into the skills line and any bullet where you genuinely used them, phrases go into bullets and the summary."
+        },
+        {
+          "title": "Step 3 — Map each keyword to a real experience",
+          "body": "For every keyword, find the project, internship or deal where you actually used it. If you cannot, do not force it — a term you cannot back up in an interview will cost you later, and one unsupported keyword does not sink an otherwise strong resume. A real credit analyst example: 'credit analysis' maps to the borrower reviews you ran; 'SQL' maps to nothing, so you leave it out rather than pad the skills line."
+        },
+        {
+          "title": "Step 4 — Rewrite the bullets that carry those keywords",
+          "body": "Rewrite the mapped bullets so the keyword appears in the wording, but keep each bullet a quantified achievement — the number stays, the verb gets sharper, and the keyword slots into the sentence you already had. Detail on how to do this without stuffing is in the rewriting section below, and a full before-and-after pair appears in the worked example."
+        },
+        {
+          "title": "Step 5 — Verify the rewrite with an ATS check",
+          "body": "Run the finished resume through an automated check before sending it. The resume job description match is only as good as its weakest parse: a rewrite can fix keyword coverage and still break a date format or lose a bullet structure the parser needs. The free on-device checker on the homepage handles both sides — keyword findings and the 12 formatting-and-wording rules — so you see everything the rewrite touched and anything it accidentally broke."
+        }
+      ]
+    },
+    {
+      "id": "pull-keywords",
+      "title": "Pull the keywords a finance job description screens for",
+      "body": "Finance postings screen on a narrow, learnable vocabulary, and nearly all of it is printed in the posting itself. You do not need to guess what a desk cares about — you need to read the right lines. Three kinds of lines carry the resume job description match signal: the requirements list, the responsibilities list, and the two or three phrases that appear in both.",
+      "items": [
+        {
+          "title": "Hard skills: the technical verbs and nouns",
+          "body": "Look for the named disciplines: financial modeling, valuation, credit analysis, underwriting, cash flow analysis, portfolio monitoring, due diligence. In analyst and associate postings these usually sit in the requirements list with a qualifier ('strong', 'proven', 'advanced'). Copy them out verbatim, qualifiers included — 'proven financial modeling skills' tells you the resume needs to show modeling done on real work, not just list it."
+        },
+        {
+          "title": "Tools: name what is named",
+          "body": "Excel appears in nearly every finance posting; the differentiators are what travels with it — SQL, Python, Bloomberg, FactSet, Capital IQ, Power BI. A posting that says 'advanced Excel (pivot tables, VBA)' is handing you two sub-keywords most candidates ignore. List tools plainly in your skills line, and name the one or two you used in a bullet where the context is real."
+        },
+        {
+          "title": "Recurring phrases: the desk's own language",
+          "body": "The strongest signal is a phrase that shows up in more than one section — 'covenant compliance' in both the responsibilities and the qualifications, say, or 'deal execution' twice. These are the terms a recruiter would scan for by eye and a tracking system matches by exact string. Mirror them character for character. For ready-made lists per finance role — investment banking, private equity, hedge fund, quant — the finance resume keywords page organizes them so you can check a posting against its role's vocabulary instead of starting cold."
+        }
+      ]
+    },
+    {
+      "id": "rewrite-bullets",
+      "title": "Rewrite bullets so keywords read naturally",
+      "body": "The rewriting step is where a resume job description match is won or lost. The rule is simple to state and easy to break: every keyword must arrive inside an achievement that was already true of you, and every number already in the bullet stays. When a term and an achievement genuinely connect, the rewrite usually changes a sentence or two, not the bullet's spine.",
+      "items": [
+        {
+          "title": "Lead with the number, then place the keyword",
+          "body": "Take a bullet that already works — 'Built financial models for 14 client engagements totaling $600M in enterprise value'. If the posting asks for 'financial modeling', the keyword is already there; if it asks for 'valuation', the natural move is extending, not replacing: 'Built financial models and valuation analyses (DCF, comparables) for 14 client engagements totaling $600M in enterprise value'. The number, the count and the scope survive untouched."
+        },
+        {
+          "title": "Mirror the posting's phrasing, not its sentences",
+          "body": "Use the posting's exact term ('cash flow analysis', not 'cash-flow modeling exercises') but never copy its sentence structure into your bullets — recruiters spot pasted language instantly, and it reads as filler. Your sentence stays your own: your verbs, your scale, your result. Only the vocabulary matches."
+        },
+        {
+          "title": "Stuffing is the failure mode — one keyword per idea",
+          "body": "A bullet that names five posting terms in one line reads badly to a human and gains little with a parser. One keyword per idea, and only where the idea is real: 'Performed credit analysis and cash flow analysis' on a bullet that covers both is fine; a skills line listing twelve tools you touched once in a course is how resumes get remembered as padding. If the checker flags a bullet for wording, the fix is a number or a sharper verb — never another keyword."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: one credit-analyst posting, end to end",
+      "body": "Here is the full process on a realistic posting, with real input and output at each stage — the finance detail generic guides omit. Follow it with your own posting beside this one; the shapes match even where the vocabulary differs.",
+      "items": [
+        {
+          "title": "The posting excerpt",
+          "body": "Credit Analyst — Commercial Banking Group. Responsibilities: perform credit analysis on new and existing commercial borrowers; prepare annual reviews including cash flow analysis and covenant compliance checks; monitor portfolio credit quality. Requirements: 2+ years credit or underwriting experience; strong financial modeling skills; advanced Excel; familiarity with loan documentation; CFA Level I preferred."
+        },
+        {
+          "title": "Step one and two: the keyword pull",
+          "body": "Reading for repeats: 'credit analysis' appears three times, 'cash flow analysis' twice, 'covenant compliance' twice, 'financial modeling' once, 'Excel' once, 'underwriting' once, 'CFA' once. Buckets — hard skills: credit analysis, financial modeling, cash flow analysis, covenant compliance, underwriting; tools: advanced Excel; recurring phrases: credit analysis and covenant compliance (both cross-listed, so they get priority placement in the summary and a bullet each)."
+        },
+        {
+          "title": "Step three: the honest mapping",
+          "body": "Credit analysis maps to two years of borrower reviews — strong. Cash flow analysis maps to the annual-review work — strong. Covenant compliance maps to a real event: two breaches flagged ahead of renewals. Financial modeling maps to the three-statement models built for reviews. Advanced Excel maps to pivot-table and INDEX/MATCH work in those reviews. Underwriting and CFA do not map — both stay off the resume rather than half-claim a credential."
+        },
+        {
+          "title": "Step four: the rewrite, before and after",
+          "body": "Input bullet: 'Analyzed financial statements for business clients as part of the lending team.' It is true, and it matches nothing the posting screens for. Rewrite: 'Performed credit analysis and cash flow analysis on 25 commercial borrowers (revenue $5M–$40M), flagging two covenant breaches ahead of loan renewals.' One sentence now carries three priority keywords, a count, a scale and a result. The summary line changes in parallel: 'Credit analyst with two years of credit analysis across commercial portfolios; experienced in cash flow analysis, covenant compliance reviews and financial modeling in advanced Excel.'"
+        },
+        {
+          "title": "Step five: the verification difference",
+          "body": "Scan the 'before' version: the keyword-match findings show no hits for credit analysis, cash flow analysis or covenant compliance, and the bullet-wording rule flags the input line for having no number. After the rewrite and a second scan: all three keyword findings clear, the wording finding clears because the bullet now carries a count and a result, and the score reflects both. That before-and-after delta is what you are looking for every time you tailor — visible, rule-by-rule change, not a feeling that the resume 'reads better now'."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "Verify the rewrite with the free on-device check",
+      "body": "Verification closes the loop. The free checker runs entirely in your browser — the resume never leaves your device — takes about 30 seconds with no registration, and grades your rewrite against the same 12 public rules every scan uses: layout, headings, dates, contacts, file type, bullet wording and the rest of the published methodology. Read the findings in two passes: first the keyword-match findings against the posting's vocabulary, then the rule findings, because a rewrite can introduce a formatting break the keyword work hid.",
+      "items": [
+        {
+          "title": "Reading the keyword-match findings",
+          "body": "Each finding names a term the posting screens for and whether your resume hit it. Unhit priority terms — the recurring phrases from the posting — are the ones worth another rewrite pass; unhit single-mention terms you honestly cannot claim are fine to leave. Re-scan after each pass and watch the findings list shrink. The full worked loop is on the homepage tool, one click from the check button."
+        },
+        {
+          "title": "What the paid cloud rewrite adds",
+          "body": "If flagged bullets keep stumping you, the paid plan adds an AI rewrite that runs in the cloud rather than on-device: it reworks the specific bullets the check flagged — sharper verbs, restored numbers, the posting's vocabulary where it fits — and can export the finished resume as a single-page, Wall-Street-format docx. The free scan, the score and the findings stay free and local; the rewrite and export are the paid layer. No prices are listed here — the plans page carries them."
+        },
+        {
+          "title": "A full resume to practice the whole loop on",
+          "body": "If you would rather rehearse on a complete document than your own draft, the financial analyst resume example gives you a full one-page resume with quantified bullets to run through the checker — clear the findings on it first, and the same loop transfers directly to tailoring your own resume against a live posting."
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "title": "Three keyword-matching mistakes that get finance resumes flagged",
+      "body": "Most failed tailoring fails in one of three ways. Each has a cheap fix you can apply before the final scan.",
+      "items": [
+        {
+          "title": "Mistake 1 — Dumping keywords into a block instead of bullets",
+          "body": "A skills line padded with every posting term — tools never used, methods never practiced — fails the human skim and adds nothing to the achievement-based bullets where matching actually happens. The fix: the skills line lists what you can defend, and every posting term you can tie to a real project earns a place in a bullet with a number instead."
+        },
+        {
+          "title": "Mistake 2 — Chasing the job title instead of the skills",
+          "body": "Renaming your last role to echo the posting's title ('Senior Credit Analyst' when you were an analyst) breaks the employment record a recruiter verifies and reads as misrepresentation. Match the substance, not the label: keep your real title, and get 'credit analysis', 'underwriting' or whichever skills the posting wants into the bullets beneath it — that is what both the parser and the screener weigh."
+        },
+        {
+          "title": "Mistake 3 — Trading away the numbers to fit keywords",
+          "body": "The subtlest failure: a rewrite that inserts posting vocabulary by deleting the count, dollar figure or percentage that made the bullet an achievement — 'flagged covenant breaches ahead of loan renewals' is weaker than the version with 'two breaches' and the borrower count. Numbers are themselves what finance screens reward. The rule from the rewriting section holds here: keyword in, number stays, and the final scan confirms the bullet-wording rule still passes."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How close does the resume job description match need to be before I apply?",
+      "answer": "High enough that every recurring phrase from the posting — the terms named in both requirements and responsibilities — appears in a bullet or your summary, backed by real experience. Terms mentioned once that you cannot honestly claim are safe to leave unmatched. The keyword-match findings from the free check show you exactly which priority terms are still open before you decide."
+    },
+    {
+      "question": "How long does tailoring a resume to one posting take?",
+      "answer": "With the five-step process on this page, most people run the full loop — read, pull, map, rewrite, verify — in under an hour for a posting in a finance area they already know, and faster on the second and third postings because the process is identical each time. The verification scan itself takes about 30 seconds."
+    },
+    {
+      "question": "Does the free check see or store my resume?",
+      "answer": "No. The free scan runs entirely in your browser on your device, and the file is not uploaded anywhere — that is what on-device means here. Only the paid AI rewrite uses the cloud, and only when you choose it."
+    }
+  ]
+}

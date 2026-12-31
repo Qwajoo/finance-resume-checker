@@ -45,6 +45,12 @@ function renderSection(section: PageSection, t: UiStrings): ReactNode {
     <Section key={section.id} id={section.id} title={section.title}>
       {paragraphs(section.body)}
       {section.id === "checker" ? <ResumeScanTool defaultRole="FP&A analyst" t={t} /> : null}
+      {section.id === "checker" ? (
+        <p className="related-pages">
+          After the check, tailor your resume to one posting with the{" "}
+          <a href="/resume-job-description-match/">resume job description match guide</a>.
+        </p>
+      ) : null}
       {section.items?.length
         ? section.id === "example"
           ? (

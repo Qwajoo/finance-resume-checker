@@ -54,6 +54,10 @@ function renderSection(section: PageSection, t: UiStrings): ReactNode {
             Also writing the letter? Read{" "}
             <a href="/investment-banking-cover-letter/">how an investment banking cover letter pairs with your resume</a>.
           </p>
+          <p className="related-pages">
+            Found your role's vocabulary? Tailor to one posting with the{" "}
+            <a href="/resume-job-description-match/">resume job description match guide</a>.
+          </p>
         </>
       ) : null}
       {section.id === "checker" ? <ResumeScanTool t={t} /> : null}

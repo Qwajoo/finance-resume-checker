@@ -316,6 +316,17 @@
       "navLabel": "IB cover letter",
       "lastModified": "2026-12-28",
       "canonical": "/investment-banking-cover-letter/"
+    },
+    {
+      "path": "/resume-job-description-match/",
+      "contentKey": "resume-job-description-match",
+      "role": "guide",
+      "title": "Match a Resume to a Job Description (Finance, ATS-Checked)",
+      "description": "Match your resume to a finance job description step by step, rewrite bullets with the right keywords, then verify the result still passes the free ATS check.",
+      "index": true,
+      "navLabel": "Match Resume to Job Description",
+      "lastModified": "2026-12-31",
+      "canonical": "/resume-job-description-match/"
     }
   ],
   "nav": [
@@ -354,6 +365,10 @@
     {
       "label": "IB cover letter",
       "href": "/investment-banking-cover-letter/"
+    },
+    {
+      "label": "Match Resume to Job Description",
+      "href": "/resume-job-description-match/"
     }
   ],
   "navGroups": [],
@@ -1664,6 +1679,10 @@
         {
           "label": "IB Cover Letter Guide",
           "href": "/investment-banking-cover-letter/"
+        },
+        {
+          "label": "Match Resume to Job Description",
+          "href": "/resume-job-description-match/"
         }
       ]
     },
