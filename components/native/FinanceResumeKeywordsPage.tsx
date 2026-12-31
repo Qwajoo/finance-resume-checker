@@ -44,6 +44,9 @@ function renderSection(section: PageSection, t: UiStrings): ReactNode {
       {section.id === "checker" ? (
         <>
           <p className="related-pages">
+            <a href="/ats/">Check your equity research resume against the analyst preset</a>.
+          </p>
+          <p className="related-pages">
             Targeting private equity instead? Check your resume with the{" "}
             <a href="/private-equity-resume-checker/">private equity resume checker</a>.
           </p>

@@ -286,6 +286,16 @@
       "canonical": "/financial-analyst-resume-example/"
     },
     {
+      "path": "/ats/",
+      "contentKey": "ats",
+      "role": "tool_variant",
+      "title": "Equity Research Resume Checker: Free ATS Score & Fixes",
+      "description": "Check your equity research resume for ATS readability, analyst keywords and measurable results. Get a 0–100 score and 12 checks without uploading your file.",
+      "index": true,
+      "navLabel": "Equity Research Resume Checker",
+      "canonical": "/ats/"
+    },
+    {
       "path": "/private-equity-resume-checker/",
       "contentKey": "private-equity-resume-checker",
       "role": "tool_variant",
@@ -1638,6 +1648,10 @@
         {
           "label": "Investment Banking Checker",
           "href": "/investment-banking-resume-checker/"
+        },
+        {
+          "href": "/ats/",
+          "label": "Equity Research Resume Checker"
         },
         {
           "href": "/private-equity-resume-checker/",
