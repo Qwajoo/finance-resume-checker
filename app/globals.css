@@ -328,3 +328,73 @@ main .legal-doc > section.ss-section[data-reading] > .ss-container {
 main .legal-doc > section.ss-section[data-reading] > .ss-container {
   inline-size: min(100%, 46rem);
 }
+
+/* Private-equity checker hero hint and the revise / re-check text loop. */
+.pe-hero-hint {
+  margin-block: 0.35rem 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ss-muted, #475569);
+  max-inline-size: 64ch;
+}
+.pe-editor-panel {
+  margin-block-start: 0.75rem;
+}
+.pe-sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 0.5rem;
+}
+.pe-sample-btn {
+  padding: 0.6rem 1rem;
+  border: 1px solid #b8c2d1;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+.pe-editor {
+  margin-block-start: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #d8dde6;
+  border-radius: 8px;
+  background: #fff;
+}
+.pe-editor h3 {
+  margin-block: 0 0.35rem;
+}
+.pe-editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  padding: 0.75rem;
+  border: 1px solid #c5ccd8;
+  border-radius: 6px;
+  color: #0f172a;
+  background: #fff;
+}
+.pe-score-compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-block: 0.5rem;
+  font-weight: 500;
+}
+.pe-editor-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 0.75rem;
+}
+.pe-section-table {
+  margin-block: 0.75rem;
+}
+.pe-section-table :is(td, th):first-child {
+  min-inline-size: 10rem;
+}

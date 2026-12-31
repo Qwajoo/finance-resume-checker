@@ -26,6 +26,7 @@ import {
 } from "@/lib/ats/rules";
 import { fill, type UiStrings } from "@/lib/ui-strings";
 import { OfferCard, type PaywallOffer } from "@/components/Paywall";
+import { scanResumeText, PE_ROLE } from "@/lib/ats/rules";
 
 type ReportOutcome = Extract<ScanOutcome, { kind: "report" }>;
 type UnscannableOutcome = Extract<ScanOutcome, { kind: "unscannable" }>;
@@ -320,9 +321,23 @@ const tick = (ms: number) => new Promise<void>((resolve) => {
   setTimeout(resolve, ms);
 });
 
-export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: string; t: UiStrings }) {
+export default function ResumeScanTool({
+  defaultRole = "",
+  t,
+  peContext = false,
+  sampleText = "",
+  revisedSampleText = "",
+}: {
+  defaultRole?: string;
+  t: UiStrings;
+  peContext?: boolean;
+  sampleText?: string;
+  revisedSampleText?: string;
+}) {
   const [fileName, setFileName] = useState<string | null>(null);
-  const [role, setRole] = useState(defaultRole);
+  const [role, setRole] = useState(defaultRole || (peContext ? PE_ROLE : ""));
+  const [draftText, setDraftText] = useState("");
+  const [startScore, setStartScore] = useState<number | null>(null);
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(false);
   const [stage, setStage] = useState<{ pct: number; label: string } | null>(null);
@@ -366,6 +381,8 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
     fileRef.current = file;
     setFileName(file.name);
     setOutcome(null);
+    setStartScore(null);
+    setDraftText("");
   };
 
   const onChoose = (event: ChangeEvent<HTMLInputElement>) => {
@@ -388,6 +405,10 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
       const result = await scanResume(file.name, bytes, role || undefined);
       setStage({ pct: 100, label: t.progressScoring });
       setOutcome(result);
+      if (result.kind === "report") {
+        setStartScore(result.report.score);
+        if (peContext && result.text) setDraftText(result.text);
+      }
       setBusy(false);
       setTimeout(() => setStage(null), 400);
       resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -412,6 +433,29 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     onScanClick();
+  };
+
+  const runDraftCheck = (text: string, resetBaseline = false) => {
+    if (text.trim().length < 40) return;
+    const result = scanResumeText(text, role || undefined);
+    setOutcome(result);
+    if (result.kind === "report" && (resetBaseline || startScore === null)) {
+      setStartScore(result.report.score);
+    }
+  };
+
+  const onLoadExample = () => {
+    if (!sampleText) return;
+    fileRef.current = null;
+    setFileName(null);
+    setDraftText(sampleText);
+    runDraftCheck(sampleText, true);
+  };
+
+  const onLoadRevisedExample = () => {
+    if (!revisedSampleText) return;
+    setDraftText(revisedSampleText);
+    runDraftCheck(revisedSampleText);
   };
 
   const onDragOver = (event: DragEvent<HTMLDivElement>) => {
@@ -506,6 +550,7 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
             onChange={(event) => setRole(event.target.value)}
           >
             <option value="">{t.roleGeneral}</option>
+            {peContext && !ROLES.includes(PE_ROLE) ? <option value={PE_ROLE}>{PE_ROLE}</option> : null}
             {ROLES.map((name) => (
               <option key={name} value={name}>
                 {name}
@@ -544,6 +589,58 @@ export default function ResumeScanTool({ defaultRole = "", t }: { defaultRole?: 
         input={scanForm}
         result={result}
       />
+      {peContext ? (
+        <div className="pe-editor-panel">
+          <div className="pe-sample-row">
+            <button type="button" className="pe-sample-btn" onClick={onLoadExample}>
+              {t.peLoadSample}
+            </button>
+          </div>
+          {draftText ? (
+            <section className="pe-editor" aria-label={t.peEditorTitle}>
+              <h3>{t.peEditorTitle}</h3>
+              <p>{t.peEditorHint}</p>
+              {startScore !== null && outcome?.kind === "report" ? (
+                <p className="pe-score-compare" data-pe-score-compare>
+                  <span>
+                    {t.peScoreStart}: <strong>{startScore}</strong>
+                  </span>
+                  <span>
+                    {t.peScoreLatest}: <strong>{outcome.report.score}</strong>
+                  </span>
+                  <span>
+                    {t.peScoreDelta}:{" "}
+                    <strong>
+                      {outcome.report.score - startScore > 0
+                        ? `+${outcome.report.score - startScore}`
+                        : outcome.report.score - startScore}
+                    </strong>
+                  </span>
+                </p>
+              ) : null}
+              <Field label={t.peEditorLabel} htmlFor="pe-revise-text">
+                <textarea
+                  id="pe-revise-text"
+                  rows={12}
+                  value={draftText}
+                  onChange={(event) => setDraftText(event.target.value)}
+                  data-tool-input="pe-revise"
+                />
+              </Field>
+              <div className="pe-editor-buttons">
+                {revisedSampleText ? (
+                  <button type="button" className="pe-sample-btn" onClick={onLoadRevisedExample}>
+                    {t.peApplyRevised}
+                  </button>
+                ) : null}
+                <PrimaryAction className="primary" onClick={() => runDraftCheck(draftText)}>
+                  {t.peRecheck}
+                </PrimaryAction>
+              </div>
+            </section>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }

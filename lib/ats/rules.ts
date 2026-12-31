@@ -41,7 +41,7 @@ export type ScanReport = {
 };
 
 export type ScanOutcome =
-  | { kind: "report"; fileName: string; report: ScanReport }
+  | { kind: "report"; fileName: string; report: ScanReport; text?: string }
   | { kind: "unscannable"; fileName: string }
   | { kind: "error"; code: "unsupported" | "too-large" | "unreadable"; fileName: string };
 
@@ -80,18 +80,42 @@ const POINTS: Record<RuleId, number> = {
  *  pricing notes (their names are not roles). Their keywords stay in the match
  *  pool below; only real role names reach the select. */
 const NON_ROLE_NAME = /(price|free|tier|sign-?up|instant|rewrit|cover letter|keyword|section|format|bullet|result|scan)/i;
-export const ROLES: string[] = data.records
-  .map((record) => record.name)
-  .filter((name) => !NON_ROLE_NAME.test(name));
+export const PE_ROLE = "Private Equity associate";
+const PE_KEYWORDS = [
+  "LBO",
+  "EBITDA",
+  "comparable companies",
+  "precedent transactions",
+  "due diligence",
+  "investment committee",
+  "pitch book",
+  "value creation",
+  "deal sourcing",
+  "portfolio monitoring",
+];
+export const ROLES: string[] = [
+  ...data.records.map((record) => record.name).filter((name) => !NON_ROLE_NAME.test(name)),
+  PE_ROLE,
+];
 
-const ROLE_KEYWORDS = data.records.map((record) => ({
-  name: record.name,
-  list: String(record.fields["sample-keywords"] ?? "")
-    .split(",")
-    .map((keyword) => keyword.trim())
-    .filter((keyword) => keyword.length >= 2),
-}));
-const ALL_KEYWORDS = [...new Set(ROLE_KEYWORDS.flatMap((role) => role.list))];
+const ROLE_KEYWORDS = [
+  ...data.records.map((record) => ({
+    name: record.name,
+    list: String(record.fields["sample-keywords"] ?? "")
+      .split(",")
+      .map((keyword) => keyword.trim())
+      .filter((keyword) => keyword.length >= 2),
+  })),
+  { name: PE_ROLE, list: PE_KEYWORDS },
+];
+const ALL_KEYWORDS = [...new Set(
+  data.records.flatMap((record) =>
+    String(record.fields["sample-keywords"] ?? "")
+      .split(",")
+      .map((keyword) => keyword.trim())
+      .filter((keyword) => keyword.length >= 2),
+  ),
+)];
 
 const escapeRe = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -165,6 +189,31 @@ const normalizeFont = (font: string): string => {
 
 export const MAX_SCAN_BYTES = 10 * 1024 * 1024;
 
+/** Score pasted or edited plain-text resume copy with the exact same 12 rules. */
+export function scanResumeText(text: string, role?: string, fileName = "edited-resume.txt"): ScanOutcome {
+  const source = text.replace(/\r\n?/g, "\n");
+  const words = source.trim() ? source.trim().split(/\s+/).length : 0;
+  if (words < 40) return { kind: "unscannable", fileName };
+  const doc = {
+    kind: "docx",
+    text: source,
+    lines: source.split("\n"),
+    words,
+    pages: 1,
+    hasCoordinates: false,
+    columnRows: 0,
+    tableColumns: 0,
+    images: 0,
+    fonts: [],
+    docxTables: 0,
+    docxTextBoxes: 0,
+    docxColumns: 1,
+    docxBullets: source.split("\n").filter((line) => BULLET_MARK.test(line)).length,
+    headerFooterText: "",
+  } as ParsedDocument;
+  return { kind: "report", fileName, report: gradeDocument(doc, role), text: source };
+}
+
 export async function scanResume(fileName: string, bytes: Uint8Array, role?: string): Promise<ScanOutcome> {
   if (bytes.byteLength > MAX_SCAN_BYTES) return { kind: "error", code: "too-large", fileName };
   const isPdf = /\.pdf$/i.test(fileName);
@@ -182,7 +231,7 @@ export async function scanResume(fileName: string, bytes: Uint8Array, role?: str
   const nonSpace = doc.text.replace(/\s/g, "").length;
   if (doc.words < 7 || nonSpace < 20) return { kind: "unscannable", fileName };
 
-  return { kind: "report", fileName, report: gradeDocument(doc, role) };
+  return { kind: "report", fileName, report: gradeDocument(doc, role), text: doc.text };
 }
 
 function gradeDocument(doc: ParsedDocument, role?: string): ScanReport {

@@ -192,6 +192,17 @@ const primary = {
   contactMissing: "Add your email and a message, then send again.",
   contactSent: "Your message is stored. A reply comes by email.",
   contactFailed: "That did not go through; your draft is still here. Try again in a moment.",
+
+  peLoadSample: "Try the editable PE resume example",
+  peEditorTitle: "Revise in the private-equity context, then re-check",
+  peEditorHint:
+    "Edit the parsed text below or load the revised PE version, then re-check. Scoring runs on this device with the same 12 rules and compares your first and latest scores.",
+  peEditorLabel: "Editable resume text (one bullet per line, starting with - )",
+  peApplyRevised: "Load revised PE example",
+  peRecheck: "Re-check revised text",
+  peScoreStart: "First score",
+  peScoreLatest: "Latest score",
+  peScoreDelta: "Change",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
