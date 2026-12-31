@@ -124,6 +124,10 @@ export function useAccount(): Account {
 export type AccountAreaLabels = {
   google: string; email: string; emailLink: string; sent: string; retry: string; close: string;
   signIn: string;
+  /** Shown while the Google chooser handoff is in flight. */
+  connecting: string;
+  /** Actionable hint when the chooser never opened (pop-up blockers are the usual cause). */
+  signInHelp: string;
   /** The guest's way back to a paid entitlement: opens sign-in, then matches the paid email server-side. */
   restore: string;
   comingSoon: string;
@@ -137,7 +141,7 @@ export type AccountAreaLabels = {
 
 const ENGLISH: AccountAreaLabels = {
   google:"Continue with Google", email:"Email", emailLink:"Send sign-in link", sent:"Check your inbox for a sign-in link.", retry:"Could not send the link. Try again.", close:"Close",
-  signIn: "Sign in", restore: "Restore purchase", comingSoon: "Sign-in coming soon", signOut: "Sign out", upgrade: "Upgrade",
+  signIn: "Sign in", connecting: "Connecting…", signInHelp: "Google sign-in didn't open — allow pop-ups, then try again.", restore: "Restore purchase", comingSoon: "Sign-in coming soon", signOut: "Sign out", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
 };
 
@@ -162,6 +166,7 @@ const look: Record<string, CSSProperties> = {
   name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
+  hint: { flex: "1 1 100%", minWidth: "min(240px, 100%)", margin: 0, font: "inherit", fontSize: "0.8125rem", color: "var(--danger, #b42318)", overflowWrap: "anywhere" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
 };
 
@@ -312,15 +317,27 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
     return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", escape); };
   }, [open]);
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
+  // Sign-in feedback (2026 patrol): a Google click that never navigates must not look dead. The label flips to
+  // "Connecting…" at once; if the chooser never opened within 8s, show an actionable hint (pop-up blockers are
+  // the usual cause). A real navigation unloads the page, so the timer only fires when the handoff failed.
+  const [connecting, setConnecting] = useState(false);
+  const [signInHelp, setSignInHelp] = useState(false);
+  const signedOut = account.status !== "signed-in";
+  useEffect(() => {
+    if (!connecting) return;
+    const timer = window.setTimeout(() => { setConnecting(false); setSignInHelp(true); }, 8000);
+    return () => window.clearTimeout(timer);
+  }, [connecting]);
 
-  if (account.status !== "signed-in") {
+  if (signedOut) {
     const ready = account.status === "signed-out" && account.signInReady;
     return (
-      <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
+      <div ref={root} className={className} data-shipsite-account="signed-out" style={{ ...(layout === "list" ? look.list : look.area), flexWrap: "wrap" }}>
         {account.status === "loading" || ready
           ? /* The owner (2026): one Sign in control, straight to the Google account chooser — no modal, no second button, clickable from first paint. */
-            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" onClick={loginStarted} style={look.signIn}>{words.signIn}</a>
+            <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn} onClick={() => { loginStarted(); setConnecting(true); setSignInHelp(false); }}>{connecting ? words.connecting : words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" onClick={loginStarted} style={{ ...look.signIn, ...look.disabled }}>{words.comingSoon}</button>}
+        {signInHelp && !connecting ? <span role="alert" style={look.hint}>{words.signInHelp}</span> : null}
       </div>
     );
   }
