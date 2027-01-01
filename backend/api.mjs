@@ -237,9 +237,10 @@ RESUME:
 async function callRewriter(env, resumeText, industry) {
   const base = (env.LLM_BASE_URL || "https://generativelanguage.googleapis.com").replace(/\/+$/, "");
   const model = env.LLM_MODEL || "gemini-2.0-flash";
+  const apiKey = env.LLM_API_KEY || env.GEMINI_API_KEY;
   const response = await fetch(`${base}/v1beta/models/${model}:generateContent`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": env.LLM_API_KEY },
+    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
     body: JSON.stringify({
       contents: [{ parts: [{ text: REWRITE_PROMPT.replace("%INDUSTRY%", industry) + resumeText }] }],
       generationConfig: { temperature: 0.4, responseMimeType: "application/json" },
@@ -512,7 +513,8 @@ async function apiRewrite(env, request) {
   if (!db(env)) return json({ error: "storage_unavailable" }, 503);
   const session = await sessionFor(request, env);
   if (!session) return json({ error: "auth_required" }, 401);
-  if (!env.LLM_API_KEY) {
+  const apiKey = env.LLM_API_KEY || env.GEMINI_API_KEY;
+  if (!apiKey) {
     return json({ error: "api_key_missing", detail: "The rewrite service is not connected yet." }, 503);
   }
   let body;
