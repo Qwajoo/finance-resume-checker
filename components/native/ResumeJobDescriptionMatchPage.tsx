@@ -48,7 +48,15 @@ function renderSection(section: PageSection, t: UiStrings): ReactNode {
   return (
     <Section key={section.id} id={section.id} title={section.title}>
       {paragraphs(section.body)}
-      {section.id === "verify" ? <ResumeScanTool t={t} /> : null}
+      {section.id === "verify" ? (
+        <>
+          <ResumeScanTool t={t} />
+          <p className="related-pages">
+            Applying for credit analyst roles too? Run the same 12-rule scan preset for credit work at the{" "}
+            <a href="/credit-analyst-resume-checker/">credit analyst resume checker</a>.
+          </p>
+        </>
+      ) : null}
       {section.items?.length ? (
         <Points
           items={section.items.map((item) => ({
