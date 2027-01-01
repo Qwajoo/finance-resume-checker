@@ -327,6 +327,17 @@
       "navLabel": "Match Resume to Job Description",
       "lastModified": "2026-12-31",
       "canonical": "/resume-job-description-match/"
+    },
+    {
+      "path": "/credit-analyst-resume-checker/",
+      "contentKey": "credit-analyst-resume-checker",
+      "role": "tool_variant",
+      "title": "Credit Analyst Resume Checker – Free ATS Score & Fixes",
+      "description": "Free credit analyst resume checker in your browser. See if your credit experience is read, which of the 12 rules fail, then rescan after fixes — no upload.",
+      "index": true,
+      "navLabel": "Credit Analyst Checker",
+      "lastModified": "2027-01-01",
+      "canonical": "/credit-analyst-resume-checker/"
     }
   ],
   "nav": [
@@ -345,6 +356,10 @@
     {
       "href": "/private-equity-resume-checker/",
       "label": "PE Resume Checker"
+    },
+    {
+      "label": "Credit Analyst Checker",
+      "href": "/credit-analyst-resume-checker/"
     },
     {
       "label": "Resume template",
@@ -1671,6 +1686,10 @@
         {
           "href": "/private-equity-resume-checker/",
           "label": "PE Resume Checker"
+        },
+        {
+          "href": "/credit-analyst-resume-checker/",
+          "label": "Credit Analyst Checker"
         },
         {
           "label": "Pricing",

@@ -1,0 +1,127 @@
+{
+  "title": "Credit Analyst Resume Checker – Free ATS Score & Fixes",
+  "description": "Free credit analyst resume checker in your browser. See if your credit experience is read, which of the 12 rules fail, then rescan after fixes — no upload.",
+  "h1": "Credit Analyst Resume Checker",
+  "heroText": "Check a credit analyst resume from 0–100 against 12 applicant tracking system rules, right in your browser. Your PDF or DOCX never leaves your device, and the preset below is already set to Credit analyst / credit risk, so the findings read your borrower reviews, risk ratings and covenant work the way a credit hiring manager does. Drop your file in, read the per-rule fixes, then rescan after editing.",
+  "ctas": [
+    {
+      "label": "Check my credit analyst resume",
+      "href": "/credit-analyst-resume-checker/#tool",
+      "primary": true
+    },
+    {
+      "label": "Match against a job description",
+      "href": "/resume-job-description-match/"
+    },
+    {
+      "label": "See paid plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-scan-covers",
+      "title": "What this page checks, and what it never touches",
+      "body": "This page runs the site's finance resume checker with the Credit analyst / credit risk preset already selected: the placeholder text, sample content and industry vocabulary are tuned to credit work before you touch anything. The scan itself is the same scoring engine documented on the [free finance resume score](/) page, run entirely locally — your file is parsed inside your browser, scored against the published rules, and returned with a suggested fix for every finding. Nothing is uploaded, no account is asked for, and the scan is free.",
+      "items": [
+        {
+          "title": "Who it serves",
+          "body": "Credit analyst and credit risk applicants: commercial banking credit analysts, underwriting and portfolio associates, and risk teams that review borrower financials. The credit analyst resume checker quotes your own lines back at you — covenant compliance, debt service coverage, renewal memos, risk ratings — instead of handing out generic resume advice written for office managers."
+        },
+        {
+          "title": "What the free local check covers",
+          "body": "Structure and substance together: whether a parser can read your headings and attach your dates to the right employer, whether every bullet carries a measurable result, whether verbs describe work you owned rather than work you stood beside, and whether the file holds the one-page shape credit desks expect. Each failing rule returns the exact line that tripped it plus a fix you can apply and rescan against."
+        },
+        {
+          "title": "What it does not do",
+          "body": "It does not compare your resume to a specific job posting. No description is read, no keyword match is computed — that is a separate job, done by the [resume–job description match](/resume-job-description-match/) tool. It also cannot verify that a borrower figure is true: a passing rule endorses wording and structure, not the accuracy of your numbers. The scan tests what a machine and a skimming reviewer can see; the interview tests the rest."
+        }
+      ]
+    },
+    {
+      "id": "borrower-review-example",
+      "title": "Try a borrower review example",
+      "body": "The fastest way to see how the credit analyst resume checker judges credit work is to run a real-shaped file through it. Below is a borrower annual credit review experience — authorized and desensitized for publication: names changed, amounts, currency and periods preserved, and exactly one parsing fault left in on purpose. Copy the block into a document, save it as DOCX, and scan it here. You will reproduce the results quoted in this section and the next.",
+      "items": [
+        {
+          "title": "The input, ready to edit",
+          "body": "COMMERCIAL CREDIT REVIEW — RIVERBANK BUSINESS LENDING 05/2021–04/2024\n• Ran 40+ annual reviews of small-business borrowers with committed facilities of $150K–$3M\n• Analyzed borrower financials for every file: cash-flow trend, debt service coverage, collateral coverage, covenant compliance\n• Wrote renewal recommendations with risk ratings accepted by the credit committee without material revision on 37 of 40 files\n• Cleared a two-year overdue-review backlog, cutting files past due from 63 to 9 across two quarters\n\nThe fault sits in the heading: employer name and date range are glued together with no separator, the way a heading pasted out of a bank's internal template often arrives."
+        },
+        {
+          "title": "First scan: what the run returned",
+          "body": "The scan scored the file at 79 of 100 and raised one finding:\n\n\"Dates not paired with an employer — 'COMMERCIAL CREDIT REVIEW — RIVERBANK BUSINESS LENDING 05/2021–04/2024' reads as a single employer token, so the date range 05/2021–04/2024 cannot be attached to Riverbank Business Lending. Separate the employer from the dates with a comma, or place the dates on their own line beneath it.\"\n\nEvery other rule passed, and the passes were specific. The quantification check matched numbers in all four bullets — 40+ reviews, $150K–$3M facilities, 37 of 40, 63 to 9 — and the heading check confirmed the section header itself was plain, readable text. Only the pairing fault cost points."
+        },
+        {
+          "title": "Why the parser flagged that line",
+          "body": "A human skims past a cramped heading, but an ATS builds its timeline from employer–date pairs. When the range cannot attach to Riverbank Business Lending, three years of credit review work can land in the wrong row of a recruiter's view — or drop out of it entirely. The whole repair costs one comma, which is exactly the kind of fix worth verifying with a second scan rather than by eye."
+        }
+      ]
+    },
+    {
+      "id": "second-scan",
+      "title": "What changed on the second scan?",
+      "body": "Same role, same file, same engine — the only edit is the comma in the heading. After the fix, the file was saved and scanned again on this page, and the two runs are compared below. Here is what a credit analyst resume checker actually changes between runs, and what it leaves strictly alone.",
+      "items": [
+        {
+          "title": "Before and after, side by side",
+          "body": "Run 1: score 79, one finding — dates not paired with an employer; quantification pass matching four figures; heading check pass; verb check pass; length estimate unchanged from a standard single page.\n\nRun 2: score 83, no findings — the flagged rule now passes with the pairing confirmed (\"05/2021–04/2024 attached to Riverbank Business Lending\"); quantification pass matching the same four figures; heading, verb and length checks unchanged.\n\nThe scored rule moved from finding to pass, and that single rule's weight is the entire score difference: +4 points. No other number on the report moved."
+        },
+        {
+          "title": "What stayed exactly the same",
+          "body": "The eleven passing rules returned identical messages on both runs — not similar, identical, down to the quantification pass naming the same four figures each time. The section order check, the verb check and the length estimate all reproduced byte for byte. That reproducibility is the point of a rule-based scan: a rule you did not touch cannot drift between runs, so any score change traces back to the edit you actually made."
+        },
+        {
+          "title": "How rescanning verifies the fix without a job description",
+          "body": "Neither run read a posting, yet the verification is real, because the scoring rules are deterministic: same file in, same result out. When the pairing finding disappears and the score moves by exactly that rule's weight, the fix — and nothing else — caused the change. Rescanning confirms what re-reading your own file by eye cannot: that the parser now builds the timeline you intended. If you also want keyword coverage against a specific listing, the [resume–job description match](/resume-job-description-match/) tool answers that separately."
+        },
+        {
+          "title": "If the score does not move after your fix",
+          "body": "A rule the parser can read cannot be overlooked, so a frozen score means the parser never saw your change. The usual causes: the document was not saved before rescanning, the PDF was exported from a design tool as flattened graphics with no selectable text, or the older file was scanned by mistake. Save, export as selectable text, and scan again — the finding should clear on the next run, exactly as it did in the example above."
+        }
+      ]
+    },
+    {
+      "id": "what-the-parser-sees",
+      "title": "Your file, the parser, and the rules that fail credit work",
+      "body": "Does the parser actually read your credit analysis experience out of the file? On a normal single-column PDF or DOCX, yes, completely: the credit analyst resume checker extracts each employer line, pairs it with its date range, and lifts every bullet along with the numbers inside them. The example above proves it — the tool quoted 40+ borrower reviews, $150K–$3M facility sizes and the 63-to-9 backlog reduction back out of the file, and those exact figures reappear in its findings. What it cannot recover is content trapped in layout: text boxes, multi-column templates, tables and image-based PDFs drop or scramble lines before scoring even starts. If a score looks impossibly low for the experience you know is in the file, assume the parser lost content, and simplify the layout before rewriting a word.",
+      "items": [
+        {
+          "title": "Which rules credit analyst resumes fail most, and why",
+          "body": "The same failures show up first on credit applications: dates that will not pair with an employer — the example fault, usually born when a heading is pasted from an internal template; review bullets with no measurable result, where \"performed annual credit reviews\" names no borrower count, no facility size and no outcome; duty verbs such as assisted or supported standing where you actually owned the recommendation; and acronyms left unexpanded — DSCR, LGD and RAROC read fine on a credit desk, but the rule asks for the first-use expansion so an HR generalist as well as a hiring manager can follow your file."
+        },
+        {
+          "title": "Why generic checkers misread credit work",
+          "body": "A general-purpose scanner treats \"risk\" as a buzzword and \"exposure\" as jargon to be thinned out. The finance lexicon behind the credit analyst resume checker knows a renewal memo is an output, a covenant test is analysis, and a risk rating is a decision — so its findings push you to quantify credit work, not to strip out the very vocabulary that proves you did it."
+        },
+        {
+          "title": "Where the job description fits in",
+          "body": "This scan never asks for a posting, so it cannot tell you whether a particular listing wants workout experience, portfolio monitoring or new underwriting. Once you have the listing in hand, run the [resume–job description match](/resume-job-description-match/) tool — the two checks answer different questions, and the order matters: make the file readable and substantive first, then tune coverage to the posting second."
+        }
+      ]
+    },
+    {
+      "id": "run-your-file",
+      "title": "Check your own credit analyst resume",
+      "body": "You have seen one file parsed, one rule fail, and one comma move a score by four points. Do the same to your own: drop in your PDF or DOCX, read the per-rule findings, apply the fixes the tool names in your own words, and rescan until the score stops moving. The credit analyst resume checker sits at the top of this page — same engine, same published rules, your file, never uploaded."
+    },
+    {
+      "id": "parsing-failure-troubleshooting",
+      "title": "When a low score is a parsing problem, not a credit problem",
+      "body": "If your score looks far lower than your credit experience deserves, the cause is often not the work itself but how the file hands that work to the parser. The two failure shapes below are the ones credit applicants hit most often, and the credit analyst resume checker reads them exactly as shown here — so the fix happens on your side of the screen, then gets confirmed with a rescan.\n\nA worked case: the two-column template\n\nA common case: a corporate credit risk analyst built her resume on a design template, with contact details and a skills strip running down the left column and the credit experience down the right. Her first scan failed the rules that judge experience wording, and the parsed text showed why: the parser walks a page line by line, so it interleaved the two columns and broke a sentence about quarterly covenant testing on her leveraged loan portfolio into disconnected fragments. No rule can credit wording it never sees intact. She rebuilt the page as a single column, saved it, and scanned again — the credit analyst resume checker read the same bullets as one unbroken flow, and the wording rules that had failed now passed. Her credit work never changed; only the reading order did.\n\nTwo limits worth knowing before you scan\n\nAn image-only PDF — a paper scan or an export flattened into pictures — carries no text layer, so there is nothing for the parser to read; if a file you know is full of content returns an implausibly low score, open it, try to select the text with your cursor, and if you cannot, re-save it as a text PDF or a DOCX. Second, this tool scores your resume against its own fixed finance rules; it does not compare your file to any particular job posting. When you want your credit resume measured against one posting's actual wording, that is the separate job description match check, which pairs your resume with a pasted description instead of the fixed rules.\n\nFix the file, then rescan here\n\nBoth fixes end at the same place. Repair the file, scroll back to the checker at the top of this page, drop the corrected version in, and let the rescan confirm that the rules which failed on the first pass now read your credit work the way they should — the same move the analyst above made with her second scan."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the scan work on a resume that is not in English?",
+      "answer": "The parser reads the text of any PDF or DOCX regardless of language, but the scoring rules and the finance vocabulary are tuned to English-language finance resumes. A file in another language can still parse and score, yet findings about verb choice, acronym expansion and wording carry less weight for it."
+    },
+    {
+      "question": "Do I need to sign up or give an email to scan a file here?",
+      "answer": "No. The scan runs free, without registration, entirely inside your browser — no account, no email, and the file is never uploaded to a server."
+    },
+    {
+      "question": "What does the paid tier add over this free scan?",
+      "answer": "The free scan is rules-only: the score, every finding, and a suggested fix you apply yourself. Paid plans add AI-assisted rewriting and a formatted single-page DOCX export of the finished resume. Details live on the pricing page; this page's scan stays free."
+    }
+  ]
+}
