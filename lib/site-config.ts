@@ -215,7 +215,36 @@ export type SiteConfig = {
   googleSiteVerification?: string | null;
 };
 
-export const siteConfig = rawSiteConfig as unknown as SiteConfig;
+const DEAL_SHEET_ROUTE: Route = {
+  path: "/investment-banking-deal-sheet-template/",
+  contentKey: "investment-banking-deal-sheet-template",
+  title: "Investment Banking Deal Sheet Template (Copyable + Examples)",
+  description: "Copy and edit an investment banking deal sheet template, fill it with our field guide and steps, and study three fictional M&A, equity and debt deal sheet examples.",
+  index: true,
+  canonical: "/investment-banking-deal-sheet-template/",
+  navLabel: "IB deal sheet template",
+  routeArchetype: "article_guide",
+};
+
+const baseSiteConfig = rawSiteConfig as unknown as SiteConfig;
+const dealSheetFooterLink = { label: "Deal sheet template", href: DEAL_SHEET_ROUTE.path };
+const dealSheetFooterGroups = baseSiteConfig.footerGroups?.length
+  ? baseSiteConfig.footerGroups.map((group, index) =>
+      index === baseSiteConfig.footerGroups!.length - 1 && !group.links.some((link) => link.href === dealSheetFooterLink.href)
+        ? { ...group, links: [...group.links, dealSheetFooterLink] }
+        : group,
+    )
+  : [{ title: "Templates & guides", links: [dealSheetFooterLink] }];
+
+export const siteConfig: SiteConfig = {
+  ...baseSiteConfig,
+  routes: baseSiteConfig.routes.some((route) => normalizeRoutePath(route.path) === normalizeRoutePath(DEAL_SHEET_ROUTE.path))
+    ? baseSiteConfig.routes
+    : [...baseSiteConfig.routes, DEAL_SHEET_ROUTE],
+  footerGroups: dealSheetFooterGroups.some((group) => group.links.some((link) => link.href === dealSheetFooterLink.href))
+    ? dealSheetFooterGroups
+    : [...dealSheetFooterGroups, { title: "Templates & guides", links: [dealSheetFooterLink] }],
+};
 
 // Route paths are compared after normalization. The catch-all segment array
 // never carries a trailing slash, while route contracts frequently do

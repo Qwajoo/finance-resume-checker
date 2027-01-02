@@ -1,0 +1,232 @@
+{
+  "title": "Investment Banking Deal Sheet Template (Copyable + Examples)",
+  "description": "Copy and edit an investment banking deal sheet template, fill it with our field guide and steps, and study three fictional M&A, equity and debt deal sheet examples.",
+  "h1": "Investment Banking Deal Sheet Template",
+  "heroText": "An investment banking deal sheet is a concise transaction track record that shows what a bank or banker actually executed. Use the copyable template below as a standalone deal list for interviews and networking, or condense it into a resume's Selected Transactions block. You get field-by-field instructions, a practical filling process, three explicitly fictional examples and a pre-submission checklist.",
+  "eyebrow": "Transaction track record guide",
+  "ctas": [
+    {
+      "label": "Copy the deal sheet template",
+      "href": "#template",
+      "primary": true
+    },
+    {
+      "label": "Check my IB resume free",
+      "href": "/investment-banking-resume-checker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-deal-sheet",
+      "title": "What belongs on an investment banking deal sheet",
+      "body": "A deal sheet answers four questions a reviewer cares about: what transaction happened, how large and complex it was, what role your bank and you played, and what analysis or execution work you personally owned. It is not a press-release clipping and it is not a list of every company you researched. Most analyst and associate deal sheets run half a page to one page: three to six transactions, reverse-chronological or ordered by relevance to the desk you want.\n\nUse a full deal sheet for interviews, off-cycle applications and lateral moves where interviewers ask you to walk through transactions. On a one-page resume, compress the same facts into two or three selected deal bullets and keep the fuller sheet as backup. If you have not yet worked on live transactions, label academic, case-competition or club deals honestly rather than presenting them as closed client mandates.",
+      "items": [
+        {
+          "title": "Full deal sheet vs resume deal bullets",
+          "body": "The standalone sheet gives each transaction its own compact block with structure, value, role and workstreams. Resume bullets compress one transaction into one or two lines and drop any field that does not strengthen the application."
+        },
+        {
+          "title": "Deal sheet vs tombstone",
+          "body": "A tombstone is the bank's marketing announcement and emphasizes league-table credit and logos. Your personal deal sheet must separate firm credit from your own contribution and must respect client confidentiality."
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "title": "Copyable and editable investment banking deal sheet template",
+      "body": "Copy the plain-text master below or type directly into the editable box. Keep one consistent currency and unit convention, state whether values are enterprise value, equity value or capital raised, and delete any optional line that does not apply to a particular deal. Every bracketed prompt is a placeholder for your own verified information.",
+      "items": [
+        {
+          "title": "Master investment banking deal sheet template",
+          "copyLabel": "Copy the deal sheet template",
+          "body": "Plain-text version with optional fields in brackets. Keep the labels aligned when you paste it into a document.",
+          "template": "SELECTED TRANSACTION EXPERIENCE — [NAME]\n[Role / Group], [Bank or Firm] | [City] | Coverage: [Sector]\nCurrency & units: [USD in millions unless noted] | Confidentiality: [Public / Anonymized / Cleared]\n\n1) [Target] / [Acquirer] — [Sell-side M&A / Buy-side M&A / Merger]\nStatus & dates: [Announced Mon YYYY / Closed Mon YYYY / In progress]; [Month YYYY – Month YYYY]\nTransaction value: [Enterprise value $X m] | Equity value: [$X m]\nConsideration & structure: [100% cash / Stock + cash / % mix]; [stake acquired / % of shares]; [public / private]\nBank role: [Sole / Joint / Exclusive] [Financial Advisor] to [Seller / Buyer]; [Your bank's specific role]\nClient profile: [Business model, geography, LTM revenue $X m, LTM EBITDA $X m]\nValuation: [EV/LTM EBITDA X.Xx; EV/NTM EBITDA X.Xx; DCF range $X–$Y m]\nMy role & execution: [Owned X workstreams: merger model / accretion-dilution / DCF / comps / CIM / VDR / buyer Q&A]\nKey contribution & outcome: [Specific analysis, decision supported, process milestone, or closing result]\nConfidentiality note: [Public sources / Figures approved for disclosure / Approximate range]\n\n2) [Issuer] — [IPO / Follow-on / Private Placement / Equity Financing]\nStatus & dates: [Priced / Closed / Filed Mon YYYY]; [Month YYYY – Month YYYY]\nDeal size: [Gross proceeds $X m (base) / $X m with greenshoe] | Primary vs secondary: [$X m / $X m]\nStructure: [Shares offered X m at $X–$Y range / Priced at $X]; [pre-money equity value $X m]\nBank role: [Lead Left Bookrunner / Joint Bookrunner / Co-Manager / Placement Agent] to [Issuer]\nMy role & execution: [Valuation football field / comparable companies / IPO model / investor Q&A / diligence sessions]\nKey contribution & outcome: [Order book / allocation support / pricing input / investor materials — only if true]\n\n3) [Borrower / Issuer] — [Leveraged Buyout Financing / Debt Refinancing / Restructuring]\nStatus & dates: [Closed / Signed Mon YYYY]; [Month YYYY – Month YYYY]\nFinancing size & mix: [Total debt $X m: Term Loan B $X m + Senior Notes $X m + Revolver $X m]\nTerms: [Leverage X.Xx net debt / EBITDA; margin SOFR + X bps; maturity X years; covenant type]\nBank role: [Lead Arranger / Bookrunner / Advisor to Borrower or Lenders]\nMy role & execution: [LBO model / debt capacity / credit agreement summary / rating agency presentation / lender model]\nKey contribution & outcome: [Specific financing constraint solved, scenario tested, or closing milestone]\n\nSELECTED DEAL SUMMARY (optional one-line index for interviews)\nTotal transaction value supported: [$X m across N mandates — state what you counted] | Closed vs live: [X closed / Y announced / Z live]"
+        }
+      ]
+    },
+    {
+      "id": "field-guide",
+      "title": "Deal sheet field explanations and exact wording rules",
+      "body": "Interviewers probe the fields that look precise, so every figure needs a definition you can say out loud in one sentence. The notes below explain what to put in each field and how to avoid ambiguity.",
+      "items": [
+        {
+          "title": "Transaction name and confidentiality status",
+          "body": "Use public names only for announced or closed deals whose press releases or filings identify them. For live, unannounced or NDA-bound mandates, write 'Project [Codename] — $X–$Y m sell-side process for a European industrial services provider' and never name the client or counterparties. Confirm your bank's policy before sharing even anonymized details."
+        },
+        {
+          "title": "Transaction value: enterprise value vs equity value",
+          "body": "Enterprise value (EV) reflects the operating business value, usually including debt-like items and excluding excess cash under your bank's bridge. Equity value is the value attributable to shareholders. Write 'EV $450m; equity value $510m' rather than a bare '$450m deal' when the bridge is meaningful."
+        },
+        {
+          "title": "Equity financing deal size: gross proceeds vs market cap",
+          "body": "For an IPO, follow-on or placement, report gross proceeds raised (base deal and greenshoe separately if relevant), not post-money market capitalization. Split primary proceeds that go to the company from secondary shares sold by existing holders."
+        },
+        {
+          "title": "Status and dates",
+          "body": "Distinguish announced, signed, closed and live. A deal announced in November 2025 that closed in April 2026 can show both dates. Never describe an announced mandate as completed just because your workstream finished."
+        },
+        {
+          "title": "Bank role and league-table role",
+          "body": "Name the mandate precisely: exclusive sell-side financial advisor, joint buy-side advisor, lead-left bookrunner or co-manager. Do not turn co-manager league-table credit into lead underwriting language."
+        },
+        {
+          "title": "Personal role and deliverables",
+          "body": "Use 'I' in interview notes or ownership verbs on the page: built the accretion/dilution model, ran 12 management sessions, drafted valuation pages, reconciled net debt items, prepared lender Q&A. Avoid 'helped with' and avoid claiming the whole team's model as solely yours."
+        },
+        {
+          "title": "Valuation metrics and multiples",
+          "body": "Label the period and basis: EV/LTM EBITDA at 2025A, EV/NTM EBITDA, P/E 2026E, or EV/Revenue. State currency and units once at the top of the sheet and keep negative adjustments in parentheses."
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "title": "How to fill in your deal sheet step by step",
+      "body": "Fill the sheet from source documents first and polish the prose second. Reconstructing numbers from memory is where most inconsistencies start.",
+      "bodyNote": "",
+      "steps": [
+        {
+          "title": "Step 1 — Pull your transaction inventory and verify status",
+          "body": "List every mandate you touched during the period, then check public filings, press releases or internal closing memos for signing date, closing date and current status. Separate live processes from completed deals."
+        },
+        {
+          "title": "Step 2 — Reconcile the value bridge before writing one number",
+          "body": "For M&A, reconcile enterprise value to equity value using net debt and other bridge items from the model. For capital raises, confirm gross proceeds, fees (if shown), primary/secondary split and whether the greenshoe is included."
+        },
+        {
+          "title": "Step 3 — Confirm your bank's exact mandate role",
+          "body": "Read the engagement description or announcement wording. Note exclusivity, joint roles and bookrunner rank. If your bank advised only one workstream or one region, say so rather than implying sole advisor credit."
+        },
+        {
+          "title": "Step 4 — Write your contribution as owned work and outputs",
+          "body": "Pick two to four things you personally produced or led. Attach scale where true: number of comparables screened, valuation scenarios modeled, data-room files reconciled, management meetings supported or lender diligence questions resolved."
+        },
+        {
+          "title": "Step 5 — Apply confidentiality and anonymization rules",
+          "body": "Remove client names for unannounced deals and replace exact non-public metrics with defensible ranges only if your firm permits external disclosure. Strip internal codenames from the final external version."
+        },
+        {
+          "title": "Step 6 — Compress for the resume and rehearse the walkthrough",
+          "body": "Turn the strongest two or three entries into resume bullets and keep the full sheet for interviews. For each entry, rehearse a 90-second story covering context, valuation, key debate, your analysis and the outcome. Then run your resume through the investment banking resume checker."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Three fictional investment banking deal sheet examples",
+      "body": "All three examples below are entirely fictional and illustrative. Company names, values, multiples, timelines and personal contributions were invented to show format and level of detail — do not copy them into an application as real experience.",
+      "items": [
+        {
+          "title": "Fictional example 1 — Sell-side M&A (industrial services)",
+          "body": "Fictional and illustrative only. This sell-side M&A sample separates enterprise and equity value, shows consideration structure and states the analyst's modeling and process work.",
+          "copyLabel": "Copy fictional M&A example",
+          "template": "FICTIONAL / ILLUSTRATIVE EXAMPLE 1 — NOT A REAL TRANSACTION\nHarborline Industrial Services (fictional) — Sale to Kestrel Industrial Holdings (fictional)\nStatus & dates: Closed March 2026 (announced November 2025); August 2025 – March 2026\nTransaction value: Enterprise value $425m | Equity value $468m (net cash bridge of $43m)\nConsideration & structure: 100% cash acquisition of 100% of shares; private-company sale\nBank role: Exclusive financial advisor to Harborline's shareholders (illustrative mandate)\nClient profile (illustrative): Specialty maintenance and inspection provider; LTM revenue $190m, LTM EBITDA $34m\nValuation (illustrative): Headline EV/LTM EBITDA 12.5x; precedent transactions range 10.8x–12.9x; DCF equity value $445m–$495m\nMy role (illustrative): Built three-statement operating and merger models, ran 9 synergy and financing cases, drafted valuation and process pages of the CIM, maintained buyer Q&A log across 22 bidders\nOutcome (illustrative): Supported final bidding round that narrowed price spread from 14% to 5%; transaction signed and closed on stated dates"
+        },
+        {
+          "title": "Fictional example 2 — Equity financing (Series C private placement / pre-IPO)",
+          "body": "Fictional and illustrative only. This equity financing sample reports gross capital raised and primary/secondary split instead of confusing proceeds with valuation.",
+          "copyLabel": "Copy fictional equity financing example",
+          "template": "FICTIONAL / ILLUSTRATIVE EXAMPLE 2 — NOT A REAL TRANSACTION\nNorthbeam Grid Analytics (fictional) — $85m Series C equity financing\nStatus & dates: Closed June 2026; February 2026 – June 2026\nDeal size: $85m gross proceeds ($70m primary new shares + $15m secondary shares from an existing investor); no greenshoe (private placement)\nValuation reference: $415m post-money equity value (illustrative); $330m pre-money equity value; implied EV/Revenue 6.4x LTM\nSecurity & terms (illustrative): Series C preferred shares at $9.20 per share; 1x non-participating liquidation preference\nBank role (illustrative): Exclusive placement agent to the issuer\nMy role (illustrative): Built investor return and dilution model, refreshed comparable trading multiples for 18 listed grid-software peers, prepared management presentation financial appendix and tracked investor diligence requests from 26 funds\nOutcome (illustrative): Financing closed at $85m total proceeds with 100% primary/secondary split verified against funds-flow memorandum"
+        },
+        {
+          "title": "Fictional example 3 — Debt financing (leveraged buyout refinancing)",
+          "body": "Fictional and illustrative only. This financing sample names tranche sizes, pricing spread and leverage so credit interviewers can see exact terminology.",
+          "copyLabel": "Copy fictional debt financing example",
+          "template": "FICTIONAL / ILLUSTRATIVE EXAMPLE 3 — NOT A REAL TRANSACTION\nValecrest Packaging Group (fictional) — $310m leveraged recapitalization & refinancing\nStatus & dates: Closed October 2026; April 2026 – October 2026\nFinancing size & mix (illustrative): $250m Term Loan B + $60m Senior Secured Notes; existing $45m revolving credit facility upsized to $60m\nTerms (illustrative): Term Loan B at SOFR + 375 bps, 7-year maturity, 1.00% floor; total net debt / LTM EBITDA 4.1x at close (3.6x after projected synergies); springing leverage covenant at 5.75x on revolver drawings above 35%\nBank role (illustrative): Joint lead arranger and bookrunner to the sponsor-backed borrower\nMy role (illustrative): Built LBO and debt-capacity model across base, downside and synergy cases; reconciled sources & uses; drafted lender presentation credit summary and covenant-headroom schedules\nOutcome (illustrative): Refinanced $195m of maturing debt, funded $95m dividend recapitalization and added $16m revolver commitment; minimum downside liquidity headroom of $38m modeled"
+        }
+      ]
+    },
+    {
+      "id": "mistakes",
+      "title": "Common deal sheet mistakes and how to fix them",
+      "body": "Most weak deal sheets fail on precision, not on deal count. Fix these recurring errors before showing the sheet to a banker or interviewer.",
+      "items": [
+        {
+          "title": "Mixing enterprise value, equity value and capital raised",
+          "body": "A $500m IPO is $500m of gross proceeds (if that was the offering size), not a $500m enterprise value. Label every headline number with its basis and unit."
+        },
+        {
+          "title": "Counting announced or live deals as closed",
+          "body": "Write 'announced' or 'in progress' explicitly. Interviewers can check public press releases in seconds, and misstated status is an integrity red flag."
+        },
+        {
+          "title": "Inflating bank or personal role",
+          "body": "Co-manager is not bookrunner, and 'our team modeled the merger' is not 'I built the model'. Credit the bank's mandate accurately and isolate your own deliverables."
+        },
+        {
+          "title": "Breaching confidentiality or anonymizing poorly",
+          "body": "Removing the company name while leaving exact revenue, city, niche product and closing month often identifies the client anyway. Generalize several attributes together and follow firm policy."
+        },
+        {
+          "title": "Unlabeled multiples and mixed time periods",
+          "body": "Never write 'traded at 10x EBITDA' without saying EV/EBITDA, LTM or NTM, and calendar or fiscal year. Keep currency symbols and million/billion suffixes consistent."
+        },
+        {
+          "title": "Summing deal values into an inflated 'total'",
+          "body": "Adding three syndicate deals' full transaction values and calling them 'deals I executed' overstates your role. If you show an aggregate, state whether it is transaction value advised on, gross proceeds, or deals closed versus live."
+        },
+        {
+          "title": "Listing diligence tasks without a result or decision",
+          "body": "'Reviewed data room and attended calls' describes attendance. Name what your analysis changed, clarified, priced or enabled — even if the deal did not close."
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "Deal sheet pre-submission checklist",
+      "body": "Run through every item before attaching the sheet to an application or walking an interviewer through it.",
+      "items": [
+        {
+          "title": "1. Numbers and units reconcile",
+          "body": "EV and equity value bridge cleanly; primary plus secondary shares equal total offering size; tranche amounts sum to total financing; currencies and millions/billions match the header note."
+        },
+        {
+          "title": "2. Multiples carry period and metric labels",
+          "body": "Every multiple states EV or P/E basis and LTM, NTM or fiscal-year period; percentages and basis points are not interchanged."
+        },
+        {
+          "title": "3. Dates and status match public record",
+          "body": "Announced, signed and closed labels are accurate; reverse-chronological order uses one date format; in-progress mandates are marked live."
+        },
+        {
+          "title": "4. Bank role matches engagement terms",
+          "body": "Exclusive vs joint advisor and lead bookrunner vs co-manager wording matches press releases and engagement letters."
+        },
+        {
+          "title": "5. Personal contribution is specific and defensible",
+          "body": "Each deal names two to four deliverables you actually produced and a result or decision they supported; you can explain the model mechanics in an interview."
+        },
+        {
+          "title": "6. Confidentiality review is complete",
+          "body": "No client names, internal codenames or non-public figures appear without clearance; anonymized descriptions cannot be triangulated back to one company."
+        },
+        {
+          "title": "7. Formatting and consistency pass",
+          "body": "No bracketed placeholders, stale client names or copy-paste artifacts remain; typography, date dashes and decimal precision match across every entry."
+        },
+        {
+          "title": "8. Resume and interview story align",
+          "body": "Deal sizes and verbs on your resume match the full sheet exactly. Run a final check with the investment banking resume checker or the free finance resume check before exporting your application PDF."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long should an investment banking deal sheet be?",
+      "answer": "Aim for half a page to one page with three to six transactions. Lateral candidates with deep execution records can go slightly longer in interview materials, but a resume's selected-deal section should stay short enough to fit one page."
+    },
+    {
+      "question": "Can I include deals that did not close?",
+      "answer": "Yes, if you label them accurately as announced, terminated or in progress and describe the analysis you actually completed. Do not present a terminated process as a closed transaction or invent a closing outcome."
+    },
+    {
+      "question": "How do I anonymize a confidential deal on a deal sheet?",
+      "answer": "Describe sector broadly, give a defensible size range if disclosure is permitted, omit the city, exact product and identifying dates, and check firm policy first. Never rely on a project codename alone to protect confidentiality."
+    },
+    {
+      "question": "Should I put a deal sheet on my resume or as a separate PDF?",
+      "answer": "Use selected deal bullets on a one-page resume and keep a full deal sheet as a separate interview or application supplement. Keep both versions numerically identical so interviewers never see conflicting figures."
+    }
+  ]
+}

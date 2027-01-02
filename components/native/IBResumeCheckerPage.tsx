@@ -68,6 +68,13 @@ function renderSection(section: PageSection, content: PageContent, t: UiStrings)
             </a>
             .
           </p>
+          <p className="related-pages">
+            Preparing transaction experience for interviews? Use our{" "}
+            <a href="/investment-banking-deal-sheet-template/">
+              investment banking deal sheet template
+            </a>{" "}
+            with field guidance, fictional examples and a pre-submission checklist.
+          </p>
         </>
       ) : null}
       {section.items?.length && (section.id === "tool" || section.id === "industry-lexicon") ? (
