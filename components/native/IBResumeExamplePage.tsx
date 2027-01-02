@@ -105,7 +105,8 @@ export default function IBResumeExamplePage({ content, config }: NativeRouteProp
           Pair your resume with a letter: read{" "}
           <a href="/investment-banking-cover-letter/">how an investment banking cover letter pairs with your resume</a>. Checking
           private equity and banking side by side? Run the same scan with the{" "}
-          <a href="/private-equity-resume-checker/">private equity resume checker</a>.
+          <a href="/private-equity-resume-checker/">private equity resume checker</a>. Building a deal list for your resume or interview prep? Use the{" "}
+          <a href="/investment-banking-deal-sheet-template/">investment banking deal sheet template</a> to organize transaction details and your specific role.
         </p>
         {content.faq?.length ? (
           <Section id="faq" title="Questions about this example">
